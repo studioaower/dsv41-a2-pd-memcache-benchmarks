@@ -1,0 +1,540 @@
+[BEGIN] 2026/12/27 00:00:10
+[root@hostname-ncpqo ~]# cat /etc/os-release | grep PRETTY_NAME; uname -r
+PRETTY_NAME="Ubuntu 22.04.4 LTS"
+5.15.0-94-generic
+[root@hostname-ncpqo ~]# cat /usr/local/Ascend/driver/version.info
+Version=26.1.1
+ascendhal_version=7.35.23
+aicpu_version=1.0
+tdt_version=1.0
+log_version=1.0
+prof_version=2.0
+dvppkernels_version=1.1
+tsfw_version=1.0
+Innerversion=V100R001C10SPC009B220
+compatible_version=[V100R001C21],[V100R001C22],[V100R001C23],[V100R001C25],[V100R001C10]
+compatible_version_fw=[7.0.0,9.9.9]
+package_version=26.1.1
+[root@hostname-ncpqo ~]# npu-smi info -t board -i 0 | grep -E 'NPU ID|Product Name|Software Version|Firmware Version|Board ID'
+	NPU ID                         : 0
+	Product Name                   : IT21HMDC_Bin1
+	Software Version               : 26.1.1
+	Firmware Version               : 9.0.0.9.220
+	Board ID                       : 0x62
+[root@hostname-ncpqo ~]# npu-smi info | head -n 22
++------------------------------------------------------------------------------------------------------------------+
+| npu-smi 26.1.1                              Version: 26.1.1                                                      |
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU   Name                | Health        | Power(W)             Temp(C)                 Hugepages-Usage(page)   |
+| Chip                      | Bus-Id        | AICore(%)            Memory-Usage(MB)        HBM-Usage(MB)           |
++===========================+===============+======================================================================+
+| 0     910B3               | OK            | 95.9                 45                      0    / 0                |
+| 0                         | 0000:C1:00.0  | 0                    0    / 0                61738/ 65536            |
++===========================+===============+======================================================================+
+| 1     910B3               | OK            | 90.0                 45                      0    / 0                |
+| 0                         | 0000:C2:00.0  | 0                    0    / 0                61560/ 65536            |
++===========================+===============+======================================================================+
+| 2     910B3               | OK            | 88.2                 45                      0    / 0                |
+| 0                         | 0000:81:00.0  | 0                    0    / 0                61561/ 65536            |
++===========================+===============+======================================================================+
+| 3     910B3               | OK            | 93.5                 46                      0    / 0                |
+| 0                         | 0000:82:00.0  | 0                    0    / 0                61561/ 65536            |
++===========================+===============+======================================================================+
+| 4     910B3               | OK            | 93.5                 50                      0    / 0                |
+| 0                         | 0000:01:00.0  | 0                    0    / 0                61566/ 65536            |
++===========================+===============+======================================================================+
+| 5     910B3               | OK            | 96.8                 51                      0    / 0                |
+[root@hostname-ncpqo ~]# docker images --digests | grep -E 'REPOSITORY|vllm-ascend'
+REPOSITORY                                                           TAG                                                                               DIGEST                                                                    IMAGE ID       CREATED         SIZE
+vllm-ascend                                                          v0.30.0-jemalloc                                                                  sha256:4a173036c8c3466c9756454de08ed216458799c4329674f5d20896cbb2ea58d3   4a173036c8c3   4 days ago      33.7GB
+swr.cn-north-12.myhuaweicloud.com/atlas_inference/vllm-ascend        nightly-ci-releases-v0.34.0-a2-openeuler-cann9.3.0_20261203200000-20261208-r251   sha256:3e70b94fc72e7a7d0c1131c1a30e688c94f21bc9864cd9281ee63acec6cf013b   3e70b94fc72e   2 weeks ago     35.7GB
+swr.cn-north-12.myhuaweicloud.com/atlas_inference/vllm-ascend        nightly-ci-main-a2-openeuler-cann9.3.0_20261203200000-20261203-r220               sha256:372b0e91e95c7d0f6c19865954e8d0c9e6349ca1dfc301882610053863c6bf03   372b0e91e95c   3 weeks ago     35.2GB
+quay.nju.edu.cn/ascend/vllm-ascend                                   v0.30.0                                                                           sha256:28351d337b7f9367073344240fa4e28d99794d549d577eaf317689950064150a   28351d337b7f   8 weeks ago     33.7GB
+[root@hostname-ncpqo ~]# docker ps --filter name=vllm-ascend-dsv41-repro-1226 --format 'table {{.ID}}\t{{.Image}}\t{{.Status}}\t{{.Names}}'
+CONTAINER ID   IMAGE                                        STATUS          NAMES
+1c8547a84c4e   quay.nju.edu.cn/ascend/vllm-ascend:v0.30.0   Up 44 minutes   vllm-ascend-dsv41-repro-1226
+[root@hostname-ncpqo ~]# docker exec vllm-ascend-dsv41-repro-1226 cat /usr/local/Ascend/cann-9.2.1/compiler/version.info
+Version=9.2.1
+version_dir=cann
+required_package_runtime_version="9.2"
+required_package_ge-executor_version="9.2"
+required_package_metadef_version="9.2"
+required_package_bisheng-compiler_version="9.2"
+required_package_tbe-tik_version="9.2"
+timestamp=20261026_000125081
+[root@hostname-ncpqo ~]# docker exec vllm-ascend-dsv41-repro-1226 python3 --version
+Python 3.12.16
+[root@hostname-ncpqo ~]# docker exec vllm-ascend-dsv41-repro-1226 pip list | grep -iE 'vllm|memcache|memfabric|mooncake|torch|transformers|huggingface|triton'
+huggingface_hub                          1.33.0
+memcache_hybrid                          1.3.0
+memfabric_hybrid                         1.3.0
+mooncake-transfer-engine                 0.3.13
+torch                                    2.10.0+cpu
+torch_npu                                2.10.0.post7
+torchaudio                               2.10.0+cpu
+torchvision                              0.25.0+cpu
+transformers                             5.14.1
+triton                                   3.6.0
+triton_ascend                            3.6.0.post2
+vllm                                     0.30.0+empty  /vllm-workspace/vllm
+vllm_ascend                              0.30.0        /vllm-workspace/vllm-ascend
+[root@hostname-ncpqo ~]# du -sh /mnt/share/exp_dsv41_1017/DeepSeek-V4.1-Flash-1017-w8a8
+728G	/mnt/share/exp_dsv41_1017/DeepSeek-V4.1-Flash-1017-w8a8
+[root@hostname-ncpqo ~]# cat /mnt/share/dsv41_repro_1226/docker_start.sh
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROLE="${1:-}"
+if [[ -n "$ROLE" && ! "$ROLE" =~ ^(p0|p1|d0|d1)$ ]]; then
+  echo "Usage: bash $0 [p0|p1|d0|d1]"
+  exit 1
+fi
+
+CONTAINER_NAME="vllm-ascend-dsv41-repro-1226"
+IMAGE="quay.nju.edu.cn/ascend/vllm-ascend:v0.30.0"
+WORKDIR="/data01${ROLE:+/$ROLE}"
+
+if docker ps -a --format '{{.Names}}' | grep -qx "$CONTAINER_NAME"; then
+  echo "Container $CONTAINER_NAME already exists."
+  echo "Enter it with:   docker exec -it $CONTAINER_NAME bash"
+  echo "Or remove first: docker rm -f $CONTAINER_NAME"
+  exit 1
+fi
+
+docker run -itd -u 0 \
+  --name "$CONTAINER_NAME" \
+  --net=host \
+  --shm-size=512g \
+  --device /dev/davinci0 \
+  --device /dev/davinci1 \
+  --device /dev/davinci2 \
+  --device /dev/davinci3 \
+  --device /dev/davinci4 \
+  --device /dev/davinci5 \
+  --device /dev/davinci6 \
+  --device /dev/davinci7 \
+  --device /dev/davinci_manager \
+  --device /dev/devmm_svm \
+  --device /dev/hisi_hdc \
+  --ulimit nofile=65536:65536 \
+  -v /usr/local/dcmi:/usr/local/dcmi \
+  -v /usr/local/Ascend/driver/tools/hccn_tool:/usr/local/Ascend/driver/tools/hccn_tool \
+  -v /usr/local/bin/npu-smi:/usr/local/bin/npu-smi \
+  -v /usr/local/Ascend/driver/lib64/:/usr/local/Ascend/driver/lib64/ \
+  -v /usr/local/Ascend/driver/version.info:/usr/local/Ascend/driver/version.info \
+  -v /etc/ascend_install.info:/etc/ascend_install.info \
+  -v /etc/hccn.conf:/etc/hccn.conf \
+  -v /root/.cache:/root/.cache \
+  -v /mnt/share/dsv41_repro_1226:/data01 \
+  -v /mnt/share/exp_dsv41_1017/DeepSeek-V4.1-Flash-1017-w8a8:/data01/DeepSeek-V4.1-Flash-1017-w8a8:ro \
+  -w "$WORKDIR" \
+  --privileged "$IMAGE" bash
+
+echo "Started $CONTAINER_NAME (workdir: $WORKDIR)"
+echo "Enter with: docker exec -it $CONTAINER_NAME bash"
+[root@hostname-ncpqo ~]# cat /mnt/share/dsv41_repro_1226/p0/meta.conf
+ock.mmc.log_level = error
+ock.mmc.meta_service_url = tcp://178.27.3.199:5000
+ock.mmc.meta_service.config_store_url = tcp://178.27.3.199:6000
+ock.mmc.meta_service.metrics_url = http://178.27.3.199:7000
+[root@hostname-ncpqo ~]# cat /mnt/share/dsv41_repro_1226/p0/mmc-local-standalone.conf
+ock.mmc.meta_service_url = tcp://178.27.3.199:5000
+ock.mmc.local_service.config_store_url = tcp://178.27.3.199:6000
+ock.mmc.log_level = error
+ock.mmc.local_service.world_size = 256
+ock.mmc.local_service.protocol = device_rdma
+ock.mmc.local_service.dram.size = 50GB
+ock.mmc.local_service.max.dram.size = 1024GB
+ock.mmc.local_service.storage.enabled = false
+[root@hostname-ncpqo ~]# grep -n dram.size /mnt/share/dsv41_repro_1226/{p0,p1,d0,d1}/mmc-local-standalone.conf
+/mnt/share/dsv41_repro_1226/p0/mmc-local-standalone.conf:6:ock.mmc.local_service.dram.size = 50GB
+/mnt/share/dsv41_repro_1226/p0/mmc-local-standalone.conf:7:ock.mmc.local_service.max.dram.size = 1024GB
+/mnt/share/dsv41_repro_1226/p1/mmc-local-standalone.conf:6:ock.mmc.local_service.dram.size = 50GB
+/mnt/share/dsv41_repro_1226/p1/mmc-local-standalone.conf:7:ock.mmc.local_service.max.dram.size = 1024GB
+/mnt/share/dsv41_repro_1226/d0/mmc-local-standalone.conf:6:ock.mmc.local_service.dram.size = 50GB
+/mnt/share/dsv41_repro_1226/d0/mmc-local-standalone.conf:7:ock.mmc.local_service.max.dram.size = 1024GB
+/mnt/share/dsv41_repro_1226/d1/mmc-local-standalone.conf:6:ock.mmc.local_service.dram.size = 50GB
+/mnt/share/dsv41_repro_1226/d1/mmc-local-standalone.conf:7:ock.mmc.local_service.max.dram.size = 1024GB
+[root@hostname-ncpqo ~]# cat /mnt/share/dsv41_repro_1226/p0/run_metaservice.sh
+export MMC_META_CONFIG_PATH="./meta.conf"
+nohup python3 -c 'from memcache_hybrid import MetaService; MetaService.main()'  > metaservice.log 2>&1 &
+
+[root@hostname-ncpqo ~]# cat /mnt/share/dsv41_repro_1226/p0/run_local_standalone.sh
+export MMC_LOCAL_CONFIG_PATH="./mmc-local-standalone.conf"
+nohup python3 memcache_standalone.py    > local_standalone.log 2>&1 &
+
+[root@hostname-ncpqo ~]# cat /mnt/share/dsv41_repro_1226/p0/server.sh
+python launch_online_dp.py --dp-size 2 --tp-size 8 --dp-size-local 1 --dp-rank-start 0 --dp-address 178.27.3.199 --dp-rpc-port 12321 --vllm-start-port 7100 >output.log 2>&1 &
+[root@hostname-ncpqo ~]# cat /mnt/share/dsv41_repro_1226/p0/proxy.sh
+  nohup python load_balance_proxy_server_example.py \
+    --port 18020 \
+    --host 178.27.3.199 \
+    --prefiller-hosts \
+      178.27.3.199 \
+      178.27.3.202 \
+    --prefiller-ports \
+      7100 \
+      7100 \
+    --decoder-hosts \
+      178.27.3.208 178.27.3.208 178.27.3.208 178.27.3.208 \
+      178.27.3.209 178.27.3.209 178.27.3.209 178.27.3.209 \
+    --decoder-ports \
+      7100 7101 7102 7103 \
+      7100 7101 7102 7103 \
+    >proxy.log 2>&1 &
+[root@hostname-ncpqo ~]# cat /mnt/share/dsv41_repro_1226/p0/run_dp_template.sh
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+NIC_NAME="data0.173"
+LOCAL_IP="178.27.3.199"
+MODEL_PATH="/data01/DeepSeek-V4.1-Flash-1017-w8a8"
+MEMCACHE_INSTALL_PATH="/usr/local/python3.12.16/lib/python3.12/site-packages"
+MEMCACHE_CONFIG_DIR="$(pwd)"
+
+export no_proxy="127.0.0.1,localhost,<PREFILL_NODE_1_IP>,<PREFILL_NODE_2_IP>,<DECODE_NODE_1_IP>,<DECODE_NODE_2_IP>"
+export HCCL_IF_IP="$LOCAL_IP"
+export GLOO_SOCKET_IFNAME="$NIC_NAME"
+export TP_SOCKET_IFNAME="$NIC_NAME"
+export HCCL_SOCKET_IFNAME="$NIC_NAME"
+export VLLM_HOST_IP="$LOCAL_IP"
+export VLLM_USE_V2_MODEL_RUNNER=0
+export VLLM_ENGINE_READY_TIMEOUT_S=360000
+export HCCL_BUFFSIZE=1024
+export HCCL_CONNECT_TIMEOUT=1200
+export HCCL_INTRA_ROCE_ENABLE=1
+export HCCL_OP_EXPANSION_MODE="AIV"
+export PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+export LD_PRELOAD=/usr/lib/aarch64-linux-gnu/libjemalloc.so.2
+export ASCEND_RT_VISIBLE_DEVICES=$1
+
+# Parameters required by the Memcache KV Cache Pool.
+export PYTHONHASHSEED=0
+export MMC_LOCAL_CONFIG_PATH="$MEMCACHE_CONFIG_DIR/mmc-local.conf"
+export LD_LIBRARY_PATH="$MEMCACHE_INSTALL_PATH/memcache_hybrid/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}:/usr/local/lib/"
+
+
+vllm serve "$MODEL_PATH" \
+    --host 0.0.0.0 \
+    --port $2 \
+    --data-parallel-size $3 \
+    --data-parallel-rank $4 \
+    --data-parallel-address $5 \
+    --data-parallel-rpc-port $6 \
+    --tensor-parallel-size $7 \
+    --enable-expert-parallel \
+    --seed 1024 \
+    --served-model-name dsv41 \
+    --max-model-len 262144 \
+    --max-num-batched-tokens 16384 \
+    --max-num-seqs 256 \
+    --speculative-config '{"num_speculative_tokens":5,"method":"dspark"}' \
+    --trust-remote-code \
+    --block-size 128 \
+    --tokenizer-mode deepseek_v41 \
+    --reasoning-parser deepseek_v41 \
+    --tool-call-parser deepseek_v41 \
+    --enable-auto-tool-choice \
+    --safetensors-load-strategy lazy \
+    --gpu-memory-utilization 0.9 \
+    --quantization ascend \
+    --enforce-eager \
+    --enable-prefix-caching \
+    --engram-config '{"cpu_offload":true,"dp_shared_memory":true}' \
+    --additional-config '{
+        "enable_cpu_binding":true,
+        "enable_dsa_cp":true,
+        "enable_flashcomm1":true,
+        "enable_shared_expert_dp":true
+    }' \
+    --kv-transfer-config '{
+        "kv_connector":"MultiConnector",
+        "kv_role":"kv_producer",
+        "kv_port":"30000",
+        "kv_connector_extra_config":{
+            "connectors":[
+                {
+                    "kv_connector":"MooncakeHybridConnector",
+                    "kv_role":"kv_producer",
+                    "kv_port":"30000",
+                    "kv_connector_extra_config":{
+                        "prefill":{"dp_size":2,"tp_size":8},
+                        "decode":{"dp_size":8,"tp_size":2}
+                    }
+                },
+                {
+                    "kv_connector":"AscendStoreConnector",
+                    "kv_role":"kv_producer",
+                    "kv_connector_extra_config":{
+                        "backend":"memcache",
+                        "lookup_rpc_port":"0",
+                        "use_layerwise":false
+                    }
+                }
+            ]
+        }
+    }' \
+    --profiler-config \
+    '{
+        "profiler": "torch",
+        "torch_profiler_dir": "/data01/dsv41_flash_test_p2d2-v0/prof/",
+        "torch_profiler_with_stack": false
+    }'
+
+[root@hostname-ncpqo ~]# cat /mnt/share/dsv41_repro_1226/d0/run_dp_template.sh
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+NIC_NAME="data0.173"
+LOCAL_IP="178.27.3.208"
+MODEL_PATH="/data01/DeepSeek-V4.1-Flash-1017-w8a8"
+MEMCACHE_INSTALL_PATH="/usr/local/python3.12.16/lib/python3.12/site-packages"
+MEMCACHE_CONFIG_DIR="$(pwd)"
+
+export no_proxy="127.0.0.1,localhost,<PREFILL_NODE_1_IP>,<PREFILL_NODE_2_IP>,<DECODE_NODE_1_IP>,<DECODE_NODE_2_IP>"
+export HCCL_IF_IP="$LOCAL_IP"
+export GLOO_SOCKET_IFNAME="$NIC_NAME"
+export TP_SOCKET_IFNAME="$NIC_NAME"
+export HCCL_SOCKET_IFNAME="$NIC_NAME"
+export VLLM_USE_V2_MODEL_RUNNER=0
+export VLLM_ENGINE_READY_TIMEOUT_S=360000
+export HCCL_BUFFSIZE=1800
+export VLLM_HOST_IP="$LOCAL_IP"
+export HCCL_CONNECT_TIMEOUT=1200
+export HCCL_INTRA_ROCE_ENABLE=1
+export PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+export LD_PRELOAD=/usr/lib/aarch64-linux-gnu/libjemalloc.so.2
+export ASCEND_RT_VISIBLE_DEVICES=$1
+
+# Parameters required by the Memcache KV Cache Pool.
+export PYTHONHASHSEED=0
+export MMC_LOCAL_CONFIG_PATH="$MEMCACHE_CONFIG_DIR/mmc-local.conf"
+export LD_LIBRARY_PATH="$MEMCACHE_INSTALL_PATH/memcache_hybrid/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}:/usr/local/lib/"
+
+
+vllm serve "$MODEL_PATH" \
+    --host 0.0.0.0 \
+    --port $2 \
+    --data-parallel-size $3 \
+    --data-parallel-rank $4 \
+    --data-parallel-address $5 \
+    --data-parallel-rpc-port $6 \
+    --tensor-parallel-size $7 \
+    --enable-expert-parallel \
+    --seed 1024 \
+    --served-model-name dsv41 \
+    --max-model-len 262144 \
+    --max-num-batched-tokens 400 \
+    --max-num-seqs 64 \
+    --async-scheduling \
+    --block-size 128 \
+    --no-enable-prefix-caching \
+    --trust-remote-code \
+    --tokenizer-mode deepseek_v41 \
+    --reasoning-parser deepseek_v41 \
+    --tool-call-parser deepseek_v41 \
+    --enable-auto-tool-choice \
+    --safetensors-load-strategy lazy \
+    --gpu-memory-utilization 0.9 \
+    --quantization ascend \
+    --speculative-config '{"num_speculative_tokens":5,"method":"dspark","enforce_eager":true}' \
+    --compilation-config '{"cudagraph_mode":"FULL_DECODE_ONLY"}' \
+    --kv-transfer-config '{
+        "kv_connector":"MultiConnector",
+        "kv_role":"kv_consumer",
+        "kv_port":"30100",
+        "kv_connector_extra_config":{
+            "connectors":[
+                {
+                    "kv_connector":"MooncakeHybridConnector",
+                    "kv_role":"kv_consumer",
+                    "kv_port":"30100",
+                    "kv_connector_extra_config":{
+                        "prefill":{"dp_size":2,"tp_size":8},
+                        "decode":{"dp_size":8,"tp_size":2}
+                    }
+                },
+                {
+                    "kv_connector":"AscendStoreConnector",
+                    "kv_role":"kv_consumer",
+                    "kv_connector_extra_config":{
+                        "backend":"memcache",
+                        "lookup_rpc_port":"0",
+                        "use_layerwise":false
+                    }
+                }
+            ]
+        }
+    }'  \
+    --engram-config '{"cpu_offload":true,"dp_shared_memory":true}' \
+    --additional-config '{
+        "ascend_compilation_config":{
+            "enable_npugraph_ex":true,
+            "enable_static_kernel":false
+        },
+        "enable_cpu_binding":true,
+        "multistream_overlap_shared_expert":true,
+        "recompute_scheduler_enable":true
+    }' \
+    --profiler-config \
+    '{
+        "profiler": "torch", 
+        "torch_profiler_dir": "/data01/dsv41_flash_test_p2d2-v0/prof/", 
+        "torch_profiler_with_stack": false
+    }'
+
+[root@hostname-ncpqo ~]# 
+[root@hostname-yrde7 ~]# docker images --digests | grep -E 'REPOSITORY|dsv41-agentx-bench'
+REPOSITORY                                                           TAG                                                                               DIGEST                                                                    IMAGE ID       CREATED       SIZE
+dsv41-agentx-bench                                                   v1                                                                                sha256:cedeaece2d39d79a55204a125f432b588b5cae136a9a85e63967f655e7827147   cedeaece2d39   4 days ago    1.41GB
+[root@hostname-yrde7 ~]# curl -sS http://178.27.3.199:18020/v1/models; echo
+{"detail":"Not Found"}
+[root@hostname-yrde7 ~]# curl -sS http://178.27.3.199:7000/metrics | grep -E '^memcache_total_capacity_bytes|^memcache_segment_capacity_bytes|^memcache_segment_allocated_bytes|^memcache_get_requests_total|^memcache_get_successes_total|^memcache_get_failures_total|^memcache_get_hits_dram_total|^memcache_evict_operations_total'
+memcache_segment_capacity_bytes{segment="rank-0-dram"} 53687091200
+memcache_segment_capacity_bytes{segment="rank-1-dram"} 53687091200
+memcache_segment_capacity_bytes{segment="rank-2-dram"} 53687091200
+memcache_segment_capacity_bytes{segment="rank-3-dram"} 53687091200
+memcache_segment_allocated_bytes{segment="rank-0-dram"} 43491803136
+memcache_segment_allocated_bytes{segment="rank-1-dram"} 43376283648
+memcache_segment_allocated_bytes{segment="rank-2-dram"} 43697881088
+memcache_segment_allocated_bytes{segment="rank-3-dram"} 43509895168
+memcache_total_capacity_bytes{medium="hbm"} 0
+memcache_total_capacity_bytes{medium="dram"} 214748364800
+memcache_get_requests_total 954656
+memcache_get_successes_total 954656
+memcache_get_failures_total 0
+memcache_evict_operations_total 0
+memcache_get_hits_dram_total 954656
+[root@hostname-yrde7 ~]# ls -lh /mnt/share/dsv41_repro_1226/bench_out_c12_900s/exp_evidence_repro1226_direct_50gx4_c12_900s_20261226_153412Z
+total 532K
+-rw-rw-r--+ 1 root root  70K Dec 26 15:54 agentx_console.log
+drwxrwxr-x+ 3 root root 4.0K Dec 26 15:54 agentx_raw
+-rw-rw-r--+ 1 root root 7.2K Dec 26 15:54 agentx_summary.csv
+-rw-rw-r--+ 1 root root  660 Dec 26 15:54 bench_timing.txt
+-rw-rw-r--+ 1 root root  394 Dec 26 15:33 command.txt
+drwxrwxr-x+ 2 root root 4.0K Dec 26 15:33 k8s_logs
+-rw-rw-r--+ 1 root root  79K Dec 26 15:33 metaservice_metrics_t0.txt
+-rw-rw-r--+ 1 root root  86K Dec 26 15:54 metaservice_metrics_t1.txt
+-rw-rw-r--+ 1 root root  588 Dec 26 15:54 metrics_delta.txt
+-rw-rw-r--+ 1 root root  717 Dec 26 15:33 metrics_t0.json
+-rw-rw-r--+ 1 root root  779 Dec 26 15:54 metrics_t1.json
+-rw-rw-r--+ 1 root root  60K Dec 26 15:33 p0_metrics_t0.txt
+-rw-rw-r--+ 1 root root  61K Dec 26 15:54 p0_metrics_t1.txt
+-rw-rw-r--+ 1 root root  60K Dec 26 15:33 p1_metrics_t0.txt
+-rw-rw-r--+ 1 root root  61K Dec 26 15:54 p1_metrics_t1.txt
+drwxrwxr-x+ 2 root root 4.0K Dec 26 15:33 preflight
+-rw-rw-r--+ 1 root root  462 Dec 26 15:33 run_env.txt
+[root@hostname-yrde7 ~]# cat /mnt/share/dsv41_repro_1226/bench_out_c12_900s/exp_evidence_repro1226_direct_50gx4_c12_900s_20261226_153412Z/run_env.txt
+EXP_NAME=repro1226_direct_50gx4_c12_900s
+DEPLOY_MODE=direct
+K8S_NS=mindie-motor
+HAS_K8S=0
+TARGET_URL=http://178.27.3.199:18020
+MODEL_NAME=dsv41
+CONCURRENCY=12
+DURATION_SEC=900.0
+P0_METRICS_URL=http://178.27.3.199:7100
+P1_METRICS_URL=http://178.27.3.202:7100
+METASERVICE_URL=http://178.27.3.199:7000/metrics
+BARE_MODE=0
+UTC_INIT=2026-12-26T15:34:12Z
+Linux hostname-yrde7.foreman.pxe 5.15.0-94-generic #104-Ubuntu SMP Tue Jan 9 15:26:57 UTC 2024 aarch64 GNU/Linux
+[root@hostname-yrde7 ~]# cat /mnt/share/dsv41_repro_1226/bench_out_c12_900s/exp_evidence_repro1226_direct_50gx4_c12_900s_20261226_153412Z/command.txt; echo
+/opt/venv-agentx/bin/python -m agentx_cli profile --concurrency 12 --output-artifact-dir /work/exp_evidence_repro1226_direct_50gx4_c12_900s_20261226_153412Z/agentx_raw --url http://178.27.3.199:18020 --endpoint /v1/chat/completions --model dsv41 --custom-dataset-type weka_trace --input-file /tmp/cc-traces-weka-062126-256k-json --tokenizer /model --benchmark-duration 900.0 --unsafe-override 
+
+[root@hostname-yrde7 ~]# cat /mnt/share/dsv41_repro_1226/bench_out_c12_900s/exp_evidence_repro1226_direct_50gx4_c12_900s_20261226_153412Z/bench_timing.txt
+START_UTC=2026-12-26T15:34:21Z
+END_UTC=2026-12-26T15:55:27Z
+EXIT_CODE=0
+Prefill HBM Hit Rate (HBM/Total)             = 60.18% (hits=28,921,088 / queries=48,053,839)
+Prefill MemCache Conditional (EXT/EXT_Q)     = 78.20% (hits=14,961,920 / ext_queries=19,132,751)
+Prefill MemCache Share of Total (EXT/Total)  = 31.14% (hits=14,961,920 / total_queries=48,053,839)
+Combined HBM + MemCache Coverage             = 91.32%
+  http://178.27.3.199:7100: HBM=59.36% (13,034,880/21,957,829) | EXT_cond=78.94% (7,043,712/8,922,949) | EXT_share=32.08%
+  http://178.27.3.202:7100: HBM=60.88% (15,886,208/26,096,010) | EXT_cond=77.55% (7,918,208/10,209,802) | EXT_share=30.34%
+[root@hostname-yrde7 ~]# cat /mnt/share/dsv41_repro_1226/bench_out_c12_900s/exp_evidence_repro1226_direct_50gx4_c12_900s_20261226_153412Z/metrics_delta.txt
+Prefill HBM Hit Rate (HBM/Total)             = 60.18% (hits=28,921,088 / queries=48,053,839)
+Prefill MemCache Conditional (EXT/EXT_Q)     = 78.20% (hits=14,961,920 / ext_queries=19,132,751)
+Prefill MemCache Share of Total (EXT/Total)  = 31.14% (hits=14,961,920 / total_queries=48,053,839)
+Combined HBM + MemCache Coverage             = 91.32%
+  http://178.27.3.199:7100: HBM=59.36% (13,034,880/21,957,829) | EXT_cond=78.94% (7,043,712/8,922,949) | EXT_share=32.08%
+  http://178.27.3.202:7100: HBM=60.88% (15,886,208/26,096,010) | EXT_cond=77.55% (7,918,208/10,209,802) | EXT_share=30.34%
+[root@hostname-yrde7 ~]# cat /mnt/share/dsv41_repro_1226/bench_out_c12_900s/exp_evidence_repro1226_direct_50gx4_c12_900s_20261226_153412Z/agentx_summary.csv
+Metric,avg,min,max,sum,p1,p5,p10,p25,p50,p75,p90,p95,p99,std
+Active Decode Throughput (tokens/sec),224.50,0.00,14480.85,,,,,,224.42,,397.70,442.21,524.52,132.42
+Active Decode Throughput Per User (tokens/sec/user),26.48,0.00,5487.68,,,,,,25.39,,39.51,44.46,53.11,11.53
+Active Prefill Throughput (tokens/sec),61313.30,573.37,211153.71,,,,,,50462.02,,106018.82,124142.73,158017.34,32023.57
+Active Prefill Throughput Per User (tokens/sec/user),34407.10,573.37,66628.05,,,,,,36447.93,,49482.42,52188.35,57359.12,12874.63
+Active Total Throughput (tokens/sec),37074.99,25.39,211380.40,,,,,,34900.55,,94964.75,111515.42,148567.33,39003.65
+Credit-to-Start Latency (ms),1.49,0.56,59.78,607.94,0.59,0.65,0.70,0.84,1.06,1.40,2.05,2.95,6.12,3.07
+Decode Duration (ms),19586.94,46.96,251152.32,8011057.22,880.19,3762.11,4292.97,5820.27,9289.99,18479.28,39865.65,82177.33,162976.68,30802.16
+E2E Output Token Throughput (tokens/sec/user),18.07,0.72,91.41,7390.76,2.82,11.62,13.06,15.05,17.87,20.62,23.29,26.14,32.25,6.07
+Effective Concurrency,10.27,0.00,21.00,,,,,,11.00,,18.00,19.00,20.00,5.98
+Effective Decode Concurrency,8.96,0.00,20.00,,,,,,10.00,,16.00,17.00,18.00,5.29
+Effective Decode Throughput (tokens/sec),220.45,0.00,14480.85,,,,,,221.92,,396.17,441.57,523.39,134.57
+Effective Decode Throughput Per User (tokens/sec/user),26.00,0.00,5487.68,,,,,,25.24,,39.43,44.38,53.06,11.96
+Effective Latency (CO-aware) (ms),23357.69,1991.63,415112.73,9553296.46,2831.05,5782.47,6829.44,8254.69,11797.45,21521.25,43689.26,89608.93,183954.05,37028.59
+Effective Prefill Concurrency,1.31,0.00,11.00,,,,,,1.00,,3.00,4.00,10.00,1.82
+Effective Prefill Throughput (tokens/sec),36545.13,0.00,211153.71,,,,,,34209.07,,94573.96,111272.39,147432.65,38940.97
+Effective Prefill Throughput Per User (tokens/sec/user),20507.98,0.00,66628.05,,,,,,22062.92,,47439.40,50013.49,55079.50,19591.83
+Effective Total Throughput (tokens/sec),36765.59,0.00,211380.40,,,,,,34462.83,,94799.66,111515.42,147769.59,38986.72
+Full Decode Duration (ms),20373.20,48.86,412273.87,8332638.37,881.90,3763.61,4294.83,5822.21,9291.44,18480.82,39867.30,82180.38,181078.39,36320.57
+Full-Response Inter Token Latency (ms),47.73,25.10,694.94,19521.15,28.73,32.64,35.79,40.32,45.05,48.44,53.59,56.50,105.62,37.04
+Full-Response Output Token Throughput Per User (tokens/sec/user),22.75,1.44,39.84,9306.76,9.47,17.70,18.66,20.64,22.20,24.80,27.94,30.64,34.81,4.29
+HTTP Blocked (ms),0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00
+HTTP Chunks Received,174.77,5.00,2185.00,71479.00,12.24,37.40,42.00,56.00,87.00,157.00,357.40,704.60,1433.20,270.54
+HTTP Chunks Sent,1.00,1.00,1.00,409.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,0.00
+HTTP Connecting (ms),0.07,0.00,1.40,28.85,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.64,1.01,0.23
+HTTP Connection Overhead (ms),0.07,0.00,1.40,28.85,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.64,1.01,0.23
+HTTP Connection Reused (ratio),0.90,0.00,1.00,369.00,0.00,0.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,0.30
+HTTP Data Received (KB),41.94,1.09,533.62,17154.96,2.82,8.97,10.10,13.35,20.79,37.75,85.20,168.82,344.34,65.14
+HTTP Data Sent (KB),309.59,2.58,945.96,126621.24,23.41,112.59,124.53,191.83,300.57,407.85,504.32,549.04,677.38,150.52
+HTTP DNS Lookup (ms),0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00
+HTTP Duration (excl. conn) (ms),23356.12,1990.80,415107.62,9552652.32,2829.84,5781.65,6828.55,8253.68,11796.69,21519.76,43687.93,89607.47,183952.45,37028.33
+HTTP Receiving (ms),20372.09,48.47,412270.73,8332186.13,881.44,3762.93,4294.33,5821.51,9290.96,18480.08,39866.39,82178.85,181075.38,36320.21
+HTTP Sending (ms),0.27,0.12,2.82,111.58,0.12,0.13,0.13,0.15,0.17,0.21,0.73,0.89,1.43,0.33
+HTTP Total Time (ms),23356.19,1990.80,415107.62,9552681.17,2829.84,5781.65,6828.55,8253.68,11796.69,21519.76,43687.93,89607.47,183952.45,37028.37
+HTTP Waiting (TTFB) (ms),2983.75,1302.44,26452.71,1220354.61,1413.85,1621.61,1742.65,2009.86,2379.51,2812.31,3644.51,4456.51,22854.40,3196.32
+Input Sequence Length (tokens),83097.96,679.00,254198.00,33987067.00,6177.92,30166.40,33470.80,51322.00,80468.00,109130.00,135342.00,148396.20,183380.08,40497.36
+Inter Chunk Latency (ms),114.70,0.34,10819.78,8011057.22,71.53,87.40,89.37,93.20,106.83,124.04,144.48,161.26,191.87,156.95
+Inter Token Latency (ms),47.63,10.67,694.89,19479.73,28.54,32.53,35.54,40.24,45.05,48.37,53.58,56.46,105.61,37.09
+OSL Mismatch Diff % (%),0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00
+Output Sequence Length (tokens),502.28,2.00,10393.00,205432.00,19.16,84.40,103.00,124.00,214.00,395.00,918.20,1881.20,5416.24,1040.75
+Output Token Count (tokens),832.55,4.00,10115.00,109064.00,6.60,14.00,23.00,60.50,226.00,650.00,3168.00,3882.50,7844.60,1608.72
+Output Token Throughput Per User (tokens/sec/user),22.94,1.44,93.74,9382.72,9.47,17.71,18.66,20.67,22.20,24.85,28.13,30.74,35.04,5.55
+Prefill Throughput Per User (tokens/sec/user),32447.87,86.44,66628.05,13271179.31,1631.97,9761.29,14943.79,22339.51,33870.23,42982.86,49074.21,51941.76,57322.49,13354.05
+Reasoning Token Count (tokens),235.62,2.00,1517.00,96368.00,19.16,72.00,90.80,115.00,170.00,279.00,446.40,585.60,1108.52,205.27
+Request Latency (ms),22571.97,1990.31,277472.21,9231934.52,2829.77,5781.44,6828.36,8253.34,11796.49,21519.69,43687.66,89607.26,165732.76,31637.94
+Time to First Output Token (ms),15622.13,2980.56,61037.81,2046499.43,3451.85,5444.45,6483.10,8698.21,12788.99,19674.91,28552.00,34811.71,49392.25,9857.62
+Time to First Token (ms),2985.03,1302.83,26456.12,1220877.30,1414.31,1622.56,1743.36,2011.24,2380.79,2813.70,3645.80,4459.26,22855.61,3196.57
+Time to Second Token (ms),89.74,0.34,10807.30,36702.00,0.67,3.66,16.04,33.26,56.88,75.06,103.00,120.97,165.07,544.52
+Tokens In Flight (tokens),1015103.19,0.00,1827470.14,,,,,,1229531.63,,1600349.10,1684878.69,1780714.56,539582.81
+Usage Completion Tokens (tokens),502.28,2.00,10393.00,205432.00,19.16,84.40,103.00,124.00,214.00,395.00,918.20,1881.20,5416.24,1040.75
+Usage Prompt Tokens (tokens),83097.96,679.00,254198.00,33987067.00,6177.92,30166.40,33470.80,51322.00,80468.00,109130.00,135342.00,148396.20,183380.08,40497.36
+Usage Reasoning Tokens (tokens),235.62,2.00,1517.00,96368.00,19.16,72.00,90.80,115.00,170.00,279.00,446.40,585.60,1108.52,205.27
+Usage Total Tokens (tokens),83600.24,780.00,254469.00,34192499.00,7736.08,30530.80,33947.80,51421.00,80609.00,109482.00,135909.60,150055.20,183813.04,40724.00
+
+Metric,Value
+Benchmark Duration (sec),928.74
+E2E Normalized Interactivity p75 (tokens/sec/user),15.05
+E2E Normalized Interactivity p90 (tokens/sec/user),13.06
+Input Token Throughput (tokens/sec),36545.13
+OSL Mismatch Count,0.00
+Output Token Throughput (tokens/sec),220.89
+Request Count,409.00
+Request Error Rate (%),0.00
+Request Throughput (requests/sec),0.44
+Theoretical Prefix Cache Hit (%),95.80
+Total Input Sequence Length (tokens),33987067.00
+Total Output Sequence Length (tokens),205432.00
+Total Output Tokens (tokens),109064.00
+Total Reasoning Tokens (tokens),96368.00
+Total Token Throughput (tokens/sec),36766.02
+Total Usage Completion Tokens (tokens),205432.00
+Total Usage Prompt Tokens (tokens),33987067.00
+Total Usage Reasoning Tokens (tokens),96368.00
+Total Usage Total Tokens (tokens),34192499.00
+[root@hostname-yrde7 ~]# 
+[END] 2026/12/27 00:00:14

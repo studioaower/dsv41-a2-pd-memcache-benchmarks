@@ -1,0 +1,215 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mindie-motor-coordinator
+  labels:
+    app: mindie-motor-coordinator
+    job-name: dsv41-motor-1226-coordinator-1798267833985c29b5eba
+  namespace: dsv41-motor-1226
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mindie-motor-coordinator
+  template:
+    metadata:
+      labels:
+        app: mindie-motor-coordinator
+    spec:
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+              - key: app
+                operator: In
+                values:
+                - mindie-motor-coordinator
+            topologyKey: kubernetes.io/hostname
+      terminationGracePeriodSeconds: 0
+      automountServiceAccountToken: false
+      securityContext:
+        fsGroup: 1001
+      tolerations:
+      - key: node.kubernetes.io/not-ready
+        operator: Exists
+        effect: NoExecute
+        tolerationSeconds: 30
+      - key: node.kubernetes.io/unreachable
+        operator: Exists
+        effect: NoExecute
+        tolerationSeconds: 30
+      containers:
+      - image: swr.cn-south-1.myhuaweicloud.com/ascendhub/mindie-motor:3.2.0-vllm_ascend0.30.0-a2-ubuntu22.04-py3.12
+        imagePullPolicy: IfNotPresent
+        name: mindie-motor-coordinator
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          seccompProfile:
+            type: Unconfined
+        startupProbe:
+          exec:
+            command:
+            - bash
+            - -c
+            - $CONFIGMAP_PATH/probe.sh startup
+          periodSeconds: 10
+          failureThreshold: 100
+        readinessProbe:
+          exec:
+            command:
+            - bash
+            - -c
+            - $CONFIGMAP_PATH/probe.sh readiness
+          periodSeconds: 10
+          timeoutSeconds: 30
+          failureThreshold: 5
+        livenessProbe:
+          exec:
+            command:
+            - bash
+            - -c
+            - $CONFIGMAP_PATH/probe.sh liveness
+          periodSeconds: 10
+          timeoutSeconds: 30
+          failureThreshold: 5
+        env:
+        - name: POD_IP
+          valueFrom:
+            fieldRef:
+              fieldPath: status.podIP
+        - name: HOST_IP
+          valueFrom:
+            fieldRef:
+              fieldPath: status.hostIP
+        - name: CONFIGMAP_PATH
+          value: /mnt/configmap
+        - name: CONFIG_PATH
+          value: /usr/local/Ascend/pyMotor/conf
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: ROLE
+          value: coordinator
+        - name: JOB_NAME
+          value: dsv41-motor-1226-coordinator-1798267833985c29b5eba
+        - name: CONTROLLER_SERVICE
+          value: mindie-motor-controller-service.dsv41-motor-1226.svc.cluster.local
+        - name: COORDINATOR_SERVICE
+          value: mindie-motor-coordinator-mgmt.dsv41-motor-1226.svc.cluster.local
+        - name: COORDINATOR_INFER_SERVICE
+          value: mindie-motor-coordinator-infer.dsv41-motor-1226.svc.cluster.local
+        - name: COORDINATOR_OBS_SERVICE
+          value: mindie-motor-coordinator-obs.dsv41-motor-1226.svc.cluster.local
+        - name: KVS_MASTER_SERVICE
+          value: mindie-motor-kvs-master.dsv41-motor-1226.svc.cluster.local
+        - name: KV_STORE_BACKEND
+          value: memcache
+        - name: MMC_LOCAL_CONFIG_PATH
+          value: /usr/local/Ascend/pyMotor/conf/mmc-local-inprocess.conf
+        command:
+        - /bin/bash
+        - -c
+        - source /mnt/configmap/boot.sh;
+        resources:
+          requests:
+            memory: 4Gi
+            cpu: '16'
+          limits:
+            memory: 128Gi
+            cpu: '64'
+        volumeMounts:
+        - name: motor-config
+          mountPath: /mnt/configmap
+        - name: coredump
+          mountPath: /var/coredump
+        - name: mnt
+          mountPath: /mnt
+        - name: plog-path
+          mountPath: /root/ascend/log
+        - name: weight-mount
+          mountPath: /mnt/share/exp_dsv41_1017/DeepSeek-V4.1-Flash-1017-w8a8
+      volumes:
+      - name: motor-config
+        configMap:
+          name: motor-config
+          defaultMode: 360
+      - name: coredump
+        hostPath:
+          path: /var/coredump
+          type: DirectoryOrCreate
+      - name: mnt
+        hostPath:
+          path: /mnt
+      - name: plog-path
+        hostPath:
+          path: /root/ascend/log
+          type: DirectoryOrCreate
+      - name: weight-mount
+        hostPath:
+          path: /mnt/share/exp_dsv41_1017/DeepSeek-V4.1-Flash-1017-w8a8
+      nodeSelector:
+        dsv41-motor-1226: decode
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: mindie-motor-coordinator
+  name: mindie-motor-coordinator-infer
+  namespace: dsv41-motor-1226
+spec:
+  ports:
+  - nodePort: 31215
+    port: 1025
+    protocol: TCP
+    targetPort: 1025
+  selector:
+    app: mindie-motor-coordinator
+  sessionAffinity: None
+  type: NodePort
+status:
+  loadBalancer: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: mindie-motor-coordinator
+  name: mindie-motor-coordinator-mgmt
+  namespace: dsv41-motor-1226
+spec:
+  ports:
+  - port: 1026
+    protocol: TCP
+    targetPort: 1026
+  selector:
+    app: mindie-motor-coordinator
+  sessionAffinity: None
+  type: ClusterIP
+status:
+  loadBalancer: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: mindie-motor-coordinator
+  name: mindie-motor-coordinator-obs
+  namespace: dsv41-motor-1226
+spec:
+  ports:
+  - nodePort: 31217
+    port: 1027
+    protocol: TCP
+    targetPort: 1027
+  selector:
+    app: mindie-motor-coordinator
+  sessionAffinity: None
+  type: NodePort
+status:
+  loadBalancer: {}

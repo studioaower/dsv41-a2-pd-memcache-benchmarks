@@ -1,0 +1,202 @@
+2026-12-26 07:08:23.169 - aiperf.cli_runner._single_run - INFO - Starting AIPerf System
+2026-12-26 07:08:24.029 - aiperf.common.scenario.validator - INFO - Scenario 'agentx': setting profiling-phase timing_mode=agentic_replay.
+2026-12-26 07:08:24.029 - aiperf.common.scenario.validator - INFO - Scenario 'agentx': injecting extra_inputs.ignore_eos=true (was absent).
+2026-12-26 07:08:24.030 - aiperf.common.scenario.validator - INFO - Scenario 'agentx': auto-set --cache-bust=first_turn_prefix (was at default none).
+2026-12-26 07:08:24.030 - aiperf.common.scenario.validator - INFO - Scenario 'agentx': auto-set --system-idle-gap-cap-seconds=10.0 (was unset).
+2026-12-26 07:08:24.030 - aiperf.common.scenario.validator - WARNING - Scenario violation (override active): --custom-dataset-type / --input-file: got 'weka_trace (local, unpinned)', required 'pinned --public-dataset alias or --hf-weka-dataset semianalysisai/cc-traces-weka-062126' (scenario 'agentx' cannot verify corpus identity for a local weka_trace directory; use a with-subagents --public-dataset alias or --hf-weka-dataset semianalysisai/cc-traces-weka-062126 for submission_valid=true, or pass --unsafe-override for offline smoke tests (submission_valid=false))
+2026-12-26 07:08:24.031 - aiperf.common.scenario.validator - WARNING - Scenario violation (override active): --benchmark-duration: got 180.0, required '>=900' (scenario 'agentx' requires duration >= 900s to reach steady state and trigger KV offloading)
+2026-12-26 07:08:24.379 - system_controller - INFO - GPU telemetry disabled via --no-gpu-telemetry
+2026-12-26 07:08:24.401 - system_controller - INFO - Registered Worker Manager (id: 'worker_manager')
+2026-12-26 07:08:24.499 - server_metrics_manager - INFO - Server Metrics: Discovered 1 endpoints: ['http://179.170.2.2:31215/metrics']
+2026-12-26 07:08:24.507 - system_controller - INFO - Registered Server Metrics Manager (id: 'server_metrics_manager')
+2026-12-26 07:08:24.508 - system_controller - INFO - Registered Dataset Manager (id: 'dataset_manager')
+2026-12-26 07:08:24.518 - system_controller - INFO - Registered Record Processor (id: 'record_processor_cf3a43f4')
+2026-12-26 07:08:24.518 - system_controller - INFO - Registered Record Processor (id: 'record_processor_a3ad2a51')
+2026-12-26 07:08:24.630 - OTelMetricsResultsProcessor_1f576d81 - INFO - Telemetry streaming is disabled (set --otel-url and/or --mlflow-tracking-uri to enable)
+2026-12-26 07:08:24.633 - RecordExportJSONLWriter_fa12398d - INFO - Record metrics export enabled: /work/exp_evidence_motor_v320_exp2_lb_16g_c8_180s_20261226_070811Z/agentx_raw/profile_export.jsonl
+2026-12-26 07:08:24.650 - system_controller - INFO - Registered Records Manager (id: 'records_manager')
+2026-12-26 07:08:24.801 - system_controller - INFO - Registered Worker (id: 'worker_8b6ff87e')
+2026-12-26 07:08:24.802 - system_controller - INFO - Registered Worker (id: 'worker_ef077d45')
+2026-12-26 07:08:24.802 - system_controller - INFO - Registered Worker (id: 'worker_73923594')
+2026-12-26 07:08:24.829 - system_controller - INFO - Registered Worker (id: 'worker_9b45247b')
+2026-12-26 07:08:24.833 - system_controller - INFO - Registered Worker (id: 'worker_06c8ee53')
+2026-12-26 07:08:24.845 - system_controller - INFO - Registered Timing Manager (id: 'timing_manager')
+2026-12-26 07:08:24.846 - system_controller - INFO - Registered Worker (id: 'worker_dea14cbf')
+2026-12-26 07:08:24.861 - system_controller - INFO - Registered Worker (id: 'worker_750269eb')
+2026-12-26 07:08:24.862 - system_controller - INFO - Registered Worker (id: 'worker_49d91bbc')
+2026-12-26 07:08:24.886 - system_controller - INFO - AIPerf System is CONFIGURING
+2026-12-26 07:08:24.887 - system_controller - INFO - Configuring all services to start profiling
+2026-12-26 07:08:24.887 - InferenceResultParser_832cac10 - INFO - Tokenization is disabled for this endpoint, skipping tokenizer configuration
+2026-12-26 07:08:24.887 - InferenceResultParser_641c3967 - INFO - Tokenization is disabled for this endpoint, skipping tokenizer configuration
+2026-12-26 07:08:24.907 - timing_manager - INFO - Waiting for dataset to be configured before configuring timing
+2026-12-26 07:08:24.936 - system_controller - INFO - Server metrics disabled - no Prometheus endpoints reachable
+2026-12-26 07:08:24.936 - system_controller - INFO - Waiting for result domains: profile
+2026-12-26 07:08:25.488 - dataset_manager - INFO - Configuring tokenizer(s) for dataset manager
+2026-12-26 07:08:28.422 - dataset_manager - INFO - Tokenizer(s) configured in 2.93 seconds
+2026-12-26 07:08:28.422 - dataset_manager - INFO - Configuring dataset for dataset_manager
+2026-12-26 07:08:29.124 - CustomDatasetComposer - INFO - Using explicit dataset format: weka_trace
+2026-12-26 07:08:30.082 - aiperf.dataset.loader.weka_trace - INFO - WekaTraceLoader: parsing 393 trace file(s) from /tmp/cc-traces-weka-062126-256k-json
+2026-12-26 07:08:30.911 - aiperf.dataset.loader.weka_trace - INFO - WekaTraceLoader: parsed 39/393 trace files (0.8s elapsed)
+2026-12-26 07:08:31.862 - aiperf.dataset.loader.weka_trace - INFO - WekaTraceLoader: parsed 78/393 trace files (1.8s elapsed)
+2026-12-26 07:08:33.229 - aiperf.dataset.loader.weka_trace - INFO - WekaTraceLoader: parsed 117/393 trace files (3.1s elapsed)
+2026-12-26 07:08:34.906 - aiperf.dataset.loader.weka_trace - INFO - WekaTraceLoader: parsed 156/393 trace files (4.8s elapsed)
+2026-12-26 07:08:36.015 - aiperf.dataset.loader.weka_trace - INFO - WekaTraceLoader: parsed 195/393 trace files (5.9s elapsed)
+2026-12-26 07:08:36.990 - aiperf.dataset.loader.weka_trace - INFO - WekaTraceLoader: parsed 234/393 trace files (6.9s elapsed)
+2026-12-26 07:08:37.664 - aiperf.dataset.loader.weka_trace - INFO - WekaTraceLoader: parsed 273/393 trace files (7.6s elapsed)
+2026-12-26 07:08:39.864 - aiperf.dataset.loader.weka_trace - INFO - WekaTraceLoader: parsed 312/393 trace files (9.8s elapsed)
+2026-12-26 07:08:42.101 - aiperf.dataset.loader.weka_trace - INFO - WekaTraceLoader: parsed 351/393 trace files (12.0s elapsed)
+2026-12-26 07:08:43.297 - aiperf.dataset.loader.weka_trace - INFO - WekaTraceLoader: parsed 390/393 trace files (13.2s elapsed)
+2026-12-26 07:08:43.333 - aiperf.dataset.loader.weka_trace - INFO - WekaTraceLoader: parsed 393 trace file(s) in 13.3s
+2026-12-26 07:08:43.421 - aiperf.dataset.loader.selection - INFO - weka trace selection [weka_trace]: scanned 393, rejected_by_maxctx 0 (--max-context-length=None), eligible 393, loaded 393 (--num-dataset-entries=393), largest_observed_peak_context 255,999, smallest_observed_peak_context 44,048
+2026-12-26 07:09:14.068 - aiperf.dataset.loader.weka_trace - INFO - WekaTraceLoader: spawning 16 worker process(es) for parallel reconstruction of 393 trace(s)
+2026-12-26 07:09:23.288 - aiperf.dataset.loader.weka_parallel_convert - INFO - WekaTraceLoader: reconstructed 39/393 (10%) in 7.0s (5.6 traces/s)
+2026-12-26 07:09:27.039 - aiperf.dataset.loader.weka_parallel_convert - INFO - WekaTraceLoader: reconstructed 78/393 (20%) in 10.7s (7.3 traces/s)
+2026-12-26 07:09:29.848 - aiperf.dataset.loader.weka_parallel_convert - INFO - WekaTraceLoader: reconstructed 117/393 (30%) in 13.5s (8.7 traces/s)
+2026-12-26 07:09:37.663 - aiperf.dataset.loader.weka_parallel_convert - INFO - WekaTraceLoader: reconstructed 156/393 (40%) in 21.3s (7.3 traces/s)
+2026-12-26 07:09:44.458 - aiperf.dataset.loader.weka_parallel_convert - INFO - WekaTraceLoader: reconstructed 195/393 (50%) in 28.1s (6.9 traces/s)
+2026-12-26 07:09:44.459 - aiperf.dataset.loader.weka_parallel_convert - INFO - WekaTraceLoader: reconstructed 234/393 (60%) in 28.1s (8.3 traces/s)
+2026-12-26 07:09:44.459 - aiperf.dataset.loader.weka_parallel_convert - INFO - WekaTraceLoader: reconstructed 273/393 (69%) in 28.1s (9.7 traces/s)
+2026-12-26 07:09:45.297 - aiperf.dataset.loader.weka_parallel_convert - INFO - WekaTraceLoader: reconstructed 312/393 (79%) in 29.0s (10.8 traces/s)
+2026-12-26 07:09:54.267 - aiperf.dataset.loader.weka_parallel_convert - INFO - WekaTraceLoader: reconstructed 351/393 (89%) in 37.9s (9.3 traces/s)
+2026-12-26 07:09:54.268 - aiperf.dataset.loader.weka_parallel_convert - INFO - WekaTraceLoader: reconstructed 390/393 (99%) in 37.9s (10.3 traces/s)
+2026-12-26 07:09:54.268 - aiperf.dataset.loader.weka_parallel_convert - INFO - WekaTraceLoader: reconstructed 393/393 (100%) in 37.9s (10.4 traces/s)
+2026-12-26 07:09:54.327 - aiperf.dataset.loader.weka_trace - INFO - WekaTraceLoader: workers finished in 46.0s; assembling Conversation objects
+2026-12-26 07:10:13.433 - aiperf.dataset.loader.weka_trace - INFO - WekaTraceLoader: flattened-agent detection split 275 trace(s) into 1220 extra agent chain(s) (812 aux sidecars [84 reductions], 3 worker-group members, 1387 seams merged, 0 empty-hash requests kept on main)
+2026-12-26 07:10:13.433 - aiperf.dataset.loader.weka_trace - INFO - WekaTraceLoader: reconstructed 9602 conversation(s) in 65.1s (total load+synth+reconstruct: 65.1s)
+2026-12-26 07:10:16.118 - MemoryMapDatasetBackingStore_8adf04c5 - INFO - Memory-mapped backing store initialized (streaming to /tmp/aiperf_mmap_41eff74f37e8/dataset.dat)
+2026-12-26 07:10:34.232 - MemoryMapDatasetBackingStore_8adf04c5 - INFO - Data file finalized: 9602 conversations, 2,339.46 MB
+2026-12-26 07:10:34.234 - MemoryMapDatasetBackingStore_8adf04c5 - INFO - Index file created: /tmp/aiperf_mmap_41eff74f37e8/index.dat
+2026-12-26 07:10:34.235 - dataset_manager - INFO - Backing store finalized: client_type=DatasetClientStoreType.MEMORY_MAP format=MemoryMapFormat.CONVERSATION data_file_path=PosixPath('/tmp/aiperf_mmap_41eff74f37e8/dataset.dat') index_file_path=PosixPath('/tmp/aiperf_mmap_41eff74f37e8/index.dat') conversation_count=9602 total_size_bytes=2453104284 compressed=False compressed_data_file_path=None compressed_index_file_path=None compressed_size_bytes=0
+2026-12-26 07:10:35.801 - dataset_manager - INFO - sampling strategy: sequential, unique conversations: 9602, unique turn count: 68266
+2026-12-26 07:10:36.240 - dataset_manager - INFO - Skipping inputs.json generation
+2026-12-26 07:10:37.228 - aiperf.timing.trajectory_source - INFO - TrajectorySource: built 8 trajectories from 393 traces
+2026-12-26 07:10:37.228 - aiperf.timing.trajectory_source - INFO -   range cfg=[0.25, 0.75]  observed sample pct: min= 35% median= 51% max= 74%
+2026-12-26 07:10:37.228 - aiperf.timing.trajectory_source - INFO -     lane=00  sample_time= 53%  root_next= 45/61  ( 74% turns)  live=1 ready=1  trace_id=002001296e8a8c38ad9d7cc436d691afc602
+2026-12-26 07:10:37.228 - aiperf.timing.trajectory_source - INFO -     lane=01  sample_time= 49%  root_next=  5/33  ( 15% turns)  live=1 ready=1  trace_id=006c98de37d819e95b0840e25426bb7ca99d
+2026-12-26 07:10:37.228 - aiperf.timing.trajectory_source - INFO -     lane=02  sample_time= 67%  root_next= 24/29  ( 83% turns)  live=1 ready=1  trace_id=00ca01c4aaeccee751ae6285beb54dea262f
+2026-12-26 07:10:37.228 - aiperf.timing.trajectory_source - INFO -     lane=03  sample_time= 56%  root_next=  0/16  (  0% turns)  live=1 ready=1  trace_id=0196085d85d2075a50b74cd8795ffbdcea9a
+2026-12-26 07:10:37.228 - aiperf.timing.trajectory_source - INFO -     lane=04  sample_time= 47%  root_next=  0/13  (  0% turns)  live=2 ready=2  trace_id=02bc0afb13f7a2d9efa86c28511261d85c0e
+2026-12-26 07:10:37.229 - aiperf.timing.trajectory_source - INFO -     lane=05  sample_time= 47%  root_next= 17/28  ( 61% turns)  live=1 ready=1  trace_id=03e110ac6921c2fe9ac7772a9654314a2beb
+2026-12-26 07:10:37.229 - aiperf.timing.trajectory_source - INFO -     lane=06  sample_time= 74%  root_next=  0/54  (  0% turns)  live=13 ready=13  trace_id=0470d446a4514dfe0c6ad0be92853bd13287
+2026-12-26 07:10:37.229 - aiperf.timing.trajectory_source - INFO -     lane=07  sample_time= 35%  root_next=  3/7   ( 43% turns)  live=1 ready=1  trace_id=04dba6fe621301a1d01fd63b8d02c9645c48
+2026-12-26 07:10:37.229 - PhaseOrchestrator_1663f9fb - INFO - Initialized 2 phase(s): ['Warmup', 'Profiling']
+2026-12-26 07:10:37.467 - dataset_manager - INFO - Dataset client initialized and freed 9602 conversations from memory
+2026-12-26 07:10:39.966 - aiperf.dataset.mmap_cache - INFO - Populated mmap cache entry /root/.cache/aiperf/dataset_mmap/4317a0c11868859958bb64558368993f
+2026-12-26 07:10:39.972 - dataset_manager - INFO - Dataset configured in 131.55 seconds
+2026-12-26 07:10:39.973 - system_controller - INFO - All services configured in 135.09 seconds
+2026-12-26 07:10:39.973 - system_controller - INFO - AIPerf System is CONFIGURED
+2026-12-26 07:10:39.975 - system_controller - INFO - All services started profiling successfully
+2026-12-26 07:10:39.975 - system_controller - INFO - AIPerf System is PROFILING
+2026-12-26 07:10:40.214 - PhaseRunner - NOTICE - Phase warmup (warmup) started | target: 87 requests
+2026-12-26 07:10:40.215 - AgenticReplayTiming - INFO - WARMUP execute: dispatching 7 trajectory credits
+2026-12-26 07:10:40.216 - records_manager - INFO - Credit phase start: warmup
+2026-12-26 07:10:40.216 - AgenticReplayTiming - INFO - WARMUP count budget: 10 additional requests per lane after 7 mandatory snapshot primers
+2026-12-26 07:10:40.216 - AgenticReplayTiming - INFO - WARMUP spread: 0.0s ramp aligning 7 request(s) on t* (earliest fires at 0, last at 0.0s)
+2026-12-26 07:11:10.222 - PhaseRunner - INFO - Phase warmup progress | returned=3/87 | sent=7 | in_flight=4 | errors=0 | elapsed=30.0s
+2026-12-26 07:11:35.479 - aiperf.timing.replay_dependencies - INFO - Replay interval barriers active: 68266 requests, 34015 gated turns, join-widths={1: 26371, 2: 5215, 3: 1416, 4: 473, 5: 151, 6: 80, 7: 62, 8: 91, 9: 72, 10: 51, 11: 20, 12: 9, 13: 2, 14: 2}
+2026-12-26 07:11:35.479 - AgenticReplayTiming - INFO - WARMUP cache pressure: replaying live trajectories until each lane reaches 10 additional requests with zero idle delay and max_tokens=1
+2026-12-26 07:11:40.227 - PhaseRunner - INFO - Phase warmup progress | returned=7/87 | sent=23 | in_flight=16 | errors=0 | elapsed=60.0s
+2026-12-26 07:12:10.229 - PhaseRunner - INFO - Phase warmup progress | returned=46/87 | sent=55 | in_flight=9 | errors=0 | elapsed=90.0s
+2026-12-26 07:12:40.233 - PhaseRunner - INFO - Phase warmup progress | returned=80/87 | sent=84 | in_flight=4 | errors=0 | elapsed=120.0s
+2026-12-26 07:12:44.760 - AgenticReplayTiming - INFO - WARMUP cache pressure request budget reached: 10 additional requests on each of 8 lanes; draining requests
+2026-12-26 07:12:44.761 - PhaseRunner - NOTICE - Phase warmup (warmup) sending complete | sent=87, completed=86, in_flight=1 | sessions: sent=8, completed=3
+2026-12-26 07:12:47.763 - PhaseRunner - INFO - All accelerated-warmup wire requests returned; preserving paused DAG work for profiling handoff.
+2026-12-26 07:12:47.764 - PhaseRunner - NOTICE - Phase warmup (warmup) complete | completed=87, cancelled=0, errors=0 | sessions: completed=3, cancelled=0 | elapsed=127.55s
+2026-12-26 07:12:47.764 - AgenticReplayTiming - INFO - Global system-idle cap summary: limit=10s, jumps=0, skipped=0.000s
+2026-12-26 07:12:47.766 - AgenticReplayTiming - INFO - WARMUP cache pressure handoff: persisted 24 live streams
+2026-12-26 07:12:47.766 - aiperf.timing.branch_orchestrator - INFO - BranchOrchestrator stats: spawned=22 completed=3 errored=0 suspended=1 resumed=0 parents_failed_due_to_child_error=0 joins_suppressed=0 delayed=0
+2026-12-26 07:12:47.766 - PhaseRunner - INFO - Session-tree slots for phase warmup: peak_open=8 (target concurrency 8); released 8 still-open at teardown; late_events=0
+2026-12-26 07:12:47.994 - aiperf.timing.replay_dependencies - INFO - Replay interval barriers active: 68266 requests, 34015 gated turns, join-widths={1: 26371, 2: 5215, 3: 1416, 4: 473, 5: 151, 6: 80, 7: 62, 8: 91, 9: 72, 10: 51, 11: 20, 12: 9, 13: 2, 14: 2}
+2026-12-26 07:12:47.994 - AgenticReplayTiming - INFO - PROFILING setup: 8 trajectory lanes; recycle draws roots from the dataset sampler
+2026-12-26 07:12:47.994 - AgenticReplayTiming - INFO - PROFILING: 3 rootless + 1 gated-parent lanes of 8 dispatch no root credit at start and hold a lane credit instead (so they still count toward concurrency); rootless lanes recycle into a fresh root once their background subagents drain
+2026-12-26 07:12:47.995 - PhaseRunner - NOTICE - Phase profiling (profiling) started | phase_index=0 | profiling_index=0 | target: 180.0s duration
+2026-12-26 07:12:47.995 - records_manager - INFO - Credit phase start: profiling
+2026-12-26 07:12:48.000 - PhaseRunner - INFO - Waiting for event 'profiling phase sending' with timeout of 179.99466257s
+2026-12-26 07:12:48.000 - AgenticReplayTiming - INFO - PROFILING execute: resuming 8 trajectory sessions (spread; first-request spread 52647.2s)
+2026-12-26 07:12:48.001 - EventLoopMonitor - WARNING - Event loop for timing_manager is taking too long to run. Overhead: 155.31ms
+2026-12-26 07:13:24.728 - records_manager - INFO - [realtime 00:36 profiling]
+2026-12-26 07:13:24.729 - records_manager - INFO -   rps=0.0 (avg 0.0)  tput_in=3,156/s  tput_out=27/s  done=1 ok=1 err=0
+2026-12-26 07:13:24.729 - records_manager - INFO -   ttft    p50= 1,822ms  p75= 1,822ms  p95= 1,822ms  p99= 1,822ms
+2026-12-26 07:13:24.729 - records_manager - INFO -   itl     p50=    35ms  p75=    35ms  p95=    35ms  p99=    35ms
+2026-12-26 07:13:24.729 - records_manager - INFO -   e2e     p50=24,466ms  p75=24,466ms  p95=24,466ms  p99=24,466ms
+2026-12-26 07:13:24.729 - records_manager - INFO -   intvty  p50=      29  p75=      29  p95=      29  p99=      29  (1/tpot tok/s)
+2026-12-26 07:13:24.729 - records_manager - INFO -   isl     p50=  77,211  p75=  77,211  p90=  77,211  p99=  77,211  (tokens)
+2026-12-26 07:13:24.729 - records_manager - INFO -   osl     p50=     657  p75=     657  p90=     657  p99=     657  (tokens)
+2026-12-26 07:13:24.729 - records_manager - INFO -   tot     in=77,211  out=657
+2026-12-26 07:13:24.729 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=92.5%
+2026-12-26 07:13:54.737 - records_manager - INFO - [realtime 01:06 profiling]
+2026-12-26 07:13:54.737 - records_manager - INFO -   rps=0.1 (avg 0.1)  tput_in=4,622/s  tput_out=24/s  done=3 ok=3 err=0
+2026-12-26 07:13:54.737 - records_manager - INFO -   ttft    p50= 1,723ms  p75= 1,772ms  p95= 1,812ms  p99= 1,820ms
+2026-12-26 07:13:54.737 - records_manager - INFO -   itl     p50=    35ms  p75=    36ms  p95=    37ms  p99=    37ms
+2026-12-26 07:13:54.737 - records_manager - INFO -   e2e     p50=23,299ms  p75=23,882ms  p95=24,350ms  p99=24,443ms
+2026-12-26 07:13:54.737 - records_manager - INFO -   intvty  p50=      29  p75=      32  p95=      34  p99=      34  (1/tpot tok/s)
+2026-12-26 07:13:54.737 - records_manager - INFO -   isl     p50=  81,052  p75=  82,141  p90=  82,794  p99=  83,186  (tokens)
+2026-12-26 07:13:54.737 - records_manager - INFO -   osl     p50=     586  p75=     622  p90=     643  p99=     656  (tokens)
+2026-12-26 07:13:54.737 - records_manager - INFO -   tot     in=241,493  out=1,254
+2026-12-26 07:13:54.737 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=92.6%
+2026-12-26 07:14:24.745 - records_manager - INFO - [realtime 01:36 profiling]
+2026-12-26 07:14:24.745 - records_manager - INFO -   rps=0.0 (avg 0.0)  tput_in=3,520/s  tput_out=19/s  done=4 ok=4 err=0
+2026-12-26 07:14:24.745 - records_manager - INFO -   ttft    p50= 1,623ms  p75= 1,748ms  p95= 1,807ms  p99= 1,819ms
+2026-12-26 07:14:24.745 - records_manager - INFO -   itl     p50=    34ms  p75=    35ms  p95=    37ms  p99=    37ms
+2026-12-26 07:14:24.745 - records_manager - INFO -   e2e     p50=18,285ms  p75=23,590ms  p95=24,291ms  p99=24,431ms
+2026-12-26 07:14:24.745 - records_manager - INFO -   intvty  p50=      30  p75=      31  p95=      33  p99=      34  (1/tpot tok/s)
+2026-12-26 07:14:24.745 - records_manager - INFO -   isl     p50=  79,132  p75=  81,596  p90=  82,577  p99=  83,165  (tokens)
+2026-12-26 07:14:24.745 - records_manager - INFO -   osl     p50=     470  p75=     604  p90=     636  p99=     655  (tokens)
+2026-12-26 07:14:24.745 - records_manager - INFO -   tot     in=294,718  out=1,609
+2026-12-26 07:14:24.745 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=92.5%
+2026-12-26 07:14:54.753 - records_manager - INFO - [realtime 02:06 profiling]
+2026-12-26 07:14:54.753 - records_manager - INFO -   rps=0.1 (avg 0.0)  tput_in=3,136/s  tput_out=38/s  done=6 ok=6 err=0
+2026-12-26 07:14:54.754 - records_manager - INFO -   ttft    p50= 1,520ms  p75= 1,673ms  p95= 1,797ms  p99= 1,817ms
+2026-12-26 07:14:54.754 - records_manager - INFO -   itl     p50=    33ms  p75=    34ms  p95=    37ms  p99=    37ms
+2026-12-26 07:14:54.754 - records_manager - INFO -   e2e     p50=20,534ms  p75=24,174ms  p95=69,615ms  p99=81,654ms
+2026-12-26 07:14:54.754 - records_manager - INFO -   intvty  p50=      30  p75=      32  p95=      34  p99=      34  (1/tpot tok/s)
+2026-12-26 07:14:54.754 - records_manager - INFO -   isl     p50=  65,988  p75=  80,092  p90=  82,141  p99=  83,121  (tokens)
+2026-12-26 07:14:54.754 - records_manager - INFO -   osl     p50=     558  p75=     639  p90=   1,608  p99=   2,464  (tokens)
+2026-12-26 07:14:54.754 - records_manager - INFO -   tot     in=389,270  out=4,697
+2026-12-26 07:14:54.754 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=92.6%
+2026-12-26 07:15:24.760 - records_manager - INFO - [realtime 02:36 profiling]
+2026-12-26 07:15:24.761 - records_manager - INFO -   rps=0.0 (avg 0.1)  tput_in=3,440/s  tput_out=37/s  done=7 ok=7 err=0
+2026-12-26 07:15:24.761 - records_manager - INFO -   ttft    p50= 1,523ms  p75= 1,728ms  p95= 1,795ms  p99= 1,816ms
+2026-12-26 07:15:24.761 - records_manager - INFO -   itl     p50=    33ms  p75=    36ms  p95=    37ms  p99=    37ms
+2026-12-26 07:15:24.761 - records_manager - INFO -   e2e     p50=17,769ms  p75=23,882ms  p95=66,605ms  p99=81,052ms
+2026-12-26 07:15:24.761 - records_manager - INFO -   intvty  p50=      30  p75=      32  p95=      34  p99=      34  (1/tpot tok/s)
+2026-12-26 07:15:24.761 - records_manager - INFO -   isl     p50=  77,211  p75=  81,886  p90=  82,924  p99=  83,199  (tokens)
+2026-12-26 07:15:24.761 - records_manager - INFO -   osl     p50=     529  p75=     622  p90=   1,418  p99=   2,445  (tokens)
+2026-12-26 07:15:24.761 - records_manager - INFO -   tot     in=471,990  out=5,052
+2026-12-26 07:15:24.761 - records_manager - INFO -   trace  theoretical_prefix_cache_hit=92.7%
+2026-12-26 07:15:47.995 - PhaseRunner - INFO - Timeout of 179.99466257s elapsed for event 'profiling phase sending'
+2026-12-26 07:15:47.996 - PhaseRunner - NOTICE - Phase profiling (profiling) sending complete | sent=8, completed=7, in_flight=1 | sessions: sent=3, completed=0 | timeout_triggered=True
+2026-12-26 07:15:47.996 - PhaseRunner - INFO - Waiting for event 'profiling phase credits returned' with timeout of 29.998159249999986s
+2026-12-26 07:15:47.997 - records_manager - INFO - Sent 8 requests. Waiting for all to complete...
+2026-12-26 07:16:17.995 - PhaseRunner - INFO - Timeout of 29.998159249999986s elapsed for event 'profiling phase credits returned'
+2026-12-26 07:16:17.995 - PhaseRunner - WARNING - Phase profiling timed out, cancelling all credits. Stats: sent=8, completed=7, cancelled=0, in_flight=1
+2026-12-26 07:16:17.995 - StickyCreditRouter_8bd915d3 - INFO - Sent cancellation requests for 1 in-flight credits across 1 workers
+2026-12-26 07:16:17.995 - PhaseRunner - INFO - Waiting for all cancelled credits to be returned for phase profiling. Need 1 more credits.
+2026-12-26 07:16:17.996 - PhaseRunner - INFO - All cancelled credits returned for phase profiling
+2026-12-26 07:16:17.996 - PhaseRunner - NOTICE - Phase profiling (profiling) complete | completed=7, cancelled=1, errors=0 | sessions: completed=0, cancelled=0 | elapsed=210.00s | grace_period_timeout=True
+2026-12-26 07:16:17.997 - AgenticReplayTiming - INFO - Global system-idle cap summary: limit=10s, jumps=0, skipped=0.000s
+2026-12-26 07:16:17.997 - aiperf.timing.branch_orchestrator - INFO - BranchOrchestrator stats: spawned=19 completed=0 errored=0 suspended=1 resumed=0 parents_failed_due_to_child_error=0 joins_suppressed=1 delayed=0
+2026-12-26 07:16:17.997 - PhaseRunner - INFO - Session-tree slots for phase profiling: peak_open=8 (target concurrency 8); released 3 still-open at teardown; late_events=0
+2026-12-26 07:16:17.997 - PhaseOrchestrator_1663f9fb - NOTICE - All credits completed
+2026-12-26 07:16:17.997 - records_manager - INFO - Received CREDIT_PHASE_COMPLETE message, Phase complete: PhaseRecordsStats(phase=CreditPhase.PROFILING, phase_index=0, profiling_index=0, phase_name='profiling', phase_kind='profiling', start_ns=1798269167994915170, sent_end_ns=1798269347996022520, requests_end_ns=1798269377996676030, baseline_start_ns=1798269167994877260, baseline_end_ns=1798269377996683450, total_expected_requests=None, expected_duration_sec=None, expected_num_sessions=None, expected_grace_period_sec=None, final_requests_sent=None, final_requests_completed=7, final_requests_cancelled=1, final_request_errors=0, final_sent_sessions=None, final_completed_sessions=None, final_cancelled_sessions=None, timeout_triggered=True, grace_period_timeout_triggered=True, was_cancelled=False, records_end_ns=None, success_records=7, error_records=0)
+2026-12-26 07:16:17.997 - records_manager - NOTICE - All requests have completed, please wait for the results to be processed (currently 7 of 7 records processed)...
+2026-12-26 07:16:17.997 - system_controller - INFO - Received credits complete from 'timing_manager'
+2026-12-26 07:16:17.998 - records_manager - INFO - Processed 7 valid requests and 0 errors (7 total).
+2026-12-26 07:16:17.998 - records_manager - INFO - Received all records, processing now...
+2026-12-26 07:16:17.998 - records_manager - INFO - All credits complete, please wait for the results to be processed...
+2026-12-26 07:16:17.999 - records_manager - INFO - Waiting 2.0s for server metrics flush period...
+2026-12-26 07:16:19.996 - records_manager - INFO - Processing records results...
+2026-12-26 07:16:20.250 - records_manager - INFO - Skipping profiling metric coverage validation for 'profiling': configured duration 180.0s is below scenario minimum 900s.
+2026-12-26 07:16:20.262 - records_manager - INFO - _finalize_and_process_results completed
+2026-12-26 07:16:20.267 - system_controller - INFO - All results received, initiating shutdown
+2026-12-26 07:16:20.768 - MultiProcessServiceManager_34408877 - WARNING - Service dataset_manager process (pid: 89) still alive after bus shutdown grace; killing (SIGKILL / TerminateProcess — children ignore SIGTERM)
+2026-12-26 07:16:20.771 - MultiProcessServiceManager_34408877 - WARNING - Service worker process (pid: 96) still alive after bus shutdown grace; killing (SIGKILL / TerminateProcess — children ignore SIGTERM)
+2026-12-26 07:16:20.771 - MultiProcessServiceManager_34408877 - WARNING - Service worker process (pid: 97) still alive after bus shutdown grace; killing (SIGKILL / TerminateProcess — children ignore SIGTERM)
+2026-12-26 07:16:20.772 - MultiProcessServiceManager_34408877 - WARNING - Service worker process (pid: 98) still alive after bus shutdown grace; killing (SIGKILL / TerminateProcess — children ignore SIGTERM)
+2026-12-26 07:16:20.772 - MultiProcessServiceManager_34408877 - WARNING - Service worker process (pid: 99) still alive after bus shutdown grace; killing (SIGKILL / TerminateProcess — children ignore SIGTERM)
+2026-12-26 07:16:20.773 - MultiProcessServiceManager_34408877 - WARNING - Service worker process (pid: 100) still alive after bus shutdown grace; killing (SIGKILL / TerminateProcess — children ignore SIGTERM)
+2026-12-26 07:16:20.773 - MultiProcessServiceManager_34408877 - WARNING - Service worker process (pid: 101) still alive after bus shutdown grace; killing (SIGKILL / TerminateProcess — children ignore SIGTERM)
+2026-12-26 07:16:20.774 - MultiProcessServiceManager_34408877 - WARNING - Service worker process (pid: 102) still alive after bus shutdown grace; killing (SIGKILL / TerminateProcess — children ignore SIGTERM)
+2026-12-26 07:16:20.774 - MultiProcessServiceManager_34408877 - WARNING - Service worker process (pid: 103) still alive after bus shutdown grace; killing (SIGKILL / TerminateProcess — children ignore SIGTERM)
+2026-12-26 07:16:21.727 - ExporterManager - INFO - Exporting all records
+2026-12-26 07:16:21.931 - ExporterManager - INFO - Exporting console data

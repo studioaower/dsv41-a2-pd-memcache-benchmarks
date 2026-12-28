@@ -1,0 +1,106 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mindie-motor-kv-conductor
+  labels:
+    app: mindie-motor-kv-conductor
+  namespace: dsv41-motor-1226
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mindie-motor-kv-conductor
+  template:
+    metadata:
+      labels:
+        app: mindie-motor-kv-conductor
+        deploy-name: mindie-motor-kv-conductor
+    spec:
+      terminationGracePeriodSeconds: 0
+      automountServiceAccountToken: false
+      securityContext:
+        fsGroup: 1001
+      containers:
+      - image: swr.cn-south-1.myhuaweicloud.com/ascendhub/mindie-motor:3.2.0-vllm_ascend0.30.0-a2-ubuntu22.04-py3.12
+        imagePullPolicy: IfNotPresent
+        name: mindie-motor-kv-conductor
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          seccompProfile:
+            type: Unconfined
+        env:
+        - name: POD_IP
+          valueFrom:
+            fieldRef:
+              fieldPath: status.podIP
+        - name: CONFIGMAP_PATH
+          value: /mnt/configmap
+        - name: CONFIG_PATH
+          value: /usr/local/Ascend/pyMotor/conf
+        - name: ROLE
+          value: kv_conductor
+        - name: RUST_LOG
+          value: info
+        - name: KV_CONDUCTOR_SERVICE
+          value: kv-conductor
+        - name: KVS_MASTER_SERVICE
+          value: mindie-motor-kvs-master.dsv41-motor-1226.svc.cluster.local
+        command:
+        - /bin/bash
+        - -c
+        - source /mnt/configmap/boot.sh;
+        resources:
+          requests:
+            memory: 2Gi
+            cpu: '4'
+          limits:
+            memory: 4Gi
+            cpu: '8'
+        volumeMounts:
+        - name: motor-config
+          mountPath: /mnt/configmap
+        - name: mnt
+          mountPath: /mnt
+        - name: coredump
+          mountPath: /var/coredump
+        - name: ascend-driver
+          mountPath: /usr/local/Ascend/driver
+      volumes:
+      - name: motor-config
+        configMap:
+          name: motor-config
+          defaultMode: 360
+      - name: mnt
+        hostPath:
+          path: /mnt
+      - name: coredump
+        hostPath:
+          path: /var/coredump
+          type: DirectoryOrCreate
+      - name: ascend-driver
+        hostPath:
+          path: /usr/local/Ascend/driver
+      nodeSelector:
+        dsv41-motor-1226: decode
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: mindie-motor-kv-conductor
+  name: kv-conductor
+  namespace: dsv41-motor-1226
+spec:
+  ports:
+  - port: 13333
+    protocol: TCP
+    targetPort: 13333
+  selector:
+    app: mindie-motor-kv-conductor
+  sessionAffinity: None
+  type: ClusterIP
+status:
+  loadBalancer: {}

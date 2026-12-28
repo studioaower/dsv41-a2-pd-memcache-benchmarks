@@ -1,0 +1,866 @@
+[root@hostname-8zuhu p1]# pwd
+/data01/p1
+[root@hostname-8zuhu p1]# cat server.sh
+python launch_online_dp.py --dp-size 2 --tp-size 8 --dp-size-local 1 --dp-rank-start 1 --dp-address 178.27.3.199 --dp-rpc-port 12321 --vllm-start-port 7100 >output.log 2>&1 &
+[root@hostname-8zuhu p1]# cat launch_online_dp.py
+import argparse
+import multiprocessing
+import os
+import subprocess
+import sys
+
+def parse_args():
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--dp-size",
+        type=int,
+        required=True,
+        help="Data parallel size."
+    )
+    parser.add_argument(
+        "--tp-size",
+        type=int,
+        default=1,
+        help="Tensor parallel size."
+    )
+    parser.add_argument(
+        "--dp-size-local",
+        type=int,
+        default=-1,
+        help="Local data parallel size."
+    )
+    parser.add_argument(
+        "--dp-rank-start",
+        type=int,
+        default=0,
+        help="Starting rank for data parallel."
+    )
+    parser.add_argument(
+        "--dp-address",
+        type=str,
+        required=True,
+        help="IP address for data parallel master node."
+    )
+    parser.add_argument(
+        "--dp-rpc-port",
+        type=str,
+        default=12345,
+        help="Port for data parallel master node."
+    )
+    parser.add_argument(
+        "--vllm-start-port",
+        type=int,
+        default=9000,
+        help="Starting port for the engine."
+    )
+    return parser.parse_args()
+
+args = parse_args()
+dp_size = args.dp_size
+tp_size = args.tp_size
+dp_size_local = args.dp_size_local
+if dp_size_local == -1:
+    dp_size_local = dp_size
+dp_rank_start = args.dp_rank_start
+dp_address = args.dp_address
+dp_rpc_port = args.dp_rpc_port
+vllm_start_port = args.vllm_start_port
+
+def run_command(visible_devices, dp_rank, vllm_engine_port):
+    command = [
+        "bash",
+        "./run_dp_template.sh",
+        visible_devices,
+        str(vllm_engine_port),
+        str(dp_size),
+        str(dp_rank),
+        dp_address,
+        dp_rpc_port,
+        str(tp_size),
+    ]
+    subprocess.run(command, check=True)
+
+if __name__ == "__main__":
+    template_path = "./run_dp_template.sh"
+    if not os.path.exists(template_path):
+        print(f"Template file {template_path} does not exist.")
+        sys.exit(1)
+
+    processes = []
+    num_cards = dp_size_local * tp_size
+    for i in range(dp_size_local):
+        dp_rank = dp_rank_start + i
+        vllm_engine_port = vllm_start_port + i
+        visible_devices = ",".join(str(x) for x in range(i * tp_size, (i + 1) * tp_size))
+        process = multiprocessing.Process(target=run_command,
+                                        args=(visible_devices, dp_rank,
+                                                vllm_engine_port))
+        processes.append(process)
+        process.start()
+
+    for process in processes:
+        process.join()
+[root@hostname-8zuhu p1]# cat run_dp_template.sh
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+NIC_NAME="data0.173"
+LOCAL_IP="178.27.3.202"
+MODEL_PATH="/data01/DeepSeek-V4.1-Flash-1017-w8a8"
+MEMCACHE_INSTALL_PATH="/usr/local/python3.12.16/lib/python3.12/site-packages"
+MEMCACHE_CONFIG_DIR="$(pwd)"
+
+export no_proxy="127.0.0.1,localhost,<PREFILL_NODE_1_IP>,<PREFILL_NODE_2_IP>,<DECODE_NODE_1_IP>,<DECODE_NODE_2_IP>"
+export HCCL_IF_IP="$LOCAL_IP"
+export GLOO_SOCKET_IFNAME="$NIC_NAME"
+export TP_SOCKET_IFNAME="$NIC_NAME"
+export HCCL_SOCKET_IFNAME="$NIC_NAME"
+export VLLM_HOST_IP="$LOCAL_IP"
+export VLLM_USE_V2_MODEL_RUNNER=0
+export VLLM_ENGINE_READY_TIMEOUT_S=360000
+export HCCL_BUFFSIZE=1024
+export HCCL_CONNECT_TIMEOUT=1200
+export HCCL_INTRA_ROCE_ENABLE=1
+export HCCL_OP_EXPANSION_MODE="AIV"
+export PYTORCH_NPU_ALLOC_CONF=expandable_segments:True
+export LD_PRELOAD=/usr/lib/aarch64-linux-gnu/libjemalloc.so.2
+export ASCEND_RT_VISIBLE_DEVICES=$1
+
+# Parameters required by the Memcache KV Cache Pool.
+export PYTHONHASHSEED=0
+export MMC_LOCAL_CONFIG_PATH="$MEMCACHE_CONFIG_DIR/mmc-local.conf"
+export LD_LIBRARY_PATH="$MEMCACHE_INSTALL_PATH/memcache_hybrid/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}:/usr/local/lib/"
+
+
+vllm serve "$MODEL_PATH" \
+    --host 0.0.0.0 \
+    --port $2 \
+    --data-parallel-size $3 \
+    --data-parallel-rank $4 \
+    --data-parallel-address $5 \
+    --data-parallel-rpc-port $6 \
+    --tensor-parallel-size $7 \
+    --enable-expert-parallel \
+    --seed 1024 \
+    --served-model-name dsv41 \
+    --max-model-len 262144 \
+    --max-num-batched-tokens 16384 \
+    --max-num-seqs 256 \
+    --speculative-config '{"num_speculative_tokens":5,"method":"dspark"}' \
+    --trust-remote-code \
+    --block-size 128 \
+    --tokenizer-mode deepseek_v41 \
+    --reasoning-parser deepseek_v41 \
+    --tool-call-parser deepseek_v41 \
+    --enable-auto-tool-choice \
+    --safetensors-load-strategy lazy \
+    --gpu-memory-utilization 0.9 \
+    --quantization ascend \
+    --enforce-eager \
+    --enable-prefix-caching \
+    --engram-config '{"cpu_offload":true,"dp_shared_memory":true}' \
+    --additional-config '{
+        "enable_cpu_binding":true,
+        "enable_dsa_cp":true,
+        "enable_flashcomm1":true,
+        "enable_shared_expert_dp":true
+    }' \
+    --kv-transfer-config '{
+        "kv_connector":"MultiConnector",
+        "kv_role":"kv_producer",
+        "kv_port":"30000",
+        "kv_connector_extra_config":{
+            "connectors":[
+                {
+                    "kv_connector":"MooncakeHybridConnector",
+                    "kv_role":"kv_producer",
+                    "kv_port":"30000",
+                    "kv_connector_extra_config":{
+                        "prefill":{"dp_size":2,"tp_size":8},
+                        "decode":{"dp_size":8,"tp_size":2}
+                    }
+                },
+                {
+                    "kv_connector":"AscendStoreConnector",
+                    "kv_role":"kv_producer",
+                    "kv_connector_extra_config":{
+                        "backend":"memcache",
+                        "lookup_rpc_port":"0",
+                        "use_layerwise":false
+                    }
+                }
+            ]
+        }
+    }' \
+    --profiler-config \
+    '{
+        "profiler": "torch",
+        "torch_profiler_dir": "/data01/dsv41_flash_test_p2d2-v0/prof/",
+        "torch_profiler_with_stack": false
+    }'
+[root@hostname-8zuhu p1]# cat mmc-local.conf
+ock.mmc.meta_service_url = tcp://178.27.3.199:5000
+ock.mmc.local_service.config_store_url = tcp://178.27.3.199:6000
+ock.mmc.log_level = error
+ock.mmc.local_service.world_size = 256
+ock.mmc.local_service.protocol = device_rdma
+ock.mmc.local_service.dram.size = 0GB
+ock.mmc.local_service.max.dram.size = 1024GB
+ock.mmc.local_service.storage.enabled = false
+[root@hostname-8zuhu p1]# cat mmc-local-standalone.conf
+ock.mmc.meta_service_url = tcp://178.27.3.199:5000
+ock.mmc.local_service.config_store_url = tcp://178.27.3.199:6000
+ock.mmc.log_level = error
+ock.mmc.local_service.world_size = 256
+ock.mmc.local_service.protocol = device_rdma
+ock.mmc.local_service.dram.size = 100GB
+ock.mmc.local_service.max.dram.size = 1024GB
+ock.mmc.local_service.storage.enabled = false
+[root@hostname-8zuhu p1]# cat memcache_standalone.py
+import time
+
+from memcache_hybrid import DistributedObjectStore
+
+
+store = DistributedObjectStore()
+result = store.init(0)
+if result != 0:
+    raise RuntimeError(f"Failed to initialize Memcache: {result}")
+print("Successfully initialized Memcache")
+
+while True:
+    time.sleep(1)
+[root@hostname-8zuhu p1]# cat run_local_standalone.sh
+export MMC_LOCAL_CONFIG_PATH="./mmc-local-standalone.conf"
+nohup python3 memcache_standalone.py    > local_standalone.log 2>&1 &
+[root@hostname-8zuhu p1]# cat local_standalone.log
+2026-12-26 05:42:51.005791 TRACE [183-183][MMC mmc_configuration.cpp:54 Setup] Try to load config from file ./mmc-local-standalone.conf
+2026-12-26 05:42:51.008409 INFO [183-183][MMC mmc_configuration.cpp:159 LoadFromFile] Loaded 8 config items:
+2026-12-26 05:42:51.008663 INFO [183-183][MMC mmc_configuration.cpp:167 LoadFromFile]   ock.mmc.meta_service_url = tcp://178.27.3.199:5000
+2026-12-26 05:42:51.008672 INFO [183-183][MMC mmc_configuration.cpp:167 LoadFromFile]   ock.mmc.local_service.config_store_url = tcp://178.27.3.199:6000
+2026-12-26 05:42:51.008676 INFO [183-183][MMC mmc_configuration.cpp:167 LoadFromFile]   ock.mmc.log_level = error
+2026-12-26 05:42:51.008680 INFO [183-183][MMC mmc_configuration.cpp:167 LoadFromFile]   ock.mmc.local_service.world_size = 256
+2026-12-26 05:42:51.008684 INFO [183-183][MMC mmc_configuration.cpp:167 LoadFromFile]   ock.mmc.local_service.protocol = device_rdma
+2026-12-26 05:42:51.008688 INFO [183-183][MMC mmc_configuration.cpp:167 LoadFromFile]   ock.mmc.local_service.dram.size = 100GB
+2026-12-26 05:42:51.008691 INFO [183-183][MMC mmc_configuration.cpp:167 LoadFromFile]   ock.mmc.local_service.max.dram.size = 1024GB
+2026-12-26 05:42:51.008695 INFO [183-183][MMC mmc_configuration.cpp:167 LoadFromFile]   ock.mmc.local_service.storage.enabled = false
+2026-12-26 05:42:51.008699 INFO [183-183][MMC mmc_configuration.cpp:783 ResolveAllUrlDomains] start resolving all URL domains.
+2026-12-26 05:42:51.009029 INFO [183-183][MMC mmc_configuration.h:609 ValidateLocalServiceConfig] After alignment 1GB, ock.mmc.local_service.dram.size is 107374182400, ock.mmc.local_service.max.dram.size is 1099511627776
+2026-12-26 05:42:51.009036 INFO [183-183][MMC mmc_configuration.h:612 ValidateLocalServiceConfig] After alignment 1GB, ock.mmc.local_service.hbm.size is 0, ock.mmc.local_service.max.hbm.size is 0
+2026-12-26 05:42:51.009509 TRACE [183-183][MMC mmc_local_service_default.cpp:107 Start] Starting meta service local_service
+2026-12-26 05:42:51.009877 TRACE [183-183][MMC smem_bm_api.cpp:98 LoadLibrary] MFSmemApi LoadLibrary: dlopen libmf_smem.so
+2026-12-26 05:42:51.009909 TRACE [183-183][MMC smem_bm_api.cpp:120 LoadLibrary] MFSmemApi LoadLibrary: loaded 23 smem_bm symbols from libmf_smem.so
+2026-12-26 05:42:51.010115 TRACE [183-183][SMEM smem.cpp:45 smem_init] smem init successfully, library version: 1.3.0, build time: Oct 27 2026 15:41:36, commit: 9dc22e2a54fb8de28ba79ee77c714cded2086eb9
+2026-12-26 05:42:51.012032 TRACE [183-188][AccLink acc_tcp_link_delay_cleanup.h:116 RunInThread] AccDelay cleanup thread thread started
+2026-12-26 05:42:51.012225 TRACE [183-189][AccLink acc_tcp_worker.cpp:154 RunInThread] Worker [name AccWrk, index 0, cpu -1, thread-priority 0, poll-timeout-ms 500] progress thread started
+2026-12-26 05:42:51.012419 TRACE [183-190][AccLink acc_tcp_worker.cpp:154 RunInThread] Worker [name AccWrk, index 1, cpu -1, thread-priority 0, poll-timeout-ms 500] progress thread started
+2026-12-26 05:42:51.013160 TRACE [183-183][AccLink acc_tcp_server_default.cpp:710 Handshake] Connect to 178.27.3.199:6000 successfully, with ssl disable
+2026-12-26 05:42:51.014037 TRACE [183-183][SMEM smem_bm_entry_manager.cpp:92 Initialize] initialize store(tcp://178.27.3.199:6000) world size(256) device(0) OK.
+2026-12-26 05:43:01.111714 TRACE [183-183][HYBM hybm_entry.cpp:116 hybm_init] hybm init successfully, library version: 1.3.0, build time: Oct 27 2026 15:41:14, commit: 9dc22e2a54fb8de28ba79ee77c714cded2086eb9, deviceId: 0
+2026-12-26 05:43:01.111753 TRACE [183-183][SMEM smem_bm.cpp:116 smem_bm_init] smem_bm_init success.  config_ip: tcp://178.27.3.199:6000
+2026-12-26 05:43:01.112306 TRACE [183-183][HYBM hybm_entity_default.cpp:105 InitTagManager] Success to init tag manager data op type:4
+2026-12-26 05:43:04.419526 TRACE [183-183][HYBM device_rdma_transport_manager.cpp:710 RaRdevInit] initialize RDev success.
+2026-12-26 05:43:04.421058 TRACE [183-183][HYBM device_rdma_transport_manager.cpp:122 OpenDevice] open device with TransportOptions(rankId=3, count=256, nic=tcp://127.0.0.1:7000) success.
+2026-12-26 05:43:04.421076 TRACE [183-183][HYBM compose_transport_manager.cpp:141 OpenDevice] Success to open device rankId:3 protocol:4 nic:device#tcp://10.20.14.20:7000;
+2026-12-26 05:43:09.580816 TRACE [183-192][HYBM device_qp_manager.cpp:102 CreateServerSocket] start to listen on port: 7000 success.
+2026-12-26 05:43:11.813623 TRACE [183-183][MMC mmc_bm_proxy.cpp:94 InitBm] init bm success, rank:3, worldSize:256, hbm{0}, dram{107374182400}
+2026-12-26 05:43:11.814733 TRACE [183-183][MMC mmc_net_ctx_store.h:70 Initialize] Initialized context store, flatten capacity 65536, versionAndSeqMask 4194303, seqNoMask 65535, seqNoAndVersionIndex 1
+2026-12-26 05:43:11.814934 TRACE [183-240][AccLink acc_tcp_link_delay_cleanup.h:116 RunInThread] AccDelay cleanup thread thread started
+2026-12-26 05:43:11.815131 TRACE [183-241][AccLink acc_tcp_worker.cpp:154 RunInThread] Worker [name AccWrk, index 0, cpu -1, thread-priority 0, poll-timeout-ms 500] progress thread started
+2026-12-26 05:43:11.815284 TRACE [183-242][AccLink acc_tcp_worker.cpp:154 RunInThread] Worker [name AccWrk, index 1, cpu -1, thread-priority 0, poll-timeout-ms 500] progress thread started
+2026-12-26 05:43:11.816628 TRACE [183-183][MMC mmc_meta_net_client.cpp:85 Start] initialize meta net server success [MetaClientCommon]
+2026-12-26 05:43:11.816641 TRACE [183-183][MMC mmc_local_service_default.cpp:60 ConnectMetaNetServer] non-etcd mode: connect MetaService via configured URL: tcp://178.27.3.199:5000
+2026-12-26 05:43:11.817049 TRACE [183-183][AccLink acc_tcp_server_default.cpp:710 Handshake] Connect to 178.27.3.199:5000 successfully, with ssl disable
+2026-12-26 05:43:11.817388 TRACE [183-183][MMC mmc_local_service_default.cpp:348 GetExternalConfig] Resolved SSD metadata mode from MetaService: 0
+2026-12-26 05:43:11.817890 TRACE [183-183][MMC mmc_periodic_task.h:85 Start] Starting periodic task scheduler, taskCount=1
+2026-12-26 05:43:11.817979 TRACE [183-183][MMC mmc_local_service_default.cpp:1120 StartConfigPolling] Config polling task registered, interval: 5s, file: ./mmc-local-standalone.conf
+2026-12-26 05:43:11.817988 TRACE [183-183][MMC mmc_local_service_default.cpp:212 Start] Started LocalService (local_service) server tcp://178.27.3.199:5000, rank: 3
+2026-12-26 05:43:11.818080 TRACE [183-183][MMC mmc_client_default.cpp:89 Start] Starting client mmc_client
+2026-12-26 05:43:11.818878 TRACE [183-183][MMC mmc.cpp:63 StartConfigPolling] Config polling registered, task: ProcessConfigPolling, interval: 5s, file: ./mmc-local-standalone.conf
+2026-12-26 05:56:34.453367 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:4 bytes:0
+2026-12-26 05:56:34.459759 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:5 bytes:0
+2026-12-26 05:56:34.459770 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:4 bytes:0
+2026-12-26 05:56:34.461897 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:6 bytes:0
+2026-12-26 05:56:34.461902 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:5 bytes:0
+2026-12-26 05:56:34.461906 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:4 bytes:0
+2026-12-26 05:56:34.468774 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:7 bytes:0
+2026-12-26 05:56:34.468780 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:6 bytes:0
+2026-12-26 05:56:34.468785 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:5 bytes:0
+2026-12-26 05:56:34.468788 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:4 bytes:0
+2026-12-26 05:56:34.482899 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:8 bytes:0
+2026-12-26 05:56:34.482905 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:7 bytes:0
+2026-12-26 05:56:34.482909 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:6 bytes:0
+2026-12-26 05:56:34.482913 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:5 bytes:0
+2026-12-26 05:56:34.482916 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:4 bytes:0
+2026-12-26 05:56:34.491249 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:9 bytes:0
+2026-12-26 05:56:34.491255 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:8 bytes:0
+2026-12-26 05:56:34.491259 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:7 bytes:0
+2026-12-26 05:56:34.491263 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:6 bytes:0
+2026-12-26 05:56:34.491266 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:5 bytes:0
+2026-12-26 05:56:34.491270 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:4 bytes:0
+2026-12-26 05:56:34.502271 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:10 bytes:0
+2026-12-26 05:56:34.502277 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:9 bytes:0
+2026-12-26 05:56:34.502281 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:8 bytes:0
+2026-12-26 05:56:34.502285 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:7 bytes:0
+2026-12-26 05:56:34.502288 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:6 bytes:0
+2026-12-26 05:56:34.502292 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:5 bytes:0
+2026-12-26 05:56:34.502295 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:4 bytes:0
+2026-12-26 05:56:34.531994 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:11 bytes:0
+2026-12-26 05:56:34.532004 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:10 bytes:0
+2026-12-26 05:56:34.532008 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:9 bytes:0
+2026-12-26 05:56:34.532012 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:8 bytes:0
+2026-12-26 05:56:34.532015 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:7 bytes:0
+2026-12-26 05:56:34.532019 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:6 bytes:0
+2026-12-26 05:56:34.532022 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:5 bytes:0
+2026-12-26 05:56:34.532026 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:4 bytes:0
+2026-12-26 05:56:34.766366 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:12 bytes:0
+2026-12-26 05:56:34.766389 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:11 bytes:0
+2026-12-26 05:56:34.766393 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:10 bytes:0
+2026-12-26 05:56:34.766397 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:9 bytes:0
+2026-12-26 05:56:34.766400 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:8 bytes:0
+2026-12-26 05:56:34.766404 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:7 bytes:0
+2026-12-26 05:56:34.766407 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:6 bytes:0
+2026-12-26 05:56:34.766411 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:5 bytes:0
+2026-12-26 05:56:34.766414 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:4 bytes:0
+2026-12-26 05:56:34.783953 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:12 bytes:0
+2026-12-26 05:56:34.783967 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:11 bytes:0
+2026-12-26 05:56:34.783971 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:10 bytes:0
+2026-12-26 05:56:34.783974 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:9 bytes:0
+2026-12-26 05:56:34.783983 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:8 bytes:0
+2026-12-26 05:56:34.783987 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:7 bytes:0
+2026-12-26 05:56:34.783990 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:6 bytes:0
+2026-12-26 05:56:34.783994 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:5 bytes:0
+2026-12-26 05:56:34.783998 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:4 bytes:0
+2026-12-26 05:56:34.784002 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:13 bytes:0
+2026-12-26 05:56:34.835085 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:11 bytes:0
+2026-12-26 05:56:34.835099 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:12 bytes:0
+2026-12-26 05:56:34.835103 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:14 bytes:0
+2026-12-26 05:56:34.835108 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:13 bytes:0
+2026-12-26 05:56:34.835112 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:4 bytes:0
+2026-12-26 05:56:34.835116 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:5 bytes:0
+2026-12-26 05:56:34.835131 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:6 bytes:0
+2026-12-26 05:56:34.835135 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:7 bytes:0
+2026-12-26 05:56:34.835138 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:8 bytes:0
+2026-12-26 05:56:34.835142 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:9 bytes:0
+2026-12-26 05:56:34.835145 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:10 bytes:0
+2026-12-26 05:56:34.893091 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:10 bytes:0
+2026-12-26 05:56:34.893104 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:9 bytes:0
+2026-12-26 05:56:34.893108 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:12 bytes:0
+2026-12-26 05:56:34.893111 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:11 bytes:0
+2026-12-26 05:56:34.893115 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:15 bytes:0
+2026-12-26 05:56:34.893119 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:14 bytes:0
+2026-12-26 05:56:34.893123 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:13 bytes:0
+2026-12-26 05:56:34.893127 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:4 bytes:0
+2026-12-26 05:56:34.893130 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:5 bytes:0
+2026-12-26 05:56:34.893134 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:6 bytes:0
+2026-12-26 05:56:34.893137 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:7 bytes:0
+2026-12-26 05:56:34.893140 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:8 bytes:0
+2026-12-26 05:56:34.916328 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:9 bytes:0
+2026-12-26 05:56:34.916335 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:8 bytes:0
+2026-12-26 05:56:34.916339 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:7 bytes:0
+2026-12-26 05:56:34.916343 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:12 bytes:0
+2026-12-26 05:56:34.916346 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:11 bytes:0
+2026-12-26 05:56:34.916350 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:10 bytes:0
+2026-12-26 05:56:34.916354 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:17 bytes:0
+2026-12-26 05:56:34.916357 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:4 bytes:0
+2026-12-26 05:56:34.916371 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:15 bytes:0
+2026-12-26 05:56:34.916375 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:14 bytes:0
+2026-12-26 05:56:34.916379 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:13 bytes:0
+2026-12-26 05:56:34.916382 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:5 bytes:0
+2026-12-26 05:56:34.916385 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:6 bytes:0
+2026-12-26 05:56:34.916501 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:8 bytes:0
+2026-12-26 05:56:34.916506 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:7 bytes:0
+2026-12-26 05:56:34.916510 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:6 bytes:0
+2026-12-26 05:56:34.916513 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:5 bytes:0
+2026-12-26 05:56:34.916517 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:12 bytes:0
+2026-12-26 05:56:34.916520 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:11 bytes:0
+2026-12-26 05:56:34.916524 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:10 bytes:0
+2026-12-26 05:56:34.916527 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:9 bytes:0
+2026-12-26 05:56:34.916531 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:16 bytes:0
+2026-12-26 05:56:34.916534 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:17 bytes:0
+2026-12-26 05:56:34.916538 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:4 bytes:0
+2026-12-26 05:56:34.916541 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:15 bytes:0
+2026-12-26 05:56:34.916545 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:14 bytes:0
+2026-12-26 05:56:34.916549 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:13 bytes:0
+2026-12-26 05:56:34.947718 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:7 bytes:0
+2026-12-26 05:56:34.947725 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:6 bytes:0
+2026-12-26 05:56:34.947729 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:13 bytes:0
+2026-12-26 05:56:34.947732 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:12 bytes:0
+2026-12-26 05:56:34.947736 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:11 bytes:0
+2026-12-26 05:56:34.947739 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:10 bytes:0
+2026-12-26 05:56:34.947748 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:9 bytes:0
+2026-12-26 05:56:34.947752 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:8 bytes:0
+2026-12-26 05:56:34.947756 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:18 bytes:0
+2026-12-26 05:56:34.947759 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:5 bytes:0
+2026-12-26 05:56:34.947763 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:16 bytes:0
+2026-12-26 05:56:34.947766 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:17 bytes:0
+2026-12-26 05:56:34.947769 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:4 bytes:0
+2026-12-26 05:56:34.947773 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:15 bytes:0
+2026-12-26 05:56:34.947776 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:14 bytes:0
+2026-12-26 05:56:35.278459 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:13 bytes:0
+2026-12-26 05:56:35.278468 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:14 bytes:0
+2026-12-26 05:56:35.278472 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:15 bytes:0
+2026-12-26 05:56:35.278476 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:12 bytes:0
+2026-12-26 05:56:35.278480 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:11 bytes:0
+2026-12-26 05:56:35.278483 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:10 bytes:0
+2026-12-26 05:56:35.278487 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:9 bytes:0
+2026-12-26 05:56:35.278490 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:8 bytes:0
+2026-12-26 05:56:35.278494 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:7 bytes:0
+2026-12-26 05:56:35.278497 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:19 bytes:0
+2026-12-26 05:56:35.278500 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:6 bytes:0
+2026-12-26 05:56:35.278504 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:18 bytes:0
+2026-12-26 05:56:35.278507 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:5 bytes:0
+2026-12-26 05:56:35.278511 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:16 bytes:0
+2026-12-26 05:56:35.278514 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:17 bytes:0
+2026-12-26 05:56:35.278518 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:4 bytes:0
+2026-12-26 05:59:38.707824 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:13 bytes:0
+2026-12-26 05:59:38.707865 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:14 bytes:0
+2026-12-26 05:59:38.707873 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:15 bytes:0
+2026-12-26 05:59:38.707877 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:4 bytes:0
+2026-12-26 05:59:38.707881 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:12 bytes:0
+2026-12-26 05:59:38.707884 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:11 bytes:0
+2026-12-26 05:59:38.707888 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:10 bytes:0
+2026-12-26 05:59:38.707891 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:9 bytes:0
+2026-12-26 05:59:38.707894 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:8 bytes:0
+2026-12-26 05:59:38.707898 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:7 bytes:0
+2026-12-26 05:59:38.707902 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:20 bytes:0
+2026-12-26 05:59:38.707905 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:6 bytes:0
+2026-12-26 05:59:38.707908 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:19 bytes:0
+2026-12-26 05:59:38.707912 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:18 bytes:0
+2026-12-26 05:59:38.707915 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:5 bytes:0
+2026-12-26 05:59:38.707919 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:16 bytes:0
+2026-12-26 05:59:38.707922 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:17 bytes:0
+2026-12-26 05:59:38.721728 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:13 bytes:0
+2026-12-26 05:59:38.721737 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:14 bytes:0
+2026-12-26 05:59:38.721742 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:15 bytes:0
+2026-12-26 05:59:38.721745 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:4 bytes:0
+2026-12-26 05:59:38.721749 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:17 bytes:0
+2026-12-26 05:59:38.721753 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:12 bytes:0
+2026-12-26 05:59:38.721756 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:11 bytes:0
+2026-12-26 05:59:38.721760 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:10 bytes:0
+2026-12-26 05:59:38.721775 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:9 bytes:0
+2026-12-26 05:59:38.721779 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:22 bytes:0
+2026-12-26 05:59:38.721782 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:8 bytes:0
+2026-12-26 05:59:38.721786 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:7 bytes:0
+2026-12-26 05:59:38.721789 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:20 bytes:0
+2026-12-26 05:59:38.721793 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:6 bytes:0
+2026-12-26 05:59:38.721796 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:19 bytes:0
+2026-12-26 05:59:38.721800 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:5 bytes:0
+2026-12-26 05:59:38.721803 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:18 bytes:0
+2026-12-26 05:59:38.721806 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:16 bytes:0
+2026-12-26 05:59:38.721947 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:13 bytes:0
+2026-12-26 05:59:38.721954 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:14 bytes:0
+2026-12-26 05:59:38.721958 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:15 bytes:0
+2026-12-26 05:59:38.721961 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:17 bytes:0
+2026-12-26 05:59:38.721965 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:16 bytes:0
+2026-12-26 05:59:38.721968 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:18 bytes:0
+2026-12-26 05:59:38.721971 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:12 bytes:0
+2026-12-26 05:59:38.721975 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:11 bytes:0
+2026-12-26 05:59:38.721978 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:10 bytes:0
+2026-12-26 05:59:38.721982 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:9 bytes:0
+2026-12-26 05:59:38.721985 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:22 bytes:0
+2026-12-26 05:59:38.721989 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:8 bytes:0
+2026-12-26 05:59:38.721992 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:21 bytes:0
+2026-12-26 05:59:38.721995 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:7 bytes:0
+2026-12-26 05:59:38.721999 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:20 bytes:0
+2026-12-26 05:59:38.722002 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:6 bytes:0
+2026-12-26 05:59:38.722010 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:19 bytes:0
+2026-12-26 05:59:38.722014 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:5 bytes:0
+2026-12-26 05:59:38.722017 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:4 bytes:0
+2026-12-26 05:59:38.722148 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:13 bytes:0
+2026-12-26 05:59:38.722153 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:14 bytes:0
+2026-12-26 05:59:38.722157 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:15 bytes:0
+2026-12-26 05:59:38.722160 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:17 bytes:0
+2026-12-26 05:59:38.722164 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:16 bytes:0
+2026-12-26 05:59:38.722167 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:18 bytes:0
+2026-12-26 05:59:38.722171 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:19 bytes:0
+2026-12-26 05:59:38.722174 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:20 bytes:0
+2026-12-26 05:59:38.722178 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:12 bytes:0
+2026-12-26 05:59:38.722181 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:11 bytes:0
+2026-12-26 05:59:38.722184 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:10 bytes:0
+2026-12-26 05:59:38.722188 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:23 bytes:0
+2026-12-26 05:59:38.722191 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:9 bytes:0
+2026-12-26 05:59:38.722195 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:22 bytes:0
+2026-12-26 05:59:38.722198 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:8 bytes:0
+2026-12-26 05:59:38.722202 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:21 bytes:0
+2026-12-26 05:59:38.722205 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:7 bytes:0
+2026-12-26 05:59:38.722208 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:6 bytes:0
+2026-12-26 05:59:38.722212 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:5 bytes:0
+2026-12-26 05:59:38.722215 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:4 bytes:0
+2026-12-26 05:59:38.724178 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:13 bytes:0
+2026-12-26 05:59:38.724184 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:14 bytes:0
+2026-12-26 05:59:38.724192 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:15 bytes:0
+2026-12-26 05:59:38.724196 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:17 bytes:0
+2026-12-26 05:59:38.724200 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:16 bytes:0
+2026-12-26 05:59:38.724204 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:18 bytes:0
+2026-12-26 05:59:38.724208 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:19 bytes:0
+2026-12-26 05:59:38.724211 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:20 bytes:0
+2026-12-26 05:59:38.724214 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:22 bytes:0
+2026-12-26 05:59:38.724218 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:21 bytes:0
+2026-12-26 05:59:38.724221 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:12 bytes:0
+2026-12-26 05:59:38.724224 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:25 bytes:0
+2026-12-26 05:59:38.724228 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:11 bytes:0
+2026-12-26 05:59:38.724231 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:10 bytes:0
+2026-12-26 05:59:38.724235 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:23 bytes:0
+2026-12-26 05:59:38.724238 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:9 bytes:0
+2026-12-26 05:59:38.724242 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:8 bytes:0
+2026-12-26 05:59:38.724245 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:7 bytes:0
+2026-12-26 05:59:38.724248 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:6 bytes:0
+2026-12-26 05:59:38.724252 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:5 bytes:0
+2026-12-26 05:59:38.724255 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:4 bytes:0
+2026-12-26 05:59:38.724747 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:14 bytes:0
+2026-12-26 05:59:38.724753 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:15 bytes:0
+2026-12-26 05:59:38.724756 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:17 bytes:0
+2026-12-26 05:59:38.724760 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:16 bytes:0
+2026-12-26 05:59:38.724763 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:18 bytes:0
+2026-12-26 05:59:38.724766 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:19 bytes:0
+2026-12-26 05:59:38.724774 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:20 bytes:0
+2026-12-26 05:59:38.724778 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:22 bytes:0
+2026-12-26 05:59:38.724781 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:21 bytes:0
+2026-12-26 05:59:38.724785 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:23 bytes:0
+2026-12-26 05:59:38.724788 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:25 bytes:0
+2026-12-26 05:59:38.724792 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:12 bytes:0
+2026-12-26 05:59:38.724795 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:11 bytes:0
+2026-12-26 05:59:38.724798 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:24 bytes:0
+2026-12-26 05:59:38.724802 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:10 bytes:0
+2026-12-26 05:59:38.724805 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:9 bytes:0
+2026-12-26 05:59:38.724809 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:8 bytes:0
+2026-12-26 05:59:38.724812 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:7 bytes:0
+2026-12-26 05:59:38.724815 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:6 bytes:0
+2026-12-26 05:59:38.724819 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:5 bytes:0
+2026-12-26 05:59:38.724822 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:4 bytes:0
+2026-12-26 05:59:38.724826 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:13 bytes:0
+2026-12-26 05:59:38.728507 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:14 bytes:0
+2026-12-26 05:59:38.728513 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:15 bytes:0
+2026-12-26 05:59:38.728516 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:17 bytes:0
+2026-12-26 05:59:38.728520 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:16 bytes:0
+2026-12-26 05:59:38.728523 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:18 bytes:0
+2026-12-26 05:59:38.728527 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:19 bytes:0
+2026-12-26 05:59:38.728530 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:20 bytes:0
+2026-12-26 05:59:38.728534 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:22 bytes:0
+2026-12-26 05:59:38.728537 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:21 bytes:0
+2026-12-26 05:59:38.728545 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:23 bytes:0
+2026-12-26 05:59:38.728549 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:25 bytes:0
+2026-12-26 05:59:38.728553 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:24 bytes:0
+2026-12-26 05:59:38.728556 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:26 bytes:0
+2026-12-26 05:59:38.728560 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:12 bytes:0
+2026-12-26 05:59:38.728563 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:11 bytes:0
+2026-12-26 05:59:38.728566 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:10 bytes:0
+2026-12-26 05:59:38.728570 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:9 bytes:0
+2026-12-26 05:59:38.728573 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:8 bytes:0
+2026-12-26 05:59:38.728577 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:7 bytes:0
+2026-12-26 05:59:38.728580 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:6 bytes:0
+2026-12-26 05:59:38.728584 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:5 bytes:0
+2026-12-26 05:59:38.728587 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:4 bytes:0
+2026-12-26 05:59:38.728591 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:13 bytes:0
+2026-12-26 05:59:38.731046 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:15 bytes:0
+2026-12-26 05:59:38.731052 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:17 bytes:0
+2026-12-26 05:59:38.731056 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:16 bytes:0
+2026-12-26 05:59:38.731059 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:18 bytes:0
+2026-12-26 05:59:38.731063 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:19 bytes:0
+2026-12-26 05:59:38.731066 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:20 bytes:0
+2026-12-26 05:59:38.731070 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:22 bytes:0
+2026-12-26 05:59:38.731074 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:21 bytes:0
+2026-12-26 05:59:38.731077 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:23 bytes:0
+2026-12-26 05:59:38.731083 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:25 bytes:0
+2026-12-26 05:59:38.731087 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:24 bytes:0
+2026-12-26 05:59:38.731095 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:26 bytes:0
+2026-12-26 05:59:38.731098 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:27 bytes:0
+2026-12-26 05:59:38.731102 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:14 bytes:0
+2026-12-26 05:59:38.731105 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:12 bytes:0
+2026-12-26 05:59:38.731109 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:11 bytes:0
+2026-12-26 05:59:38.731112 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:10 bytes:0
+2026-12-26 05:59:38.731116 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:9 bytes:0
+2026-12-26 05:59:38.731119 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:8 bytes:0
+2026-12-26 05:59:38.731122 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:7 bytes:0
+2026-12-26 05:59:38.731126 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:6 bytes:0
+2026-12-26 05:59:38.731129 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:5 bytes:0
+2026-12-26 05:59:38.731133 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:4 bytes:0
+2026-12-26 05:59:38.731137 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:13 bytes:0
+2026-12-26 05:59:38.819904 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:17 bytes:0
+2026-12-26 05:59:38.819913 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:16 bytes:0
+2026-12-26 05:59:38.819917 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:18 bytes:0
+2026-12-26 05:59:38.819921 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:19 bytes:0
+2026-12-26 05:59:38.819924 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:20 bytes:0
+2026-12-26 05:59:38.819928 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:22 bytes:0
+2026-12-26 05:59:38.819932 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:21 bytes:0
+2026-12-26 05:59:38.819935 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:23 bytes:0
+2026-12-26 05:59:38.819939 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:25 bytes:0
+2026-12-26 05:59:38.819942 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:24 bytes:0
+2026-12-26 05:59:38.819945 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:26 bytes:0
+2026-12-26 05:59:38.819949 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:27 bytes:0
+2026-12-26 05:59:38.819952 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:28 bytes:0
+2026-12-26 05:59:38.819961 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:15 bytes:0
+2026-12-26 05:59:38.819966 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:14 bytes:0
+2026-12-26 05:59:38.819969 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:12 bytes:0
+2026-12-26 05:59:38.819972 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:11 bytes:0
+2026-12-26 05:59:38.819976 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:10 bytes:0
+2026-12-26 05:59:38.819979 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:9 bytes:0
+2026-12-26 05:59:38.819983 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:8 bytes:0
+2026-12-26 05:59:38.819986 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:7 bytes:0
+2026-12-26 05:59:38.819989 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:6 bytes:0
+2026-12-26 05:59:38.819993 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:5 bytes:0
+2026-12-26 05:59:38.819996 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:4 bytes:0
+2026-12-26 05:59:38.820000 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:13 bytes:0
+2026-12-26 05:59:38.871387 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:17 bytes:0
+2026-12-26 05:59:38.871395 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:16 bytes:0
+2026-12-26 05:59:38.871399 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:18 bytes:0
+2026-12-26 05:59:38.871402 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:19 bytes:0
+2026-12-26 05:59:38.871406 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:20 bytes:0
+2026-12-26 05:59:38.871409 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:22 bytes:0
+2026-12-26 05:59:38.871413 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:21 bytes:0
+2026-12-26 05:59:38.871417 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:23 bytes:0
+2026-12-26 05:59:38.871420 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:25 bytes:0
+2026-12-26 05:59:38.871423 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:24 bytes:0
+2026-12-26 05:59:38.871427 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:26 bytes:0
+2026-12-26 05:59:38.871430 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:27 bytes:0
+2026-12-26 05:59:38.871433 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:28 bytes:0
+2026-12-26 05:59:38.871442 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:15 bytes:0
+2026-12-26 05:59:38.871446 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:14 bytes:0
+2026-12-26 05:59:38.871450 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:12 bytes:0
+2026-12-26 05:59:38.871453 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:11 bytes:0
+2026-12-26 05:59:38.871456 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:10 bytes:0
+2026-12-26 05:59:38.871460 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:9 bytes:0
+2026-12-26 05:59:38.871463 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:8 bytes:0
+2026-12-26 05:59:38.871466 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:7 bytes:0
+2026-12-26 05:59:38.871470 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:6 bytes:0
+2026-12-26 05:59:38.871473 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:5 bytes:0
+2026-12-26 05:59:38.871477 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:4 bytes:0
+2026-12-26 05:59:38.871481 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:13 bytes:0
+2026-12-26 05:59:38.871484 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:29 bytes:0
+2026-12-26 05:59:38.886119 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:27 bytes:0
+2026-12-26 05:59:38.886127 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:12 bytes:0
+2026-12-26 05:59:38.886131 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:11 bytes:0
+2026-12-26 05:59:38.886135 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:10 bytes:0
+2026-12-26 05:59:38.886138 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:9 bytes:0
+2026-12-26 05:59:38.886141 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:8 bytes:0
+2026-12-26 05:59:38.886145 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:7 bytes:0
+2026-12-26 05:59:38.886148 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:6 bytes:0
+2026-12-26 05:59:38.886151 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:5 bytes:0
+2026-12-26 05:59:38.886155 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:30 bytes:0
+2026-12-26 05:59:38.886159 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:13 bytes:0
+2026-12-26 05:59:38.886163 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:28 bytes:0
+2026-12-26 05:59:38.886171 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:4 bytes:0
+2026-12-26 05:59:38.886175 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:29 bytes:0
+2026-12-26 05:59:38.886179 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:14 bytes:0
+2026-12-26 05:59:38.886182 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:15 bytes:0
+2026-12-26 05:59:38.886185 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:17 bytes:0
+2026-12-26 05:59:38.886189 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:16 bytes:0
+2026-12-26 05:59:38.886193 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:18 bytes:0
+2026-12-26 05:59:38.886196 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:19 bytes:0
+2026-12-26 05:59:38.886199 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:20 bytes:0
+2026-12-26 05:59:38.886203 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:22 bytes:0
+2026-12-26 05:59:38.886206 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:21 bytes:0
+2026-12-26 05:59:38.886209 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:23 bytes:0
+2026-12-26 05:59:38.886213 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:25 bytes:0
+2026-12-26 05:59:38.886216 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:24 bytes:0
+2026-12-26 05:59:38.886220 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:26 bytes:0
+2026-12-26 05:59:38.905488 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:26 bytes:0
+2026-12-26 05:59:38.905495 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:24 bytes:0
+2026-12-26 05:59:38.905499 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:12 bytes:0
+2026-12-26 05:59:38.905503 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:11 bytes:0
+2026-12-26 05:59:38.905506 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:10 bytes:0
+2026-12-26 05:59:38.905510 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:9 bytes:0
+2026-12-26 05:59:38.905513 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:8 bytes:0
+2026-12-26 05:59:38.905516 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:7 bytes:0
+2026-12-26 05:59:38.905520 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:6 bytes:0
+2026-12-26 05:59:38.905523 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:31 bytes:0
+2026-12-26 05:59:38.905535 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:30 bytes:0
+2026-12-26 05:59:38.905540 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:27 bytes:0
+2026-12-26 05:59:38.905543 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:28 bytes:0
+2026-12-26 05:59:38.905546 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:4 bytes:0
+2026-12-26 05:59:38.905550 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:5 bytes:0
+2026-12-26 05:59:38.905553 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:13 bytes:0
+2026-12-26 05:59:38.905557 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:29 bytes:0
+2026-12-26 05:59:38.905560 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:14 bytes:0
+2026-12-26 05:59:38.905564 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:15 bytes:0
+2026-12-26 05:59:38.905567 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:17 bytes:0
+2026-12-26 05:59:38.905571 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:16 bytes:0
+2026-12-26 05:59:38.905574 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:18 bytes:0
+2026-12-26 05:59:38.905577 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:19 bytes:0
+2026-12-26 05:59:38.905581 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:20 bytes:0
+2026-12-26 05:59:38.905584 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:22 bytes:0
+2026-12-26 05:59:38.905587 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:21 bytes:0
+2026-12-26 05:59:38.905591 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:23 bytes:0
+2026-12-26 05:59:38.905595 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:25 bytes:0
+2026-12-26 05:59:38.977018 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:24 bytes:0
+2026-12-26 05:59:38.977026 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:25 bytes:0
+2026-12-26 05:59:38.977030 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:23 bytes:0
+2026-12-26 05:59:38.977033 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:30 bytes:0
+2026-12-26 05:59:38.977037 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:4 bytes:0
+2026-12-26 05:59:38.977041 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:12 bytes:0
+2026-12-26 05:59:38.977044 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:11 bytes:0
+2026-12-26 05:59:38.977053 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:10 bytes:0
+2026-12-26 05:59:38.977057 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:9 bytes:0
+2026-12-26 05:59:38.977061 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:8 bytes:0
+2026-12-26 05:59:38.977064 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:7 bytes:0
+2026-12-26 05:59:38.977067 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:31 bytes:0
+2026-12-26 05:59:38.977071 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:26 bytes:0
+2026-12-26 05:59:38.977074 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:27 bytes:0
+2026-12-26 05:59:38.977078 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:28 bytes:0
+2026-12-26 05:59:38.977081 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:5 bytes:0
+2026-12-26 05:59:38.977085 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:6 bytes:0
+2026-12-26 05:59:38.977088 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:32 bytes:0
+2026-12-26 05:59:38.977092 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:13 bytes:0
+2026-12-26 05:59:38.977095 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:29 bytes:0
+2026-12-26 05:59:38.977099 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:14 bytes:0
+2026-12-26 05:59:38.977102 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:15 bytes:0
+2026-12-26 05:59:38.977106 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:17 bytes:0
+2026-12-26 05:59:38.977109 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:16 bytes:0
+2026-12-26 05:59:38.977112 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:18 bytes:0
+2026-12-26 05:59:38.977116 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:19 bytes:0
+2026-12-26 05:59:38.977119 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:20 bytes:0
+2026-12-26 05:59:38.977122 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:22 bytes:0
+2026-12-26 05:59:38.977126 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:21 bytes:0
+2026-12-26 05:59:38.978116 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:25 bytes:0
+2026-12-26 05:59:38.978123 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:23 bytes:0
+2026-12-26 05:59:38.978126 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:21 bytes:0
+2026-12-26 05:59:38.978134 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:22 bytes:0
+2026-12-26 05:59:38.978138 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:33 bytes:0
+2026-12-26 05:59:38.978141 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:4 bytes:0
+2026-12-26 05:59:38.978145 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:30 bytes:0
+2026-12-26 05:59:38.978148 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:12 bytes:0
+2026-12-26 05:59:38.978152 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:10 bytes:0
+2026-12-26 05:59:38.978156 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:9 bytes:0
+2026-12-26 05:59:38.978159 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:8 bytes:0
+2026-12-26 05:59:38.978163 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:11 bytes:0
+2026-12-26 05:59:38.978166 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:24 bytes:0
+2026-12-26 05:59:38.978169 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:26 bytes:0
+2026-12-26 05:59:38.978173 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:27 bytes:0
+2026-12-26 05:59:38.978176 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:28 bytes:0
+2026-12-26 05:59:38.978180 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:5 bytes:0
+2026-12-26 05:59:38.978183 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:31 bytes:0
+2026-12-26 05:59:38.978186 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:6 bytes:0
+2026-12-26 05:59:38.978190 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:32 bytes:0
+2026-12-26 05:59:38.978193 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:7 bytes:0
+2026-12-26 05:59:38.978196 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:13 bytes:0
+2026-12-26 05:59:38.978200 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:29 bytes:0
+2026-12-26 05:59:38.978203 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:14 bytes:0
+2026-12-26 05:59:38.978207 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:15 bytes:0
+2026-12-26 05:59:38.978211 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:17 bytes:0
+2026-12-26 05:59:38.978214 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:16 bytes:0
+2026-12-26 05:59:38.978217 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:18 bytes:0
+2026-12-26 05:59:38.978221 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:19 bytes:0
+2026-12-26 05:59:38.978227 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:20 bytes:0
+2026-12-26 05:59:38.993684 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:23 bytes:0
+2026-12-26 05:59:38.993692 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:21 bytes:0
+2026-12-26 05:59:38.993696 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:22 bytes:0
+2026-12-26 05:59:38.993700 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:20 bytes:0
+2026-12-26 05:59:38.993703 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:19 bytes:0
+2026-12-26 05:59:38.993707 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:34 bytes:0
+2026-12-26 05:59:38.993711 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:5 bytes:0
+2026-12-26 05:59:38.993714 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:30 bytes:0
+2026-12-26 05:59:38.993718 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:10 bytes:0
+2026-12-26 05:59:38.993721 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:9 bytes:0
+2026-12-26 05:59:38.993724 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:12 bytes:0
+2026-12-26 05:59:38.993728 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:25 bytes:0
+2026-12-26 05:59:38.993731 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:11 bytes:0
+2026-12-26 05:59:38.993735 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:24 bytes:0
+2026-12-26 05:59:38.993738 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:26 bytes:0
+2026-12-26 05:59:38.993742 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:27 bytes:0
+2026-12-26 05:59:38.993745 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:28 bytes:0
+2026-12-26 05:59:38.993749 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:31 bytes:0
+2026-12-26 05:59:38.993752 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:6 bytes:0
+2026-12-26 05:59:38.993756 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:32 bytes:0
+2026-12-26 05:59:38.993759 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:7 bytes:0
+2026-12-26 05:59:38.993762 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:33 bytes:0
+2026-12-26 05:59:38.993766 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:4 bytes:0
+2026-12-26 05:59:38.993769 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:8 bytes:0
+2026-12-26 05:59:38.993778 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:13 bytes:0
+2026-12-26 05:59:38.993782 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:29 bytes:0
+2026-12-26 05:59:38.993785 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:14 bytes:0
+2026-12-26 05:59:38.993789 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:15 bytes:0
+2026-12-26 05:59:38.993792 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:17 bytes:0
+2026-12-26 05:59:38.993795 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:16 bytes:0
+2026-12-26 05:59:38.993799 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:18 bytes:0
+2026-12-26 05:59:40.108435 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:21 bytes:0
+2026-12-26 05:59:40.108450 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:22 bytes:0
+2026-12-26 05:59:40.108454 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:20 bytes:0
+2026-12-26 05:59:40.108458 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:19 bytes:0
+2026-12-26 05:59:40.108461 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:18 bytes:0
+2026-12-26 05:59:40.108465 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:16 bytes:0
+2026-12-26 05:59:40.108468 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:31 bytes:0
+2026-12-26 05:59:40.108473 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:30 bytes:0
+2026-12-26 05:59:40.108477 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:10 bytes:0
+2026-12-26 05:59:40.108480 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:23 bytes:0
+2026-12-26 05:59:40.108483 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:12 bytes:0
+2026-12-26 05:59:40.108487 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:25 bytes:0
+2026-12-26 05:59:40.108490 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:11 bytes:0
+2026-12-26 05:59:40.108493 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:24 bytes:0
+2026-12-26 05:59:40.108497 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:26 bytes:0
+2026-12-26 05:59:40.108501 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:27 bytes:0
+2026-12-26 05:59:40.108504 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:28 bytes:0
+2026-12-26 05:59:40.108507 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:6 bytes:0
+2026-12-26 05:59:40.108519 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:35 bytes:0
+2026-12-26 05:59:40.108523 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:32 bytes:0
+2026-12-26 05:59:40.108526 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:7 bytes:0
+2026-12-26 05:59:40.108529 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:33 bytes:0
+2026-12-26 05:59:40.108533 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:4 bytes:0
+2026-12-26 05:59:40.108537 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:8 bytes:0
+2026-12-26 05:59:40.108540 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:34 bytes:0
+2026-12-26 05:59:40.108543 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:5 bytes:0
+2026-12-26 05:59:40.108547 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:9 bytes:0
+2026-12-26 05:59:40.108550 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:13 bytes:0
+2026-12-26 05:59:40.108554 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:29 bytes:0
+2026-12-26 05:59:40.108557 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:14 bytes:0
+2026-12-26 05:59:40.108560 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:15 bytes:0
+2026-12-26 05:59:40.108564 ERROR [183-192][HYBM device_rdma_transport_manager.cpp:909 OptionsToRankMRs] query memory key failed: key too small for rank:17 bytes:0
+[root@hostname-8zuhu p1]# netstat -tlnp | grep -E ':(5000|6000|7000|710[0-3]|18020)[[:space:]]'
+tcp        0      0 0.0.0.0:7100            0.0.0.0:*               LISTEN      364/python3         
+[root@hostname-8zuhu p1]# grep -E 'Application startup complete|Available KV cache memory|NPU KV cache size|ACL graph replay' output.log | tail -n 20
+(Worker_DP1_TP0_EP8 pid=701) INFO 12-26 05:56:33 [worker.py:660] Available KV cache memory: 5.46 GiB
+(EngineCore_DP1 pid=670) INFO 12-26 05:56:33 [kv_cache_utils.py:2395] NPU KV cache size: 580,718 tokens, Maximum concurrency for 262,144 tokens per request: 2.22x
+(APIServer pid=364) INFO:     Application startup complete.
+[root@hostname-8zuhu ~]# npu-smi info
++------------------------------------------------------------------------------------------------------------------+
+| npu-smi 26.1.1                              Version: 26.1.1                                                      |
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU   Name                | Health        | Power(W)             Temp(C)                 Hugepages-Usage(page)   |
+| Chip                      | Bus-Id        | AICore(%)            Memory-Usage(MB)        HBM-Usage(MB)           |
++===========================+===============+======================================================================+
+| 0     910B3               | OK            | 107.1                36                      0    / 0                |
+| 0                         | 0000:C1:00.0  | 0                    0    / 0                61538/ 65536            |
++===========================+===============+======================================================================+
+| 1     910B3               | OK            | 100.8                34                      0    / 0                |
+| 0                         | 0000:C2:00.0  | 0                    0    / 0                61368/ 65536            |
++===========================+===============+======================================================================+
+| 2     910B3               | OK            | 97.4                 34                      0    / 0                |
+| 0                         | 0000:81:00.0  | 0                    0    / 0                61370/ 65536            |
++===========================+===============+======================================================================+
+| 3     910B3               | OK            | 99.3                 36                      0    / 0                |
+| 0                         | 0000:82:00.0  | 0                    0    / 0                61370/ 65536            |
++===========================+===============+======================================================================+
+| 4     910B3               | OK            | 98.9                 40                      0    / 0                |
+| 0                         | 0000:01:00.0  | 0                    0    / 0                61370/ 65536            |
++===========================+===============+======================================================================+
+| 5     910B3               | OK            | 99.9                 39                      0    / 0                |
+| 0                         | 0000:02:00.0  | 0                    0    / 0                61367/ 65536            |
++===========================+===============+======================================================================+
+| 6     910B3               | OK            | 100.4                39                      0    / 0                |
+| 0                         | 0000:41:00.0  | 0                    0    / 0                61367/ 65536            |
++===========================+===============+======================================================================+
+| 7     910B3               | OK            | 98.8                 38                      0    / 0                |
+| 0                         | 0000:42:00.0  | 0                    0    / 0                61407/ 65536            |
++===========================+===============+======================================================================+
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU     Chip              | Process id    | Process name       | Process memory(MB)    | Process id in container |
++===========================+===============+======================================================================+
+| 0       0                 | 2485849       | VLLMWorker_DP      | 57942                 | NA                      |
+| 0       0                 | 2481329       | python3            | 110                   | NA                      |
++===========================+===============+======================================================================+
+| 1       0                 | 2485980       | VLLMWorker_DP      | 57944                 | NA                      |
++===========================+===============+======================================================================+
+| 2       0                 | 2486448       | VLLMWorker_DP      | 57944                 | NA                      |
++===========================+===============+======================================================================+
+| 3       0                 | 2486665       | VLLMWorker_DP      | 57944                 | NA                      |
++===========================+===============+======================================================================+
+| 4       0                 | 2487141       | VLLMWorker_DP      | 57944                 | NA                      |
++===========================+===============+======================================================================+
+| 5       0                 | 2487607       | VLLMWorker_DP      | 57944                 | NA                      |
++===========================+===============+======================================================================+
+| 6       0                 | 2488048       | VLLMWorker_DP      | 57944                 | NA                      |
++===========================+===============+======================================================================+
+| 7       0                 | 2488383       | VLLMWorker_DP      | 57984                 | NA                      |
++===========================+===============+======================================================================+
+[root@hostname-8zuhu ~]# 

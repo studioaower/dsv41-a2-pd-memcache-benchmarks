@@ -1,0 +1,1288 @@
+# HELP memcache_segment_capacity_bytes Segment total capacity in bytes
+# TYPE memcache_segment_capacity_bytes gauge
+memcache_segment_capacity_bytes{segment="rank-0-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-1-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-2-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-3-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-4-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-5-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-6-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-7-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-8-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-9-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-10-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-11-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-12-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-13-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-14-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-15-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-16-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-17-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-18-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-19-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-20-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-21-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-22-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-23-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-24-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-25-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-26-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-27-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-28-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-29-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-30-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-31-dram"} 17179869184
+# HELP memcache_segment_allocated_bytes Segment allocated bytes
+# TYPE memcache_segment_allocated_bytes gauge
+memcache_segment_allocated_bytes{segment="rank-0-dram"} 5502726144
+memcache_segment_allocated_bytes{segment="rank-1-dram"} 5547884544
+memcache_segment_allocated_bytes{segment="rank-2-dram"} 5570019328
+memcache_segment_allocated_bytes{segment="rank-3-dram"} 5537718272
+memcache_segment_allocated_bytes{segment="rank-4-dram"} 5595533312
+memcache_segment_allocated_bytes{segment="rank-5-dram"} 5565898752
+memcache_segment_allocated_bytes{segment="rank-6-dram"} 5595815936
+memcache_segment_allocated_bytes{segment="rank-7-dram"} 5480914944
+memcache_segment_allocated_bytes{segment="rank-8-dram"} 5602549760
+memcache_segment_allocated_bytes{segment="rank-9-dram"} 5537128448
+memcache_segment_allocated_bytes{segment="rank-10-dram"} 5547278336
+memcache_segment_allocated_bytes{segment="rank-11-dram"} 5657829376
+memcache_segment_allocated_bytes{segment="rank-12-dram"} 5535391744
+memcache_segment_allocated_bytes{segment="rank-13-dram"} 5579173888
+memcache_segment_allocated_bytes{segment="rank-14-dram"} 5519757312
+memcache_segment_allocated_bytes{segment="rank-15-dram"} 5584584704
+memcache_segment_allocated_bytes{segment="rank-16-dram"} 5450375168
+memcache_segment_allocated_bytes{segment="rank-17-dram"} 5677342720
+memcache_segment_allocated_bytes{segment="rank-18-dram"} 5510184960
+memcache_segment_allocated_bytes{segment="rank-19-dram"} 5545861120
+memcache_segment_allocated_bytes{segment="rank-20-dram"} 5519101952
+memcache_segment_allocated_bytes{segment="rank-21-dram"} 5451808768
+memcache_segment_allocated_bytes{segment="rank-22-dram"} 5540048896
+memcache_segment_allocated_bytes{segment="rank-23-dram"} 5552676864
+memcache_segment_allocated_bytes{segment="rank-24-dram"} 5573443584
+memcache_segment_allocated_bytes{segment="rank-25-dram"} 5495754752
+memcache_segment_allocated_bytes{segment="rank-26-dram"} 5523836928
+memcache_segment_allocated_bytes{segment="rank-27-dram"} 5544828928
+memcache_segment_allocated_bytes{segment="rank-28-dram"} 5527998464
+memcache_segment_allocated_bytes{segment="rank-29-dram"} 5624270848
+memcache_segment_allocated_bytes{segment="rank-30-dram"} 5643935744
+memcache_segment_allocated_bytes{segment="rank-31-dram"} 5659664384
+# HELP memcache_segment_fragmentation_bytes Segment internal fragmentation bytes (chunked minus requested)
+# TYPE memcache_segment_fragmentation_bytes gauge
+memcache_segment_fragmentation_bytes{segment="rank-0-dram"} 3086208
+memcache_segment_fragmentation_bytes{segment="rank-1-dram"} 2985984
+memcache_segment_fragmentation_bytes{segment="rank-2-dram"} 3165696
+memcache_segment_fragmentation_bytes{segment="rank-3-dram"} 3241728
+memcache_segment_fragmentation_bytes{segment="rank-4-dram"} 3328128
+memcache_segment_fragmentation_bytes{segment="rank-5-dram"} 3241728
+memcache_segment_fragmentation_bytes{segment="rank-6-dram"} 3214080
+memcache_segment_fragmentation_bytes{segment="rank-7-dram"} 3117312
+memcache_segment_fragmentation_bytes{segment="rank-8-dram"} 3338496
+memcache_segment_fragmentation_bytes{segment="rank-9-dram"} 3075840
+memcache_segment_fragmentation_bytes{segment="rank-10-dram"} 3220992
+memcache_segment_fragmentation_bytes{segment="rank-11-dram"} 3255552
+memcache_segment_fragmentation_bytes{segment="rank-12-dram"} 3214080
+memcache_segment_fragmentation_bytes{segment="rank-13-dram"} 3279744
+memcache_segment_fragmentation_bytes{segment="rank-14-dram"} 3065472
+memcache_segment_fragmentation_bytes{segment="rank-15-dram"} 3317760
+memcache_segment_fragmentation_bytes{segment="rank-16-dram"} 3227904
+memcache_segment_fragmentation_bytes{segment="rank-17-dram"} 3214080
+memcache_segment_fragmentation_bytes{segment="rank-18-dram"} 3110400
+memcache_segment_fragmentation_bytes{segment="rank-19-dram"} 3062016
+memcache_segment_fragmentation_bytes{segment="rank-20-dram"} 3065472
+memcache_segment_fragmentation_bytes{segment="rank-21-dram"} 3317760
+memcache_segment_fragmentation_bytes{segment="rank-22-dram"} 3224448
+memcache_segment_fragmentation_bytes{segment="rank-23-dram"} 3283200
+memcache_segment_fragmentation_bytes{segment="rank-24-dram"} 3317760
+memcache_segment_fragmentation_bytes{segment="rank-25-dram"} 3245184
+memcache_segment_fragmentation_bytes{segment="rank-26-dram"} 3217536
+memcache_segment_fragmentation_bytes{segment="rank-27-dram"} 3214080
+memcache_segment_fragmentation_bytes{segment="rank-28-dram"} 3024000
+memcache_segment_fragmentation_bytes{segment="rank-29-dram"} 3189888
+memcache_segment_fragmentation_bytes{segment="rank-30-dram"} 3144960
+memcache_segment_fragmentation_bytes{segment="rank-31-dram"} 3255552
+# HELP memcache_total_capacity_bytes Total capacity by medium in bytes
+# TYPE memcache_total_capacity_bytes gauge
+memcache_total_capacity_bytes{medium="hbm"} 0
+memcache_total_capacity_bytes{medium="dram"} 549755813888
+# HELP memcache_allocated_bytes Allocated bytes by medium
+# TYPE memcache_allocated_bytes gauge
+memcache_allocated_bytes{medium="hbm"} 0
+memcache_allocated_bytes{medium="dram"} 177801338880
+# HELP memcache_alloc_requests_total Total number of Alloc requests
+# TYPE memcache_alloc_requests_total counter
+memcache_alloc_requests_total 355080
+# HELP memcache_alloc_successes_total Total number of Alloc successes
+# TYPE memcache_alloc_successes_total counter
+memcache_alloc_successes_total 355080
+# HELP memcache_alloc_failures_total Total number of Alloc failures
+# TYPE memcache_alloc_failures_total counter
+memcache_alloc_failures_total 0
+# HELP memcache_batch_alloc_requests_total Total number of BatchAlloc requests
+# TYPE memcache_batch_alloc_requests_total counter
+memcache_batch_alloc_requests_total 47712
+# HELP memcache_batch_alloc_successes_total Total number of BatchAlloc successes
+# TYPE memcache_batch_alloc_successes_total counter
+memcache_batch_alloc_successes_total 47712
+# HELP memcache_batch_alloc_failures_total Total number of BatchAlloc failures
+# TYPE memcache_batch_alloc_failures_total counter
+memcache_batch_alloc_failures_total 0
+# HELP memcache_get_requests_total Total number of Get requests
+# TYPE memcache_get_requests_total counter
+memcache_get_requests_total 665440
+# HELP memcache_get_successes_total Total number of Get successes
+# TYPE memcache_get_successes_total counter
+memcache_get_successes_total 665440
+# HELP memcache_get_failures_total Total number of Get failures
+# TYPE memcache_get_failures_total counter
+memcache_get_failures_total 0
+# HELP memcache_get_not_found_total Total number of Get not found results
+# TYPE memcache_get_not_found_total counter
+memcache_get_not_found_total 0
+# HELP memcache_batch_get_requests_total Total number of BatchGet requests
+# TYPE memcache_batch_get_requests_total counter
+memcache_batch_get_requests_total 1048
+# HELP memcache_batch_get_successes_total Total number of BatchGet successes
+# TYPE memcache_batch_get_successes_total counter
+memcache_batch_get_successes_total 1048
+# HELP memcache_batch_get_failures_total Total number of BatchGet failures
+# TYPE memcache_batch_get_failures_total counter
+memcache_batch_get_failures_total 0
+# HELP memcache_batch_get_not_found_total Total number of BatchGet not found results
+# TYPE memcache_batch_get_not_found_total counter
+memcache_batch_get_not_found_total 0
+# HELP memcache_remove_requests_total Total number of Remove requests
+# TYPE memcache_remove_requests_total counter
+memcache_remove_requests_total 0
+# HELP memcache_remove_successes_total Total number of Remove successes
+# TYPE memcache_remove_successes_total counter
+memcache_remove_successes_total 0
+# HELP memcache_remove_failures_total Total number of Remove failures
+# TYPE memcache_remove_failures_total counter
+memcache_remove_failures_total 0
+# HELP memcache_remove_not_found_total Total number of Remove not found results
+# TYPE memcache_remove_not_found_total counter
+memcache_remove_not_found_total 0
+# HELP memcache_batch_remove_requests_total Total number of BatchRemove requests
+# TYPE memcache_batch_remove_requests_total counter
+memcache_batch_remove_requests_total 0
+# HELP memcache_batch_remove_successes_total Total number of BatchRemove successes
+# TYPE memcache_batch_remove_successes_total counter
+memcache_batch_remove_successes_total 0
+# HELP memcache_batch_remove_failures_total Total number of BatchRemove failures
+# TYPE memcache_batch_remove_failures_total counter
+memcache_batch_remove_failures_total 0
+# HELP memcache_batch_remove_not_found_total Total number of BatchRemove not found results
+# TYPE memcache_batch_remove_not_found_total counter
+memcache_batch_remove_not_found_total 0
+# HELP memcache_remove_all_requests_total Total number of RemoveAll requests
+# TYPE memcache_remove_all_requests_total counter
+memcache_remove_all_requests_total 0
+# HELP memcache_remove_all_successes_total Total number of RemoveAll successes
+# TYPE memcache_remove_all_successes_total counter
+memcache_remove_all_successes_total 0
+# HELP memcache_remove_all_failures_total Total number of RemoveAll failures
+# TYPE memcache_remove_all_failures_total counter
+memcache_remove_all_failures_total 0
+# HELP memcache_update_state_requests_total Total number of UpdateState requests
+# TYPE memcache_update_state_requests_total counter
+memcache_update_state_requests_total 1020520
+# HELP memcache_update_state_successes_total Total number of UpdateState successes
+# TYPE memcache_update_state_successes_total counter
+memcache_update_state_successes_total 1020520
+# HELP memcache_update_state_failures_total Total number of UpdateState failures
+# TYPE memcache_update_state_failures_total counter
+memcache_update_state_failures_total 0
+# HELP memcache_update_state_not_found_total Total number of UpdateState not found results
+# TYPE memcache_update_state_not_found_total counter
+memcache_update_state_not_found_total 0
+# HELP memcache_batch_update_state_requests_total Total number of BatchUpdateState requests
+# TYPE memcache_batch_update_state_requests_total counter
+memcache_batch_update_state_requests_total 48760
+# HELP memcache_batch_update_state_successes_total Total number of BatchUpdateState successes
+# TYPE memcache_batch_update_state_successes_total counter
+memcache_batch_update_state_successes_total 48760
+# HELP memcache_batch_update_state_failures_total Total number of BatchUpdateState failures
+# TYPE memcache_batch_update_state_failures_total counter
+memcache_batch_update_state_failures_total 0
+# HELP memcache_batch_update_state_not_found_total Total number of BatchUpdateState not found results
+# TYPE memcache_batch_update_state_not_found_total counter
+memcache_batch_update_state_not_found_total 0
+# HELP memcache_query_requests_total Total number of Query requests
+# TYPE memcache_query_requests_total counter
+memcache_query_requests_total 0
+# HELP memcache_query_successes_total Total number of Query successes
+# TYPE memcache_query_successes_total counter
+memcache_query_successes_total 0
+# HELP memcache_query_failures_total Total number of Query failures
+# TYPE memcache_query_failures_total counter
+memcache_query_failures_total 0
+# HELP memcache_query_not_found_total Total number of Query not found results
+# TYPE memcache_query_not_found_total counter
+memcache_query_not_found_total 0
+# HELP memcache_batch_query_requests_total Total number of BatchQuery requests
+# TYPE memcache_batch_query_requests_total counter
+memcache_batch_query_requests_total 0
+# HELP memcache_batch_query_successes_total Total number of BatchQuery successes
+# TYPE memcache_batch_query_successes_total counter
+memcache_batch_query_successes_total 0
+# HELP memcache_batch_query_failures_total Total number of BatchQuery failures
+# TYPE memcache_batch_query_failures_total counter
+memcache_batch_query_failures_total 0
+# HELP memcache_batch_query_not_found_total Total number of BatchQuery not found results
+# TYPE memcache_batch_query_not_found_total counter
+memcache_batch_query_not_found_total 0
+# HELP memcache_get_all_keys_requests_total Total number of GetAllKeys requests
+# TYPE memcache_get_all_keys_requests_total counter
+memcache_get_all_keys_requests_total 0
+# HELP memcache_get_all_keys_successes_total Total number of GetAllKeys successes
+# TYPE memcache_get_all_keys_successes_total counter
+memcache_get_all_keys_successes_total 0
+# HELP memcache_get_all_keys_failures_total Total number of GetAllKeys failures
+# TYPE memcache_get_all_keys_failures_total counter
+memcache_get_all_keys_failures_total 0
+# HELP memcache_exist_key_requests_total Total number of ExistKey requests
+# TYPE memcache_exist_key_requests_total counter
+memcache_exist_key_requests_total 5981268
+# HELP memcache_exist_key_successes_total Total number of ExistKey successes
+# TYPE memcache_exist_key_successes_total counter
+memcache_exist_key_successes_total 5247132
+# HELP memcache_exist_key_failures_total Total number of ExistKey failures
+# TYPE memcache_exist_key_failures_total counter
+memcache_exist_key_failures_total 0
+# HELP memcache_exist_key_not_found_total Total number of ExistKey not found results
+# TYPE memcache_exist_key_not_found_total counter
+memcache_exist_key_not_found_total 734136
+# HELP memcache_batch_exist_key_requests_total Total number of BatchExistKey requests
+# TYPE memcache_batch_exist_key_requests_total counter
+memcache_batch_exist_key_requests_total 62376
+# HELP memcache_batch_exist_key_successes_total Total number of BatchExistKey successes
+# TYPE memcache_batch_exist_key_successes_total counter
+memcache_batch_exist_key_successes_total 62376
+# HELP memcache_batch_exist_key_failures_total Total number of BatchExistKey failures
+# TYPE memcache_batch_exist_key_failures_total counter
+memcache_batch_exist_key_failures_total 0
+# HELP memcache_batch_exist_key_not_found_total Total number of BatchExistKey not found results
+# TYPE memcache_batch_exist_key_not_found_total counter
+memcache_batch_exist_key_not_found_total 0
+# HELP memcache_mount_requests_total Total number of Mount requests
+# TYPE memcache_mount_requests_total counter
+memcache_mount_requests_total 32
+# HELP memcache_mount_successes_total Total number of Mount successes
+# TYPE memcache_mount_successes_total counter
+memcache_mount_successes_total 32
+# HELP memcache_mount_failures_total Total number of Mount failures
+# TYPE memcache_mount_failures_total counter
+memcache_mount_failures_total 0
+# HELP memcache_unmount_requests_total Total number of Unmount requests
+# TYPE memcache_unmount_requests_total counter
+memcache_unmount_requests_total 0
+# HELP memcache_unmount_successes_total Total number of Unmount successes
+# TYPE memcache_unmount_successes_total counter
+memcache_unmount_successes_total 0
+# HELP memcache_unmount_failures_total Total number of Unmount failures
+# TYPE memcache_unmount_failures_total counter
+memcache_unmount_failures_total 0
+# HELP memcache_evict_operations_total Total number of eviction operations
+# TYPE memcache_evict_operations_total counter
+memcache_evict_operations_total 0
+# HELP memcache_evict_running Whether eviction (GC) is currently running (1=yes, 0=no)
+# TYPE memcache_evict_running gauge
+memcache_evict_running 0
+# HELP memcache_flush_blobs_total Total number of SSD blobs registered via async flush
+# TYPE memcache_flush_blobs_total counter
+memcache_flush_blobs_total 0
+# HELP memcache_flush_bytes_total Total bytes flushed to SSD via async flush
+# TYPE memcache_flush_bytes_total counter
+memcache_flush_bytes_total 0
+# HELP memcache_get_hits_dram_total Total number of Get hits served from DRAM
+# TYPE memcache_get_hits_dram_total counter
+memcache_get_hits_dram_total 665440
+# HELP memcache_get_hits_ssd_total Total number of Get hits served from SSD (rewarm)
+# TYPE memcache_get_hits_ssd_total counter
+memcache_get_hits_ssd_total 0
+# HELP memcache_query_hit_keys_total Total number of keys hit by Query and BatchQuery
+# TYPE memcache_query_hit_keys_total counter
+memcache_query_hit_keys_total 0
+# HELP memcache_rewarm_total Total number of SSD->DRAM rewarm operations
+# TYPE memcache_rewarm_total counter
+memcache_rewarm_total 0
+# HELP memcache_rewarm_failed_total Total number of failed SSD->DRAM rewarm operations
+# TYPE memcache_rewarm_failed_total counter
+memcache_rewarm_failed_total 0
+# HELP memcache_rewarm_bytes_total Total bytes rewarmed from SSD to DRAM
+# TYPE memcache_rewarm_bytes_total counter
+memcache_rewarm_bytes_total 0
+# HELP memcache_rewarm_bytes_current Current bytes occupied by rewarmed data
+# TYPE memcache_rewarm_bytes_current gauge
+memcache_rewarm_bytes_current 0
+# HELP memcache_stored_keys Current number of stored keys
+# TYPE memcache_stored_keys gauge
+memcache_stored_keys 355080
+# HELP memcache_kv_events_published_total Total KV cache events published
+# TYPE memcache_kv_events_published_total counter
+memcache_kv_events_published_total 0
+# HELP memcache_kv_events_published_by_type_total Total KV cache events published by event type
+# TYPE memcache_kv_events_published_by_type_total counter
+memcache_kv_events_published_by_type_total{type="stored"} 0
+memcache_kv_events_published_by_type_total{type="removed"} 0
+memcache_kv_events_published_by_type_total{type="cleared"} 0
+# HELP memcache_kv_events_published_by_medium_total Total KV cache events published by storage medium
+# TYPE memcache_kv_events_published_by_medium_total counter
+memcache_kv_events_published_by_medium_total{medium="hbm"} 0
+memcache_kv_events_published_by_medium_total{medium="dram"} 0
+memcache_kv_events_published_by_medium_total{medium="ssd"} 0
+memcache_kv_events_published_by_medium_total{medium="unknown"} 0
+# HELP memcache_kv_events_dropped_total Total KV cache events dropped on queue pressure
+# TYPE memcache_kv_events_dropped_total counter
+memcache_kv_events_dropped_total 0
+# HELP memcache_kv_events_dropped_stored_total Total KV cache stored events dropped on full queue
+# TYPE memcache_kv_events_dropped_stored_total counter
+memcache_kv_events_dropped_stored_total 0
+# HELP memcache_kv_events_dropped_high_priority_total Total KV cache removed or cleared events dropped after hard queue limit
+# TYPE memcache_kv_events_dropped_high_priority_total counter
+memcache_kv_events_dropped_high_priority_total 0
+# HELP memcache_kv_events_skipped_unparsed_total Total KV cache events that could not derive block_hashes from object key
+# TYPE memcache_kv_events_skipped_unparsed_total counter
+memcache_kv_events_skipped_unparsed_total 0
+# HELP memcache_kv_events_queue_size Current KV cache event queue size
+# TYPE memcache_kv_events_queue_size gauge
+memcache_kv_events_queue_size 0
+# HELP memcache_kv_events_queue_capacity Configured KV cache event soft queue capacity
+# TYPE memcache_kv_events_queue_capacity gauge
+memcache_kv_events_queue_capacity 0
+# HELP memcache_kv_events_publisher_active Whether KV event publishing is active
+# TYPE memcache_kv_events_publisher_active gauge
+memcache_kv_events_publisher_active 0
+# HELP memcache_kv_events_last_sequence Last published KV event ZMQ sequence
+# TYPE memcache_kv_events_last_sequence gauge
+memcache_kv_events_last_sequence 0
+# HELP memcache_metric_stale Client metric stale status (1 = stale, 0 = fresh)
+# TYPE memcache_metric_stale gauge
+memcache_metric_stale{rank="29"} 0
+memcache_metric_stale{rank="30"} 0
+memcache_metric_stale{rank="23"} 0
+memcache_metric_stale{rank="9"} 0
+memcache_metric_stale{rank="12"} 0
+memcache_metric_stale{rank="6"} 0
+memcache_metric_stale{rank="10"} 0
+memcache_metric_stale{rank="1"} 0
+memcache_metric_stale{rank="14"} 0
+memcache_metric_stale{rank="7"} 0
+memcache_metric_stale{rank="11"} 0
+memcache_metric_stale{rank="8"} 0
+memcache_metric_stale{rank="3"} 0
+memcache_metric_stale{rank="2"} 0
+memcache_metric_stale{rank="31"} 0
+memcache_metric_stale{rank="15"} 0
+memcache_metric_stale{rank="0"} 0
+memcache_metric_stale{rank="5"} 0
+memcache_metric_stale{rank="4"} 0
+memcache_metric_stale{rank="13"} 0
+memcache_metric_stale{rank="17"} 0
+memcache_metric_stale{rank="18"} 0
+memcache_metric_stale{rank="19"} 0
+memcache_metric_stale{rank="16"} 0
+memcache_metric_stale{rank="28"} 0
+memcache_metric_stale{rank="27"} 0
+memcache_metric_stale{rank="22"} 0
+memcache_metric_stale{rank="24"} 0
+memcache_metric_stale{rank="25"} 0
+memcache_metric_stale{rank="26"} 0
+memcache_metric_stale{rank="20"} 0
+memcache_metric_stale{rank="21"} 0
+# HELP memcache_bandwidth_bytes Client bandwidth window bytes transferred
+# TYPE memcache_bandwidth_bytes gauge
+memcache_bandwidth_bytes{rank="29",operation="batch_put"} 102091392
+memcache_bandwidth_bytes{rank="29",operation="batch_get"} 0
+memcache_bandwidth_bytes{rank="30",operation="batch_put"} 102091392
+memcache_bandwidth_bytes{rank="30",operation="batch_get"} 0
+memcache_bandwidth_bytes{rank="23",operation="batch_put"} 0
+memcache_bandwidth_bytes{rank="23",operation="batch_get"} 0
+memcache_bandwidth_bytes{rank="31",operation="batch_put"} 102091392
+memcache_bandwidth_bytes{rank="31",operation="batch_get"} 0
+memcache_bandwidth_bytes{rank="17",operation="batch_put"} 102091392
+memcache_bandwidth_bytes{rank="17",operation="batch_get"} 0
+memcache_bandwidth_bytes{rank="18",operation="batch_put"} 6005376
+memcache_bandwidth_bytes{rank="18",operation="batch_get"} 0
+memcache_bandwidth_bytes{rank="19",operation="batch_put"} 6005376
+memcache_bandwidth_bytes{rank="19",operation="batch_get"} 0
+memcache_bandwidth_bytes{rank="16",operation="batch_put"} 108096768
+memcache_bandwidth_bytes{rank="16",operation="batch_get"} 0
+memcache_bandwidth_bytes{rank="28",operation="batch_put"} 108096768
+memcache_bandwidth_bytes{rank="28",operation="batch_get"} 0
+memcache_bandwidth_bytes{rank="27",operation="batch_put"} 0
+memcache_bandwidth_bytes{rank="27",operation="batch_get"} 0
+memcache_bandwidth_bytes{rank="22",operation="batch_put"} 6005376
+memcache_bandwidth_bytes{rank="22",operation="batch_get"} 0
+memcache_bandwidth_bytes{rank="24",operation="batch_put"} 102091392
+memcache_bandwidth_bytes{rank="24",operation="batch_get"} 0
+memcache_bandwidth_bytes{rank="25",operation="batch_put"} 6005376
+memcache_bandwidth_bytes{rank="25",operation="batch_get"} 0
+memcache_bandwidth_bytes{rank="26",operation="batch_put"} 96086016
+memcache_bandwidth_bytes{rank="26",operation="batch_get"} 0
+memcache_bandwidth_bytes{rank="20",operation="batch_put"} 0
+memcache_bandwidth_bytes{rank="20",operation="batch_get"} 0
+memcache_bandwidth_bytes{rank="21",operation="batch_put"} 6005376
+memcache_bandwidth_bytes{rank="21",operation="batch_get"} 0
+# HELP memcache_bandwidth_duration_ms Client bandwidth window duration in milliseconds
+# TYPE memcache_bandwidth_duration_ms gauge
+memcache_bandwidth_duration_ms{rank="29",operation="batch_put"} 78
+memcache_bandwidth_duration_ms{rank="29",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="29",operation="batch_exist"} 49
+memcache_bandwidth_duration_ms{rank="30",operation="batch_put"} 60
+memcache_bandwidth_duration_ms{rank="30",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="30",operation="batch_exist"} 28
+memcache_bandwidth_duration_ms{rank="23",operation="batch_put"} 0
+memcache_bandwidth_duration_ms{rank="23",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="23",operation="batch_exist"} 8
+memcache_bandwidth_duration_ms{rank="9",operation="batch_put"} 0
+memcache_bandwidth_duration_ms{rank="9",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="9",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms{rank="12",operation="batch_put"} 0
+memcache_bandwidth_duration_ms{rank="12",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="12",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms{rank="6",operation="batch_put"} 0
+memcache_bandwidth_duration_ms{rank="6",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="6",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms{rank="10",operation="batch_put"} 0
+memcache_bandwidth_duration_ms{rank="10",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="10",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms{rank="1",operation="batch_put"} 0
+memcache_bandwidth_duration_ms{rank="1",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="1",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms{rank="14",operation="batch_put"} 0
+memcache_bandwidth_duration_ms{rank="14",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="14",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms{rank="7",operation="batch_put"} 0
+memcache_bandwidth_duration_ms{rank="7",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="7",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms{rank="11",operation="batch_put"} 0
+memcache_bandwidth_duration_ms{rank="11",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="11",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms{rank="8",operation="batch_put"} 0
+memcache_bandwidth_duration_ms{rank="8",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="8",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms{rank="3",operation="batch_put"} 0
+memcache_bandwidth_duration_ms{rank="3",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="3",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms{rank="2",operation="batch_put"} 0
+memcache_bandwidth_duration_ms{rank="2",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="2",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms{rank="31",operation="batch_put"} 54
+memcache_bandwidth_duration_ms{rank="31",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="31",operation="batch_exist"} 28
+memcache_bandwidth_duration_ms{rank="15",operation="batch_put"} 0
+memcache_bandwidth_duration_ms{rank="15",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="15",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms{rank="0",operation="batch_put"} 0
+memcache_bandwidth_duration_ms{rank="0",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="0",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms{rank="5",operation="batch_put"} 0
+memcache_bandwidth_duration_ms{rank="5",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="5",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms{rank="4",operation="batch_put"} 0
+memcache_bandwidth_duration_ms{rank="4",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="4",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms{rank="13",operation="batch_put"} 0
+memcache_bandwidth_duration_ms{rank="13",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="13",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms{rank="17",operation="batch_put"} 40
+memcache_bandwidth_duration_ms{rank="17",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="17",operation="batch_exist"} 26
+memcache_bandwidth_duration_ms{rank="18",operation="batch_put"} 6
+memcache_bandwidth_duration_ms{rank="18",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="18",operation="batch_exist"} 15
+memcache_bandwidth_duration_ms{rank="19",operation="batch_put"} 7
+memcache_bandwidth_duration_ms{rank="19",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="19",operation="batch_exist"} 10
+memcache_bandwidth_duration_ms{rank="16",operation="batch_put"} 46
+memcache_bandwidth_duration_ms{rank="16",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="16",operation="batch_exist"} 28
+memcache_bandwidth_duration_ms{rank="28",operation="batch_put"} 46
+memcache_bandwidth_duration_ms{rank="28",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="28",operation="batch_exist"} 28
+memcache_bandwidth_duration_ms{rank="27",operation="batch_put"} 0
+memcache_bandwidth_duration_ms{rank="27",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="27",operation="batch_exist"} 9
+memcache_bandwidth_duration_ms{rank="22",operation="batch_put"} 6
+memcache_bandwidth_duration_ms{rank="22",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="22",operation="batch_exist"} 11
+memcache_bandwidth_duration_ms{rank="24",operation="batch_put"} 61
+memcache_bandwidth_duration_ms{rank="24",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="24",operation="batch_exist"} 27
+memcache_bandwidth_duration_ms{rank="25",operation="batch_put"} 7
+memcache_bandwidth_duration_ms{rank="25",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="25",operation="batch_exist"} 10
+memcache_bandwidth_duration_ms{rank="26",operation="batch_put"} 39
+memcache_bandwidth_duration_ms{rank="26",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="26",operation="batch_exist"} 27
+memcache_bandwidth_duration_ms{rank="20",operation="batch_put"} 0
+memcache_bandwidth_duration_ms{rank="20",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="20",operation="batch_exist"} 10
+memcache_bandwidth_duration_ms{rank="21",operation="batch_put"} 6
+memcache_bandwidth_duration_ms{rank="21",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="21",operation="batch_exist"} 10
+# HELP memcache_bandwidth_bytes_cum_total Client bandwidth cumulative bytes transferred
+# TYPE memcache_bandwidth_bytes_cum_total counter
+memcache_bandwidth_bytes_cum_total{rank="29",operation="batch_put"} 10695574656
+memcache_bandwidth_bytes_cum_total{rank="29",operation="batch_get"} 16581370752
+memcache_bandwidth_bytes_cum_total{rank="30",operation="batch_put"} 10695574656
+memcache_bandwidth_bytes_cum_total{rank="30",operation="batch_get"} 16581370752
+memcache_bandwidth_bytes_cum_total{rank="23",operation="batch_put"} 11548338048
+memcache_bandwidth_bytes_cum_total{rank="23",operation="batch_get"} 14341535744
+memcache_bandwidth_bytes_cum_total{rank="31",operation="batch_put"} 10695574656
+memcache_bandwidth_bytes_cum_total{rank="31",operation="batch_get"} 16581370752
+memcache_bandwidth_bytes_cum_total{rank="17",operation="batch_put"} 10707585408
+memcache_bandwidth_bytes_cum_total{rank="17",operation="batch_get"} 16581370752
+memcache_bandwidth_bytes_cum_total{rank="18",operation="batch_put"} 11578364928
+memcache_bandwidth_bytes_cum_total{rank="18",operation="batch_get"} 14341535744
+memcache_bandwidth_bytes_cum_total{rank="19",operation="batch_put"} 11476273536
+memcache_bandwidth_bytes_cum_total{rank="19",operation="batch_get"} 14341535744
+memcache_bandwidth_bytes_cum_total{rank="16",operation="batch_put"} 10647531648
+memcache_bandwidth_bytes_cum_total{rank="16",operation="batch_get"} 16581370752
+memcache_bandwidth_bytes_cum_total{rank="28",operation="batch_put"} 10641526272
+memcache_bandwidth_bytes_cum_total{rank="28",operation="batch_get"} 16581370752
+memcache_bandwidth_bytes_cum_total{rank="27",operation="batch_put"} 11566354176
+memcache_bandwidth_bytes_cum_total{rank="27",operation="batch_get"} 14341535744
+memcache_bandwidth_bytes_cum_total{rank="22",operation="batch_put"} 11536327296
+memcache_bandwidth_bytes_cum_total{rank="22",operation="batch_get"} 14341535744
+memcache_bandwidth_bytes_cum_total{rank="24",operation="batch_put"} 10641526272
+memcache_bandwidth_bytes_cum_total{rank="24",operation="batch_get"} 16581370752
+memcache_bandwidth_bytes_cum_total{rank="25",operation="batch_put"} 11476273536
+memcache_bandwidth_bytes_cum_total{rank="25",operation="batch_get"} 14341535744
+memcache_bandwidth_bytes_cum_total{rank="26",operation="batch_put"} 10677558528
+memcache_bandwidth_bytes_cum_total{rank="26",operation="batch_get"} 16581370752
+memcache_bandwidth_bytes_cum_total{rank="20",operation="batch_put"} 11584370304
+memcache_bandwidth_bytes_cum_total{rank="20",operation="batch_get"} 14341535744
+memcache_bandwidth_bytes_cum_total{rank="21",operation="batch_put"} 11530321920
+memcache_bandwidth_bytes_cum_total{rank="21",operation="batch_get"} 14341535744
+# HELP memcache_bandwidth_duration_ms_cum_total Client bandwidth cumulative duration in milliseconds
+# TYPE memcache_bandwidth_duration_ms_cum_total counter
+memcache_bandwidth_duration_ms_cum_total{rank="29",operation="batch_put"} 6648
+memcache_bandwidth_duration_ms_cum_total{rank="29",operation="batch_get"} 4126
+memcache_bandwidth_duration_ms_cum_total{rank="29",operation="batch_exist"} 6913
+memcache_bandwidth_duration_ms_cum_total{rank="30",operation="batch_put"} 5839
+memcache_bandwidth_duration_ms_cum_total{rank="30",operation="batch_get"} 3221
+memcache_bandwidth_duration_ms_cum_total{rank="30",operation="batch_exist"} 2881
+memcache_bandwidth_duration_ms_cum_total{rank="23",operation="batch_put"} 4616
+memcache_bandwidth_duration_ms_cum_total{rank="23",operation="batch_get"} 1968
+memcache_bandwidth_duration_ms_cum_total{rank="23",operation="batch_exist"} 2904
+memcache_bandwidth_duration_ms_cum_total{rank="9",operation="batch_put"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="9",operation="batch_get"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="9",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="12",operation="batch_put"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="12",operation="batch_get"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="12",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="6",operation="batch_put"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="6",operation="batch_get"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="6",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="10",operation="batch_put"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="10",operation="batch_get"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="10",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="1",operation="batch_put"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="1",operation="batch_get"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="1",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="14",operation="batch_put"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="14",operation="batch_get"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="14",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="7",operation="batch_put"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="7",operation="batch_get"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="7",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="11",operation="batch_put"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="11",operation="batch_get"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="11",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="8",operation="batch_put"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="8",operation="batch_get"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="8",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="3",operation="batch_put"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="3",operation="batch_get"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="3",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="2",operation="batch_put"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="2",operation="batch_get"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="2",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="31",operation="batch_put"} 5971
+memcache_bandwidth_duration_ms_cum_total{rank="31",operation="batch_get"} 2983
+memcache_bandwidth_duration_ms_cum_total{rank="31",operation="batch_exist"} 2821
+memcache_bandwidth_duration_ms_cum_total{rank="15",operation="batch_put"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="15",operation="batch_get"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="15",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="0",operation="batch_put"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="0",operation="batch_get"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="0",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="5",operation="batch_put"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="5",operation="batch_get"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="5",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="4",operation="batch_put"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="4",operation="batch_get"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="4",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="13",operation="batch_put"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="13",operation="batch_get"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="13",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="17",operation="batch_put"} 6553
+memcache_bandwidth_duration_ms_cum_total{rank="17",operation="batch_get"} 4155
+memcache_bandwidth_duration_ms_cum_total{rank="17",operation="batch_exist"} 2744
+memcache_bandwidth_duration_ms_cum_total{rank="18",operation="batch_put"} 4577
+memcache_bandwidth_duration_ms_cum_total{rank="18",operation="batch_get"} 1973
+memcache_bandwidth_duration_ms_cum_total{rank="18",operation="batch_exist"} 6626
+memcache_bandwidth_duration_ms_cum_total{rank="19",operation="batch_put"} 4629
+memcache_bandwidth_duration_ms_cum_total{rank="19",operation="batch_get"} 1963
+memcache_bandwidth_duration_ms_cum_total{rank="19",operation="batch_exist"} 2951
+memcache_bandwidth_duration_ms_cum_total{rank="16",operation="batch_put"} 4612
+memcache_bandwidth_duration_ms_cum_total{rank="16",operation="batch_get"} 2731
+memcache_bandwidth_duration_ms_cum_total{rank="16",operation="batch_exist"} 2851
+memcache_bandwidth_duration_ms_cum_total{rank="28",operation="batch_put"} 7332
+memcache_bandwidth_duration_ms_cum_total{rank="28",operation="batch_get"} 4326
+memcache_bandwidth_duration_ms_cum_total{rank="28",operation="batch_exist"} 2806
+memcache_bandwidth_duration_ms_cum_total{rank="27",operation="batch_put"} 4763
+memcache_bandwidth_duration_ms_cum_total{rank="27",operation="batch_get"} 1981
+memcache_bandwidth_duration_ms_cum_total{rank="27",operation="batch_exist"} 2975
+memcache_bandwidth_duration_ms_cum_total{rank="22",operation="batch_put"} 4648
+memcache_bandwidth_duration_ms_cum_total{rank="22",operation="batch_get"} 1952
+memcache_bandwidth_duration_ms_cum_total{rank="22",operation="batch_exist"} 2994
+memcache_bandwidth_duration_ms_cum_total{rank="24",operation="batch_put"} 6281
+memcache_bandwidth_duration_ms_cum_total{rank="24",operation="batch_get"} 3749
+memcache_bandwidth_duration_ms_cum_total{rank="24",operation="batch_exist"} 2823
+memcache_bandwidth_duration_ms_cum_total{rank="25",operation="batch_put"} 4616
+memcache_bandwidth_duration_ms_cum_total{rank="25",operation="batch_get"} 1984
+memcache_bandwidth_duration_ms_cum_total{rank="25",operation="batch_exist"} 2920
+memcache_bandwidth_duration_ms_cum_total{rank="26",operation="batch_put"} 6869
+memcache_bandwidth_duration_ms_cum_total{rank="26",operation="batch_get"} 4308
+memcache_bandwidth_duration_ms_cum_total{rank="26",operation="batch_exist"} 2813
+memcache_bandwidth_duration_ms_cum_total{rank="20",operation="batch_put"} 4706
+memcache_bandwidth_duration_ms_cum_total{rank="20",operation="batch_get"} 1955
+memcache_bandwidth_duration_ms_cum_total{rank="20",operation="batch_exist"} 2946
+memcache_bandwidth_duration_ms_cum_total{rank="21",operation="batch_put"} 4682
+memcache_bandwidth_duration_ms_cum_total{rank="21",operation="batch_get"} 1972
+memcache_bandwidth_duration_ms_cum_total{rank="21",operation="batch_exist"} 2975
+# HELP memcache_bandwidth_latency_seconds Client bandwidth operation latency in seconds
+# TYPE memcache_bandwidth_latency_seconds gauge
+memcache_bandwidth_latency_seconds{rank="29",operation="batch_put",quantile="P50"} 0.00105
+memcache_bandwidth_latency_seconds{rank="29",operation="batch_put",quantile="P90"} 0.002648
+memcache_bandwidth_latency_seconds{rank="29",operation="batch_put",quantile="P99"} 0.02684
+memcache_bandwidth_latency_seconds{rank="29",operation="batch_put",quantile="Avg"} 0.00326346
+memcache_bandwidth_latency_seconds{rank="29",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="29",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="29",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="29",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="29",operation="batch_exist",quantile="P50"} 0.000661
+memcache_bandwidth_latency_seconds{rank="29",operation="batch_exist",quantile="P90"} 0.000972
+memcache_bandwidth_latency_seconds{rank="29",operation="batch_exist",quantile="P99"} 0.001462
+memcache_bandwidth_latency_seconds{rank="29",operation="batch_exist",quantile="Avg"} 0.000683556
+memcache_bandwidth_latency_seconds{rank="30",operation="batch_put",quantile="P50"} 0.002165
+memcache_bandwidth_latency_seconds{rank="30",operation="batch_put",quantile="P90"} 0.002898
+memcache_bandwidth_latency_seconds{rank="30",operation="batch_put",quantile="P99"} 0.012293
+memcache_bandwidth_latency_seconds{rank="30",operation="batch_put",quantile="Avg"} 0.00250871
+memcache_bandwidth_latency_seconds{rank="30",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="30",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="30",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="30",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="30",operation="batch_exist",quantile="P50"} 0.000721
+memcache_bandwidth_latency_seconds{rank="30",operation="batch_exist",quantile="P90"} 0.00111
+memcache_bandwidth_latency_seconds{rank="30",operation="batch_exist",quantile="P99"} 0.001358
+memcache_bandwidth_latency_seconds{rank="30",operation="batch_exist",quantile="Avg"} 0.000780111
+memcache_bandwidth_latency_seconds{rank="23",operation="batch_put",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="23",operation="batch_put",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="23",operation="batch_put",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="23",operation="batch_put",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="23",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="23",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="23",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="23",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="23",operation="batch_exist",quantile="P50"} 0.000682
+memcache_bandwidth_latency_seconds{rank="23",operation="batch_exist",quantile="P90"} 0.000763
+memcache_bandwidth_latency_seconds{rank="23",operation="batch_exist",quantile="P99"} 0.00097
+memcache_bandwidth_latency_seconds{rank="23",operation="batch_exist",quantile="Avg"} 0.000717417
+memcache_bandwidth_latency_seconds{rank="9",operation="batch_put",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="9",operation="batch_put",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="9",operation="batch_put",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="9",operation="batch_put",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="9",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="9",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="9",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="9",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="9",operation="batch_exist",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="9",operation="batch_exist",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="9",operation="batch_exist",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="9",operation="batch_exist",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="12",operation="batch_put",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="12",operation="batch_put",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="12",operation="batch_put",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="12",operation="batch_put",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="12",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="12",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="12",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="12",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="12",operation="batch_exist",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="12",operation="batch_exist",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="12",operation="batch_exist",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="12",operation="batch_exist",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="6",operation="batch_put",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="6",operation="batch_put",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="6",operation="batch_put",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="6",operation="batch_put",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="6",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="6",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="6",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="6",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="6",operation="batch_exist",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="6",operation="batch_exist",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="6",operation="batch_exist",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="6",operation="batch_exist",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="10",operation="batch_put",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="10",operation="batch_put",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="10",operation="batch_put",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="10",operation="batch_put",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="10",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="10",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="10",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="10",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="10",operation="batch_exist",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="10",operation="batch_exist",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="10",operation="batch_exist",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="10",operation="batch_exist",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="1",operation="batch_put",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="1",operation="batch_put",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="1",operation="batch_put",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="1",operation="batch_put",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="1",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="1",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="1",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="1",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="1",operation="batch_exist",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="1",operation="batch_exist",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="1",operation="batch_exist",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="1",operation="batch_exist",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="14",operation="batch_put",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="14",operation="batch_put",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="14",operation="batch_put",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="14",operation="batch_put",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="14",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="14",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="14",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="14",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="14",operation="batch_exist",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="14",operation="batch_exist",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="14",operation="batch_exist",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="14",operation="batch_exist",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="7",operation="batch_put",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="7",operation="batch_put",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="7",operation="batch_put",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="7",operation="batch_put",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="7",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="7",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="7",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="7",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="7",operation="batch_exist",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="7",operation="batch_exist",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="7",operation="batch_exist",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="7",operation="batch_exist",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="11",operation="batch_put",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="11",operation="batch_put",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="11",operation="batch_put",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="11",operation="batch_put",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="11",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="11",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="11",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="11",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="11",operation="batch_exist",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="11",operation="batch_exist",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="11",operation="batch_exist",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="11",operation="batch_exist",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="8",operation="batch_put",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="8",operation="batch_put",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="8",operation="batch_put",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="8",operation="batch_put",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="8",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="8",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="8",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="8",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="8",operation="batch_exist",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="8",operation="batch_exist",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="8",operation="batch_exist",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="8",operation="batch_exist",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="3",operation="batch_put",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="3",operation="batch_put",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="3",operation="batch_put",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="3",operation="batch_put",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="3",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="3",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="3",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="3",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="3",operation="batch_exist",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="3",operation="batch_exist",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="3",operation="batch_exist",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="3",operation="batch_exist",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="2",operation="batch_put",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="2",operation="batch_put",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="2",operation="batch_put",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="2",operation="batch_put",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="2",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="2",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="2",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="2",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="2",operation="batch_exist",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="2",operation="batch_exist",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="2",operation="batch_exist",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="2",operation="batch_exist",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="31",operation="batch_put",quantile="P50"} 0.001736
+memcache_bandwidth_latency_seconds{rank="31",operation="batch_put",quantile="P90"} 0.002731
+memcache_bandwidth_latency_seconds{rank="31",operation="batch_put",quantile="P99"} 0.009625
+memcache_bandwidth_latency_seconds{rank="31",operation="batch_put",quantile="Avg"} 0.00225163
+memcache_bandwidth_latency_seconds{rank="31",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="31",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="31",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="31",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="31",operation="batch_exist",quantile="P50"} 0.000726
+memcache_bandwidth_latency_seconds{rank="31",operation="batch_exist",quantile="P90"} 0.000931
+memcache_bandwidth_latency_seconds{rank="31",operation="batch_exist",quantile="P99"} 0.001581
+memcache_bandwidth_latency_seconds{rank="31",operation="batch_exist",quantile="Avg"} 0.000781806
+memcache_bandwidth_latency_seconds{rank="15",operation="batch_put",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="15",operation="batch_put",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="15",operation="batch_put",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="15",operation="batch_put",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="15",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="15",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="15",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="15",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="15",operation="batch_exist",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="15",operation="batch_exist",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="15",operation="batch_exist",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="15",operation="batch_exist",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="0",operation="batch_put",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="0",operation="batch_put",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="0",operation="batch_put",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="0",operation="batch_put",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="0",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="0",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="0",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="0",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="0",operation="batch_exist",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="0",operation="batch_exist",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="0",operation="batch_exist",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="0",operation="batch_exist",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="5",operation="batch_put",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="5",operation="batch_put",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="5",operation="batch_put",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="5",operation="batch_put",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="5",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="5",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="5",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="5",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="5",operation="batch_exist",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="5",operation="batch_exist",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="5",operation="batch_exist",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="5",operation="batch_exist",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="4",operation="batch_put",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="4",operation="batch_put",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="4",operation="batch_put",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="4",operation="batch_put",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="4",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="4",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="4",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="4",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="4",operation="batch_exist",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="4",operation="batch_exist",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="4",operation="batch_exist",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="4",operation="batch_exist",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="13",operation="batch_put",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="13",operation="batch_put",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="13",operation="batch_put",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="13",operation="batch_put",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="13",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="13",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="13",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="13",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="13",operation="batch_exist",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="13",operation="batch_exist",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="13",operation="batch_exist",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="13",operation="batch_exist",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="17",operation="batch_put",quantile="P50"} 0.001234
+memcache_bandwidth_latency_seconds{rank="17",operation="batch_put",quantile="P90"} 0.002562
+memcache_bandwidth_latency_seconds{rank="17",operation="batch_put",quantile="P99"} 0.002789
+memcache_bandwidth_latency_seconds{rank="17",operation="batch_put",quantile="Avg"} 0.00169104
+memcache_bandwidth_latency_seconds{rank="17",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="17",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="17",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="17",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="17",operation="batch_exist",quantile="P50"} 0.000707
+memcache_bandwidth_latency_seconds{rank="17",operation="batch_exist",quantile="P90"} 0.000903
+memcache_bandwidth_latency_seconds{rank="17",operation="batch_exist",quantile="P99"} 0.001307
+memcache_bandwidth_latency_seconds{rank="17",operation="batch_exist",quantile="Avg"} 0.000743278
+memcache_bandwidth_latency_seconds{rank="18",operation="batch_put",quantile="P50"} 0.000541
+memcache_bandwidth_latency_seconds{rank="18",operation="batch_put",quantile="P90"} 0.000613
+memcache_bandwidth_latency_seconds{rank="18",operation="batch_put",quantile="P99"} 0.000671
+memcache_bandwidth_latency_seconds{rank="18",operation="batch_put",quantile="Avg"} 0.000536833
+memcache_bandwidth_latency_seconds{rank="18",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="18",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="18",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="18",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="18",operation="batch_exist",quantile="P50"} 0.000661
+memcache_bandwidth_latency_seconds{rank="18",operation="batch_exist",quantile="P90"} 0.001037
+memcache_bandwidth_latency_seconds{rank="18",operation="batch_exist",quantile="P99"} 0.001361
+memcache_bandwidth_latency_seconds{rank="18",operation="batch_exist",quantile="Avg"} 0.000642208
+memcache_bandwidth_latency_seconds{rank="19",operation="batch_put",quantile="P50"} 0.000596
+memcache_bandwidth_latency_seconds{rank="19",operation="batch_put",quantile="P90"} 0.00066
+memcache_bandwidth_latency_seconds{rank="19",operation="batch_put",quantile="P99"} 0.000786
+memcache_bandwidth_latency_seconds{rank="19",operation="batch_put",quantile="Avg"} 0.00059375
+memcache_bandwidth_latency_seconds{rank="19",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="19",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="19",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="19",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="19",operation="batch_exist",quantile="P50"} 0.000846
+memcache_bandwidth_latency_seconds{rank="19",operation="batch_exist",quantile="P90"} 0.001009
+memcache_bandwidth_latency_seconds{rank="19",operation="batch_exist",quantile="P99"} 0.001147
+memcache_bandwidth_latency_seconds{rank="19",operation="batch_exist",quantile="Avg"} 0.000886083
+memcache_bandwidth_latency_seconds{rank="16",operation="batch_put",quantile="P50"} 0.000816
+memcache_bandwidth_latency_seconds{rank="16",operation="batch_put",quantile="P90"} 0.002538
+memcache_bandwidth_latency_seconds{rank="16",operation="batch_put",quantile="P99"} 0.002609
+memcache_bandwidth_latency_seconds{rank="16",operation="batch_put",quantile="Avg"} 0.00128406
+memcache_bandwidth_latency_seconds{rank="16",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="16",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="16",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="16",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="16",operation="batch_exist",quantile="P50"} 0.000751
+memcache_bandwidth_latency_seconds{rank="16",operation="batch_exist",quantile="P90"} 0.001121
+memcache_bandwidth_latency_seconds{rank="16",operation="batch_exist",quantile="P99"} 0.00129
+memcache_bandwidth_latency_seconds{rank="16",operation="batch_exist",quantile="Avg"} 0.000799028
+memcache_bandwidth_latency_seconds{rank="28",operation="batch_put",quantile="P50"} 0.000805
+memcache_bandwidth_latency_seconds{rank="28",operation="batch_put",quantile="P90"} 0.002643
+memcache_bandwidth_latency_seconds{rank="28",operation="batch_put",quantile="P99"} 0.002835
+memcache_bandwidth_latency_seconds{rank="28",operation="batch_put",quantile="Avg"} 0.00129208
+memcache_bandwidth_latency_seconds{rank="28",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="28",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="28",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="28",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="28",operation="batch_exist",quantile="P50"} 0.00078
+memcache_bandwidth_latency_seconds{rank="28",operation="batch_exist",quantile="P90"} 0.000943
+memcache_bandwidth_latency_seconds{rank="28",operation="batch_exist",quantile="P99"} 0.001284
+memcache_bandwidth_latency_seconds{rank="28",operation="batch_exist",quantile="Avg"} 0.000778528
+memcache_bandwidth_latency_seconds{rank="27",operation="batch_put",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="27",operation="batch_put",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="27",operation="batch_put",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="27",operation="batch_put",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="27",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="27",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="27",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="27",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="27",operation="batch_exist",quantile="P50"} 0.000738
+memcache_bandwidth_latency_seconds{rank="27",operation="batch_exist",quantile="P90"} 0.000862
+memcache_bandwidth_latency_seconds{rank="27",operation="batch_exist",quantile="P99"} 0.000999
+memcache_bandwidth_latency_seconds{rank="27",operation="batch_exist",quantile="Avg"} 0.000762083
+memcache_bandwidth_latency_seconds{rank="22",operation="batch_put",quantile="P50"} 0.000486
+memcache_bandwidth_latency_seconds{rank="22",operation="batch_put",quantile="P90"} 0.000659
+memcache_bandwidth_latency_seconds{rank="22",operation="batch_put",quantile="P99"} 0.000667
+memcache_bandwidth_latency_seconds{rank="22",operation="batch_put",quantile="Avg"} 0.000521417
+memcache_bandwidth_latency_seconds{rank="22",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="22",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="22",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="22",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="22",operation="batch_exist",quantile="P50"} 0.000871
+memcache_bandwidth_latency_seconds{rank="22",operation="batch_exist",quantile="P90"} 0.001146
+memcache_bandwidth_latency_seconds{rank="22",operation="batch_exist",quantile="P99"} 0.001336
+memcache_bandwidth_latency_seconds{rank="22",operation="batch_exist",quantile="Avg"} 0.000965333
+memcache_bandwidth_latency_seconds{rank="24",operation="batch_put",quantile="P50"} 0.002294
+memcache_bandwidth_latency_seconds{rank="24",operation="batch_put",quantile="P90"} 0.003133
+memcache_bandwidth_latency_seconds{rank="24",operation="batch_put",quantile="P99"} 0.011893
+memcache_bandwidth_latency_seconds{rank="24",operation="batch_put",quantile="Avg"} 0.00256712
+memcache_bandwidth_latency_seconds{rank="24",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="24",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="24",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="24",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="24",operation="batch_exist",quantile="P50"} 0.000738
+memcache_bandwidth_latency_seconds{rank="24",operation="batch_exist",quantile="P90"} 0.000942
+memcache_bandwidth_latency_seconds{rank="24",operation="batch_exist",quantile="P99"} 0.001173
+memcache_bandwidth_latency_seconds{rank="24",operation="batch_exist",quantile="Avg"} 0.000750139
+memcache_bandwidth_latency_seconds{rank="25",operation="batch_put",quantile="P50"} 0.000579
+memcache_bandwidth_latency_seconds{rank="25",operation="batch_put",quantile="P90"} 0.000624
+memcache_bandwidth_latency_seconds{rank="25",operation="batch_put",quantile="P99"} 0.000878
+memcache_bandwidth_latency_seconds{rank="25",operation="batch_put",quantile="Avg"} 0.000583833
+memcache_bandwidth_latency_seconds{rank="25",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="25",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="25",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="25",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="25",operation="batch_exist",quantile="P50"} 0.0008
+memcache_bandwidth_latency_seconds{rank="25",operation="batch_exist",quantile="P90"} 0.001094
+memcache_bandwidth_latency_seconds{rank="25",operation="batch_exist",quantile="P99"} 0.001099
+memcache_bandwidth_latency_seconds{rank="25",operation="batch_exist",quantile="Avg"} 0.000860583
+memcache_bandwidth_latency_seconds{rank="26",operation="batch_put",quantile="P50"} 0.001227
+memcache_bandwidth_latency_seconds{rank="26",operation="batch_put",quantile="P90"} 0.002678
+memcache_bandwidth_latency_seconds{rank="26",operation="batch_put",quantile="P99"} 0.00283
+memcache_bandwidth_latency_seconds{rank="26",operation="batch_put",quantile="Avg"} 0.00164
+memcache_bandwidth_latency_seconds{rank="26",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="26",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="26",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="26",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="26",operation="batch_exist",quantile="P50"} 0.000754
+memcache_bandwidth_latency_seconds{rank="26",operation="batch_exist",quantile="P90"} 0.00102
+memcache_bandwidth_latency_seconds{rank="26",operation="batch_exist",quantile="P99"} 0.001239
+memcache_bandwidth_latency_seconds{rank="26",operation="batch_exist",quantile="Avg"} 0.000770944
+memcache_bandwidth_latency_seconds{rank="20",operation="batch_put",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="20",operation="batch_put",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="20",operation="batch_put",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="20",operation="batch_put",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="20",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="20",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="20",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="20",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="20",operation="batch_exist",quantile="P50"} 0.000765
+memcache_bandwidth_latency_seconds{rank="20",operation="batch_exist",quantile="P90"} 0.00105
+memcache_bandwidth_latency_seconds{rank="20",operation="batch_exist",quantile="P99"} 0.001129
+memcache_bandwidth_latency_seconds{rank="20",operation="batch_exist",quantile="Avg"} 0.000843083
+memcache_bandwidth_latency_seconds{rank="21",operation="batch_put",quantile="P50"} 0.00057
+memcache_bandwidth_latency_seconds{rank="21",operation="batch_put",quantile="P90"} 0.000648
+memcache_bandwidth_latency_seconds{rank="21",operation="batch_put",quantile="P99"} 0.000704
+memcache_bandwidth_latency_seconds{rank="21",operation="batch_put",quantile="Avg"} 0.000577833
+memcache_bandwidth_latency_seconds{rank="21",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="21",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="21",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="21",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="21",operation="batch_exist",quantile="P50"} 0.000811
+memcache_bandwidth_latency_seconds{rank="21",operation="batch_exist",quantile="P90"} 0.001093
+memcache_bandwidth_latency_seconds{rank="21",operation="batch_exist",quantile="P99"} 0.001333
+memcache_bandwidth_latency_seconds{rank="21",operation="batch_exist",quantile="Avg"} 0.00090725
+# HELP memcache_bandwidth_bytes_per_sec Client bandwidth instantaneous bytes per second
+# TYPE memcache_bandwidth_bytes_per_sec gauge
+memcache_bandwidth_bytes_per_sec{rank="29",operation="batch_put"} 1.30347e+09
+memcache_bandwidth_bytes_per_sec{rank="29",operation="batch_get"} 0
+memcache_bandwidth_bytes_per_sec{rank="30",operation="batch_put"} 1.69562e+09
+memcache_bandwidth_bytes_per_sec{rank="30",operation="batch_get"} 0
+memcache_bandwidth_bytes_per_sec{rank="23",operation="batch_put"} 0
+memcache_bandwidth_bytes_per_sec{rank="23",operation="batch_get"} 0
+memcache_bandwidth_bytes_per_sec{rank="31",operation="batch_put"} 1.88922e+09
+memcache_bandwidth_bytes_per_sec{rank="31",operation="batch_get"} 0
+memcache_bandwidth_bytes_per_sec{rank="17",operation="batch_put"} 2.5155e+09
+memcache_bandwidth_bytes_per_sec{rank="17",operation="batch_get"} 0
+memcache_bandwidth_bytes_per_sec{rank="18",operation="batch_put"} 9.32222e+08
+memcache_bandwidth_bytes_per_sec{rank="18",operation="batch_get"} 0
+memcache_bandwidth_bytes_per_sec{rank="19",operation="batch_put"} 8.4286e+08
+memcache_bandwidth_bytes_per_sec{rank="19",operation="batch_get"} 0
+memcache_bandwidth_bytes_per_sec{rank="16",operation="batch_put"} 2.33844e+09
+memcache_bandwidth_bytes_per_sec{rank="16",operation="batch_get"} 0
+memcache_bandwidth_bytes_per_sec{rank="28",operation="batch_put"} 2.32391e+09
+memcache_bandwidth_bytes_per_sec{rank="28",operation="batch_get"} 0
+memcache_bandwidth_bytes_per_sec{rank="27",operation="batch_put"} 0
+memcache_bandwidth_bytes_per_sec{rank="27",operation="batch_get"} 0
+memcache_bandwidth_bytes_per_sec{rank="22",operation="batch_put"} 9.59785e+08
+memcache_bandwidth_bytes_per_sec{rank="22",operation="batch_get"} 0
+memcache_bandwidth_bytes_per_sec{rank="24",operation="batch_put"} 1.65703e+09
+memcache_bandwidth_bytes_per_sec{rank="24",operation="batch_get"} 0
+memcache_bandwidth_bytes_per_sec{rank="25",operation="batch_put"} 8.57176e+08
+memcache_bandwidth_bytes_per_sec{rank="25",operation="batch_get"} 0
+memcache_bandwidth_bytes_per_sec{rank="26",operation="batch_put"} 2.44121e+09
+memcache_bandwidth_bytes_per_sec{rank="26",operation="batch_get"} 0
+memcache_bandwidth_bytes_per_sec{rank="20",operation="batch_put"} 0
+memcache_bandwidth_bytes_per_sec{rank="20",operation="batch_get"} 0
+memcache_bandwidth_bytes_per_sec{rank="21",operation="batch_put"} 8.66077e+08
+memcache_bandwidth_bytes_per_sec{rank="21",operation="batch_get"} 0
+# HELP memcache_ubs_io_disk_capacity_bytes Client UBS IO SSD total capacity in bytes
+# TYPE memcache_ubs_io_disk_capacity_bytes gauge
+memcache_ubs_io_disk_capacity_bytes{rank="29"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="30"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="23"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="9"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="12"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="6"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="10"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="1"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="14"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="7"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="11"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="8"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="3"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="2"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="31"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="15"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="0"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="5"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="4"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="13"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="17"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="18"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="19"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="16"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="28"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="27"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="22"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="24"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="25"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="26"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="20"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="21"} 0
+# HELP memcache_ubs_io_disk_used_bytes Client UBS IO SSD used bytes
+# TYPE memcache_ubs_io_disk_used_bytes gauge
+memcache_ubs_io_disk_used_bytes{rank="29"} 0
+memcache_ubs_io_disk_used_bytes{rank="30"} 0
+memcache_ubs_io_disk_used_bytes{rank="23"} 0
+memcache_ubs_io_disk_used_bytes{rank="9"} 0
+memcache_ubs_io_disk_used_bytes{rank="12"} 0
+memcache_ubs_io_disk_used_bytes{rank="6"} 0
+memcache_ubs_io_disk_used_bytes{rank="10"} 0
+memcache_ubs_io_disk_used_bytes{rank="1"} 0
+memcache_ubs_io_disk_used_bytes{rank="14"} 0
+memcache_ubs_io_disk_used_bytes{rank="7"} 0
+memcache_ubs_io_disk_used_bytes{rank="11"} 0
+memcache_ubs_io_disk_used_bytes{rank="8"} 0
+memcache_ubs_io_disk_used_bytes{rank="3"} 0
+memcache_ubs_io_disk_used_bytes{rank="2"} 0
+memcache_ubs_io_disk_used_bytes{rank="31"} 0
+memcache_ubs_io_disk_used_bytes{rank="15"} 0
+memcache_ubs_io_disk_used_bytes{rank="0"} 0
+memcache_ubs_io_disk_used_bytes{rank="5"} 0
+memcache_ubs_io_disk_used_bytes{rank="4"} 0
+memcache_ubs_io_disk_used_bytes{rank="13"} 0
+memcache_ubs_io_disk_used_bytes{rank="17"} 0
+memcache_ubs_io_disk_used_bytes{rank="18"} 0
+memcache_ubs_io_disk_used_bytes{rank="19"} 0
+memcache_ubs_io_disk_used_bytes{rank="16"} 0
+memcache_ubs_io_disk_used_bytes{rank="28"} 0
+memcache_ubs_io_disk_used_bytes{rank="27"} 0
+memcache_ubs_io_disk_used_bytes{rank="22"} 0
+memcache_ubs_io_disk_used_bytes{rank="24"} 0
+memcache_ubs_io_disk_used_bytes{rank="25"} 0
+memcache_ubs_io_disk_used_bytes{rank="26"} 0
+memcache_ubs_io_disk_used_bytes{rank="20"} 0
+memcache_ubs_io_disk_used_bytes{rank="21"} 0
+# HELP memcache_ubs_io_mem_capacity_bytes Client UBS IO memory total capacity in bytes
+# TYPE memcache_ubs_io_mem_capacity_bytes gauge
+memcache_ubs_io_mem_capacity_bytes{rank="29"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="30"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="23"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="9"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="12"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="6"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="10"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="1"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="14"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="7"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="11"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="8"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="3"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="2"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="31"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="15"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="0"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="5"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="4"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="13"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="17"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="18"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="19"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="16"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="28"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="27"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="22"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="24"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="25"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="26"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="20"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="21"} 0
+# HELP memcache_ubs_io_mem_used_bytes Client UBS IO memory used bytes
+# TYPE memcache_ubs_io_mem_used_bytes gauge
+memcache_ubs_io_mem_used_bytes{rank="29"} 0
+memcache_ubs_io_mem_used_bytes{rank="30"} 0
+memcache_ubs_io_mem_used_bytes{rank="23"} 0
+memcache_ubs_io_mem_used_bytes{rank="9"} 0
+memcache_ubs_io_mem_used_bytes{rank="12"} 0
+memcache_ubs_io_mem_used_bytes{rank="6"} 0
+memcache_ubs_io_mem_used_bytes{rank="10"} 0
+memcache_ubs_io_mem_used_bytes{rank="1"} 0
+memcache_ubs_io_mem_used_bytes{rank="14"} 0
+memcache_ubs_io_mem_used_bytes{rank="7"} 0
+memcache_ubs_io_mem_used_bytes{rank="11"} 0
+memcache_ubs_io_mem_used_bytes{rank="8"} 0
+memcache_ubs_io_mem_used_bytes{rank="3"} 0
+memcache_ubs_io_mem_used_bytes{rank="2"} 0
+memcache_ubs_io_mem_used_bytes{rank="31"} 0
+memcache_ubs_io_mem_used_bytes{rank="15"} 0
+memcache_ubs_io_mem_used_bytes{rank="0"} 0
+memcache_ubs_io_mem_used_bytes{rank="5"} 0
+memcache_ubs_io_mem_used_bytes{rank="4"} 0
+memcache_ubs_io_mem_used_bytes{rank="13"} 0
+memcache_ubs_io_mem_used_bytes{rank="17"} 0
+memcache_ubs_io_mem_used_bytes{rank="18"} 0
+memcache_ubs_io_mem_used_bytes{rank="19"} 0
+memcache_ubs_io_mem_used_bytes{rank="16"} 0
+memcache_ubs_io_mem_used_bytes{rank="28"} 0
+memcache_ubs_io_mem_used_bytes{rank="27"} 0
+memcache_ubs_io_mem_used_bytes{rank="22"} 0
+memcache_ubs_io_mem_used_bytes{rank="24"} 0
+memcache_ubs_io_mem_used_bytes{rank="25"} 0
+memcache_ubs_io_mem_used_bytes{rank="26"} 0
+memcache_ubs_io_mem_used_bytes{rank="20"} 0
+memcache_ubs_io_mem_used_bytes{rank="21"} 0
+# HELP memcache_ubs_io_disk_num Client UBS IO total disk count
+# TYPE memcache_ubs_io_disk_num gauge
+memcache_ubs_io_disk_num{rank="29"} 0
+memcache_ubs_io_disk_num{rank="30"} 0
+memcache_ubs_io_disk_num{rank="23"} 0
+memcache_ubs_io_disk_num{rank="9"} 0
+memcache_ubs_io_disk_num{rank="12"} 0
+memcache_ubs_io_disk_num{rank="6"} 0
+memcache_ubs_io_disk_num{rank="10"} 0
+memcache_ubs_io_disk_num{rank="1"} 0
+memcache_ubs_io_disk_num{rank="14"} 0
+memcache_ubs_io_disk_num{rank="7"} 0
+memcache_ubs_io_disk_num{rank="11"} 0
+memcache_ubs_io_disk_num{rank="8"} 0
+memcache_ubs_io_disk_num{rank="3"} 0
+memcache_ubs_io_disk_num{rank="2"} 0
+memcache_ubs_io_disk_num{rank="31"} 0
+memcache_ubs_io_disk_num{rank="15"} 0
+memcache_ubs_io_disk_num{rank="0"} 0
+memcache_ubs_io_disk_num{rank="5"} 0
+memcache_ubs_io_disk_num{rank="4"} 0
+memcache_ubs_io_disk_num{rank="13"} 0
+memcache_ubs_io_disk_num{rank="17"} 0
+memcache_ubs_io_disk_num{rank="18"} 0
+memcache_ubs_io_disk_num{rank="19"} 0
+memcache_ubs_io_disk_num{rank="16"} 0
+memcache_ubs_io_disk_num{rank="28"} 0
+memcache_ubs_io_disk_num{rank="27"} 0
+memcache_ubs_io_disk_num{rank="22"} 0
+memcache_ubs_io_disk_num{rank="24"} 0
+memcache_ubs_io_disk_num{rank="25"} 0
+memcache_ubs_io_disk_num{rank="26"} 0
+memcache_ubs_io_disk_num{rank="20"} 0
+memcache_ubs_io_disk_num{rank="21"} 0
+# HELP memcache_ubs_io_fault_disk_num Client UBS IO fault disk count
+# TYPE memcache_ubs_io_fault_disk_num gauge
+memcache_ubs_io_fault_disk_num{rank="29"} 0
+memcache_ubs_io_fault_disk_num{rank="30"} 0
+memcache_ubs_io_fault_disk_num{rank="23"} 0
+memcache_ubs_io_fault_disk_num{rank="9"} 0
+memcache_ubs_io_fault_disk_num{rank="12"} 0
+memcache_ubs_io_fault_disk_num{rank="6"} 0
+memcache_ubs_io_fault_disk_num{rank="10"} 0
+memcache_ubs_io_fault_disk_num{rank="1"} 0
+memcache_ubs_io_fault_disk_num{rank="14"} 0
+memcache_ubs_io_fault_disk_num{rank="7"} 0
+memcache_ubs_io_fault_disk_num{rank="11"} 0
+memcache_ubs_io_fault_disk_num{rank="8"} 0
+memcache_ubs_io_fault_disk_num{rank="3"} 0
+memcache_ubs_io_fault_disk_num{rank="2"} 0
+memcache_ubs_io_fault_disk_num{rank="31"} 0
+memcache_ubs_io_fault_disk_num{rank="15"} 0
+memcache_ubs_io_fault_disk_num{rank="0"} 0
+memcache_ubs_io_fault_disk_num{rank="5"} 0
+memcache_ubs_io_fault_disk_num{rank="4"} 0
+memcache_ubs_io_fault_disk_num{rank="13"} 0
+memcache_ubs_io_fault_disk_num{rank="17"} 0
+memcache_ubs_io_fault_disk_num{rank="18"} 0
+memcache_ubs_io_fault_disk_num{rank="19"} 0
+memcache_ubs_io_fault_disk_num{rank="16"} 0
+memcache_ubs_io_fault_disk_num{rank="28"} 0
+memcache_ubs_io_fault_disk_num{rank="27"} 0
+memcache_ubs_io_fault_disk_num{rank="22"} 0
+memcache_ubs_io_fault_disk_num{rank="24"} 0
+memcache_ubs_io_fault_disk_num{rank="25"} 0
+memcache_ubs_io_fault_disk_num{rank="26"} 0
+memcache_ubs_io_fault_disk_num{rank="20"} 0
+memcache_ubs_io_fault_disk_num{rank="21"} 0
+# HELP memcache_ubs_io_disk_status Client UBS IO per-disk status (0=normal, non-zero=fault)
+# TYPE memcache_ubs_io_disk_status gauge
+# HELP memcache_ubs_io_disk_read_bandwidth_bytes_per_sec Client UBS IO per-disk read bandwidth
+# TYPE memcache_ubs_io_disk_read_bandwidth_bytes_per_sec gauge
+# HELP memcache_ubs_io_disk_write_bandwidth_bytes_per_sec Client UBS IO per-disk write bandwidth
+# TYPE memcache_ubs_io_disk_write_bandwidth_bytes_per_sec gauge
+# HELP memcache_ubs_io_disk_total_bandwidth_bytes_per_sec Client UBS IO per-disk total bandwidth
+# TYPE memcache_ubs_io_disk_total_bandwidth_bytes_per_sec gauge

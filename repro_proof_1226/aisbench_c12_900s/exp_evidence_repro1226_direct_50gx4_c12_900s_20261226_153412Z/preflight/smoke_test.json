@@ -1,0 +1,30 @@
+[
+  {
+    "idx": 1,
+    "status": 200,
+    "elapsed_s": 7.5,
+    "usage": {
+      "prompt_tokens": 686,
+      "total_tokens": 702,
+      "completion_tokens": 16,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+        "reasoning_tokens": 16
+      }
+    }
+  },
+  {
+    "idx": 2,
+    "status": 200,
+    "elapsed_s": 1.32,
+    "usage": {
+      "prompt_tokens": 686,
+      "total_tokens": 702,
+      "completion_tokens": 16,
+      "prompt_tokens_details": null,
+      "completion_tokens_details": {
+        "reasoning_tokens": 16
+      }
+    }
+  }
+]

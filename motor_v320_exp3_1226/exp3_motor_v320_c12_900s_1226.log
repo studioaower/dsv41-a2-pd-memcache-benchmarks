@@ -1,0 +1,832 @@
+[BEGIN] 2026/12/26 20:56:45
+[root@hostname-pystl deployer]# pwd
+/root/dsv41_motor_exp3_1226/examples/deployer
+[root@hostname-pystl deployer]# kubectl version | grep -E 'Client Version|Server Version'
+Client Version: v1.28.15
+Server Version: v1.28.15
+[root@hostname-pystl deployer]# kubectl get nodes -o wide
+NAME                         STATUS   ROLES           AGE   VERSION    INTERNAL-IP   EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION      CONTAINER-RUNTIME
+hostname-pystl.foreman.pxe   Ready    control-plane   53d   v1.28.15   179.214.1.3   <none>        Ubuntu 22.04.4 LTS   5.15.0-94-generic   containerd://2.2.1
+node-01                      Ready    worker          53d   v1.28.15   179.170.2.3   <none>        Ubuntu 22.04.4 LTS   5.15.0-94-generic   containerd://2.2.1
+node-02                      Ready    worker          53d   v1.28.15   179.170.2.2   <none>        Ubuntu 22.04.4 LTS   5.15.0-94-generic   containerd://2.2.1
+node-03                      Ready    worker          53d   v1.28.15   179.171.2.3   <none>        Ubuntu 22.04.4 LTS   5.15.0-94-generic   containerd://2.2.1
+node-04                      Ready    worker          52d   v1.28.15   179.171.2.2   <none>        Ubuntu 22.04.4 LTS   5.15.0-94-generic   containerd://2.2.1
+node-05                      Ready    worker          53d   v1.28.15   179.180.4.2   <none>        Ubuntu 22.04.4 LTS   5.15.0-94-generic   containerd://2.2.1
+node-06                      Ready    worker          53d   v1.28.15   179.180.4.3   <none>        Ubuntu 22.04.4 LTS   5.15.0-94-generic   containerd://2.2.1
+node-07                      Ready    worker          53d   v1.28.15   179.180.4.4   <none>        Ubuntu 22.04.4 LTS   5.15.0-94-generic   containerd://2.2.1
+node-08                      Ready    worker          53d   v1.28.15   179.183.4.2   <none>        Ubuntu 22.04.4 LTS   5.15.0-94-generic   containerd://2.2.1
+[root@hostname-pystl deployer]# kubectl get nodes node-01 node-02 node-03 node-04 -L dsv41-motor-1226
+NAME      STATUS   ROLES    AGE   VERSION    DSV41-MOTOR-1226
+node-01   Ready    worker   53d   v1.28.15   prefill
+node-02   Ready    worker   53d   v1.28.15   prefill
+node-03   Ready    worker   53d   v1.28.15   decode
+node-04   Ready    worker   52d   v1.28.15   decode
+[root@hostname-pystl deployer]# kubectl -n dsv41-motor-1226 get pods,svc,cm -o wide
+NAME                                             READY   STATUS    RESTARTS   AGE     IP                NODE      NOMINATED NODE   READINESS GATES
+pod/mindie-motor-controller-7b8d76bf98-lfzvc     1/1     Running   0          3h51m   192.168.227.34    node-04   <none>           <none>
+pod/mindie-motor-coordinator-6d68695c49-w8cvn    2/2     Running   0          3h51m   192.168.254.122   node-03   <none>           <none>
+pod/mindie-motor-kv-conductor-698d8769f9-l5tkb   1/1     Running   0          3h51m   192.168.227.45    node-04   <none>           <none>
+pod/mindie-motor-kv-store-7846b745f5-cjt4w       1/1     Running   0          3h51m   192.168.227.42    node-04   <none>           <none>
+pod/vllm-d0-847b7f457b-5fgdn                     1/1     Running   0          3h51m   192.168.227.44    node-04   <none>           <none>
+pod/vllm-d0-847b7f457b-t5sjd                     1/1     Running   0          3h51m   192.168.254.119   node-03   <none>           <none>
+pod/vllm-p0-7f6677df9c-5sd7c                     1/1     Running   0          3h51m   192.168.184.49    node-02   <none>           <none>
+pod/vllm-p0-7f6677df9c-vgs6j                     1/1     Running   0          3h51m   192.168.190.11    node-01   <none>           <none>
+
+NAME                                                    TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)                                  AGE     SELECTOR
+service/kv-conductor                                    ClusterIP   10.97.55.222     <none>        13333/TCP                                3h51m   app=mindie-motor-kv-conductor
+service/mindie-motor-controller-observability-service   NodePort    10.106.144.164   <none>        1027:31227/TCP                           3h51m   app=mindie-motor-controller
+service/mindie-motor-controller-service                 ClusterIP   10.108.216.193   <none>        1026/TCP                                 3h51m   app=mindie-motor-controller
+service/mindie-motor-coordinator-infer                  NodePort    10.103.239.72    <none>        1025:31215/TCP                           3h51m   app=mindie-motor-coordinator
+service/mindie-motor-coordinator-mgmt                   ClusterIP   10.103.178.227   <none>        1026/TCP                                 3h51m   app=mindie-motor-coordinator
+service/mindie-motor-coordinator-obs                    NodePort    10.98.81.218     <none>        1027:31217/TCP                           3h51m   app=mindie-motor-coordinator
+service/mindie-motor-kvs-master                         ClusterIP   10.96.8.55       <none>        50088/TCP,50089/TCP,50090/TCP,5557/TCP   3h51m   app=mindie-motor-kv-store
+
+NAME                                       DATA   AGE
+configmap/job-summary-vllm-d0-847b7f457b   10     3h51m
+configmap/job-summary-vllm-p0-7f6677df9c   10     3h51m
+configmap/kube-root-ca.crt                 1      3h51m
+configmap/motor-config                     26     3h51m
+[root@hostname-pystl deployer]# cat user_config.json
+{
+  "version": "v2.0",
+  "motor_deploy_config": {
+    "p_instances_num": 1,
+    "d_instances_num": 1,
+    "single_p_instance_pod_num": 2,
+    "single_d_instance_pod_num": 2,
+    "p_pod_npu_num": 8,
+    "d_pod_npu_num": 8,
+    "image_name": "swr.cn-south-1.myhuaweicloud.com/ascendhub/mindie-motor:3.2.0-vllm_ascend0.30.0-a2-ubuntu22.04-py3.12",
+    "job_id": "dsv41-motor-1226",
+    "deploy_mode": "multi_deployment",
+    "hardware_type": "800I_A2",
+    "dshm_size": "512Gi",
+    "weight_mount_path": "/mnt/share/exp_dsv41_1017/DeepSeek-V4.1-Flash-1017-w8a8",
+    "prefill_node_selector": {
+      "dsv41-motor-1226": "prefill"
+    },
+    "decode_node_selector": {
+      "dsv41-motor-1226": "decode"
+    },
+    "controller_node_selector": {
+      "dsv41-motor-1226": "decode"
+    },
+    "coordinator_node_selector": {
+      "dsv41-motor-1226": "decode"
+    },
+    "kv_pool_node_selector": {
+      "dsv41-motor-1226": "decode"
+    },
+    "kv_conductor_node_selector": {
+      "dsv41-motor-1226": "decode"
+    },
+    "coordinator_infer_node_port": 31215,
+    "coordinator_obs_node_port": 31217,
+    "controller_observability_node_port": 31227
+  },
+  "motor_controller_config": {},
+  "motor_coordinator_config": {
+    "scheduler_config": {
+      "prefill_scheduler_type": "kv_cache_affinity",
+      "decode_scheduler_type": "load_balance",
+      "kv_affinity": {
+        "mode": "unified",
+        "overlap_credit": 0.15,
+        "load_weight": 1.5,
+        "hit_rate_threshold": 0.2
+      }
+    },
+    "render_config": {
+      "enable": true,
+      "enable_token_only_decode": false,
+      "endpoint": {
+        "host": "127.0.0.1",
+        "port": 8100
+      },
+      "timeout_ms": 5000,
+      "launch_args": {
+        "renderer_num_workers": 4,
+        "tokenizer_mode": "deepseek_v41",
+        "trust_remote_code": true,
+        "enable_auto_tool_choice": true,
+        "tool_call_parser": "deepseek_v41",
+        "reasoning_parser": "deepseek_v41",
+        "hf_overrides": {
+          "quantization_config": null
+        }
+      }
+    }
+  },
+  "kv_cache_store_config": {
+    "backend": "memcache",
+    "port": 50088,
+    "local_service_mode": "inprocess"
+  },
+  "kv_conductor_config": {
+    "block_size": 128,
+    "http_server_port": 13333,
+    "store_backend": "Memcache",
+    "pool_endpoint": "tcp://*:5557"
+  },
+  "motor_engine_prefill_config": {
+    "engine_type": "vllm",
+    "engine_config": {
+      "data_parallel_size": 2,
+      "tensor_parallel_size": 8,
+      "pipeline_parallel_size": 1,
+      "data_parallel_rpc_port": 9000,
+      "served_model_name": "dsv41",
+      "model": "/mnt/share/exp_dsv41_1017/DeepSeek-V4.1-Flash-1017-w8a8",
+      "seed": 1024,
+      "enable_expert_parallel": true,
+      "max-model-len": 262144,
+      "max-num-batched-tokens": 16384,
+      "max-num-seqs": 256,
+      "block-size": 128,
+      "enforce-eager": true,
+      "enable-prefix-caching": true,
+      "trust-remote-code": true,
+      "gpu_memory_utilization": 0.9,
+      "quantization": "ascend",
+      "safetensors-load-strategy": "lazy",
+      "tokenizer-mode": "deepseek_v41",
+      "tool-call-parser": "deepseek_v41",
+      "enable-auto-tool-choice": true,
+      "reasoning-parser": "deepseek_v41",
+      "speculative-config": {
+        "num_speculative_tokens": 5,
+        "method": "dspark"
+      },
+      "additional-config": {
+        "enable_cpu_binding": true,
+        "enable_shared_expert_dp": true,
+        "enable_dsa_cp": true,
+        "enable_flashcomm1": true
+      },
+      "kv-events-config": {
+        "publisher": "zmq",
+        "enable_kv_cache_events": true,
+        "endpoint": "tcp://*:5557",
+        "topic": "kv-events"
+      },
+      "kv_transfer_config": {
+        "kv_connector": "MultiConnector",
+        "kv_role": "kv_producer",
+        "kv_port": "30000",
+        "engine_id": "0",
+        "kv_connector_extra_config": {
+          "connectors": [
+            {
+              "kv_connector": "MooncakeHybridConnector",
+              "kv_role": "kv_producer",
+              "kv_port": "30000",
+              "kv_connector_extra_config": {}
+            },
+            {
+              "kv_connector": "AscendStoreConnector",
+              "kv_role": "kv_producer",
+              "kv_connector_extra_config": {
+                "lookup_rpc_port": "0",
+                "backend": "memcache",
+                "use_layerwise": false
+              }
+            }
+          ]
+        }
+      },
+      "engram-config": {
+        "cpu_offload": true,
+        "dp_shared_memory": true
+      }
+    }
+  },
+  "motor_engine_decode_config": {
+    "engine_type": "vllm",
+    "engine_config": {
+      "data_parallel_size": 8,
+      "tensor_parallel_size": 2,
+      "pipeline_parallel_size": 1,
+      "data_parallel_rpc_port": 9000,
+      "served_model_name": "dsv41",
+      "model": "/mnt/share/exp_dsv41_1017/DeepSeek-V4.1-Flash-1017-w8a8",
+      "seed": 1024,
+      "enable_expert_parallel": true,
+      "max-model-len": 262144,
+      "max-num-batched-tokens": 400,
+      "max-num-seqs": 64,
+      "async-scheduling": true,
+      "block-size": 128,
+      "no-enable-prefix-caching": true,
+      "safetensors-load-strategy": "lazy",
+      "trust-remote-code": true,
+      "tokenizer-mode": "deepseek_v41",
+      "tool-call-parser": "deepseek_v41",
+      "enable-auto-tool-choice": true,
+      "reasoning-parser": "deepseek_v41",
+      "gpu_memory_utilization": 0.9,
+      "quantization": "ascend",
+      "compilation-config": {
+        "cudagraph_mode": "FULL_DECODE_ONLY"
+      },
+      "speculative-config": {
+        "num_speculative_tokens": 5,
+        "method": "dspark",
+        "enforce_eager": true
+      },
+      "additional-config": {
+        "enable_cpu_binding": true,
+        "multistream_overlap_shared_expert": true,
+        "recompute_scheduler_enable": true,
+        "ascend_compilation_config": {
+          "enable_npugraph_ex": true,
+          "enable_static_kernel": false
+        }
+      },
+      "kv_transfer_config": {
+        "kv_connector": "MultiConnector",
+        "kv_role": "kv_consumer",
+        "kv_port": "30100",
+        "engine_id": "1",
+        "kv_connector_extra_config": {
+          "connectors": [
+            {
+              "kv_connector": "MooncakeHybridConnector",
+              "kv_role": "kv_consumer",
+              "kv_port": "30100",
+              "kv_connector_extra_config": {}
+            },
+            {
+              "kv_connector": "AscendStoreConnector",
+              "kv_role": "kv_consumer",
+              "kv_connector_extra_config": {
+                "lookup_rpc_port": "0",
+                "backend": "memcache",
+                "use_layerwise": false
+              }
+            }
+          ]
+        }
+      },
+      "engram-config": {
+        "cpu_offload": true,
+        "dp_shared_memory": true
+      }
+    }
+  }
+}
+[root@hostname-pystl deployer]# cat env.json
+{
+  "version": "2.0.0",
+  "motor_common_env": {
+    "CANN_INSTALL_PATH": "/usr/local/Ascend",
+    "MOTOR_LOG_ROOT_PATH": "/root/ascend/log",
+    "MOTOR_ENABLE_IPC_HOST": 1
+  },
+  "motor_controller_env": {},
+  "motor_coordinator_env": {},
+  "motor_engine_prefill_env": {
+    "VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS": 30000,
+    "HCCL_EXEC_TIMEOUT": 204,
+    "HCCL_CONNECT_TIMEOUT": 1200,
+    "PYTORCH_NPU_ALLOC_CONF": "expandable_segments:True",
+    "HCCL_BUFFSIZE": 1024,
+    "TASK_QUEUE_ENABLE": 1,
+    "HCCL_OP_EXPANSION_MODE": "AIV",
+    "VLLM_USE_V2_MODEL_RUNNER": 0,
+    "HCCL_INTRA_ROCE_ENABLE": 1,
+    "VLLM_ENGINE_READY_TIMEOUT_S": 360000,
+    "PYTHONHASHSEED": 0,
+    "MF_HYBM_ENABLE_4K_PAGE": 1
+  },
+  "motor_engine_decode_env": {
+    "VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS": 30000,
+    "HCCL_EXEC_TIMEOUT": 204,
+    "HCCL_CONNECT_TIMEOUT": 1200,
+    "OMP_PROC_BIND": "false",
+    "OMP_NUM_THREADS": 10,
+    "PYTORCH_NPU_ALLOC_CONF": "expandable_segments:True",
+    "HCCL_BUFFSIZE": 1800,
+    "VLLM_USE_V2_MODEL_RUNNER": 0,
+    "HCCL_INTRA_ROCE_ENABLE": 1,
+    "VLLM_ENGINE_READY_TIMEOUT_S": 360000,
+    "PYTHONHASHSEED": 0,
+    "MF_HYBM_ENABLE_4K_PAGE": 1
+  },
+  "motor_kv_cache_store_env": {}
+}
+[root@hostname-pystl deployer]# cat startup/roles/kv_store_backends/memcache/mmc-local-inprocess.conf
+## MetaService address. The K8s service FQDN placeholder is replaced by
+## common.sh at deploy time using $KVS_MASTER_SERVICE.
+ock.mmc.meta_service_url = tcp://mindie-motor-kvs-master:50088
+
+## ConfigStore address for MetaService. Same DNS replacement as above.
+ock.mmc.local_service.config_store_url = tcp://mindie-motor-kvs-master:50089
+
+## Backend identity for kv_event broadcasting, e.g. Pod IP. The placeholder
+## is replaced by common.sh at deploy time using $POD_IP.
+ock.mmc.local_service.backend_id = <POD_IP>
+
+## Log level: debug, info, warn, error
+ock.mmc.log_level = info
+
+## Maximum supported rank count.
+ock.mmc.local_service.world_size = 256
+
+## Data transfer protocol — configure based on hardware type:
+##   A2 (800I_A2 / 800T_A2)  →  device_rdma
+##   A3                       →  device_sdma
+##   A5                       →  device_urma
+ock.mmc.local_service.protocol = device_rdma
+
+## Per-process DRAM pool size.
+##   inprocess:  each vLLM worker's DRAM quota (total pool ÷ worker count).
+##   standalone: set to 0GB (vLLM does not manage DRAM; standalone LS owns it).
+ock.mmc.local_service.dram.size = 16GB
+
+## Maximum DRAM pool size per process.
+ock.mmc.local_service.max.dram.size = 1024GB
+
+## Best-effort DRAM allocation: if the configured dram.size exceeds actual
+## available memory, LocalService starts with the available amount rather
+## than failing. Recommended to leave enabled.
+ock.mmc.local_service.dram.best_effort.enabled = true
+
+## Whether to enable SSD cache (L3).
+##   ubsio.disk.path is empty → false.
+##   ubsio.disk.path is set:
+##     dram.size = 0GB → false (DRAM managed by another process).
+##     dram.size > 0GB → true  (this process manages its own DRAM pool).
+ock.mmc.local_service.storage.enabled = false
+
+## ---------------------------------------------------------------------------
+## UBSIO / SSD cache (L3) configuration
+## ---------------------------------------------------------------------------
+
+## SSD cache device paths (from partition_disks.sh output). Leave empty for no-disk mode.
+ubsio.disk.path =
+
+## UBSIO memory pool size in GB.
+ubsio.mem.size_in_gb = 10
+
+## Write-cache memory eviction water level (percentage of write-cache memory).
+ubsio.wcache.evict_water_level = 0
+
+## Write-cache disk eviction water level (percentage of configured SSD cache capacity).
+## Only meaningful when ubsio.disk.path is non-empty.
+ubsio.wcache.disk_evict_water_level = 90
+
+## Number of DRAM-enabled local_service processes.
+##   standalone: 1  |  inprocess:  endpoints_count * local_world_size
+ubsio.standalone.device_count = 1
+[root@hostname-pystl deployer]# cat startup/roles/kv_store_backends/memcache/memcache_meta_service.py
+# Copyright (c) Huawei Technologies Co., Ltd. 2025-2026. All rights reserved.
+# MindIE is licensed under Mulan PSL v2.
+# You can use this software according to the terms and conditions of the Mulan PSL v2.
+# You may obtain a copy of Mulan PSL v2 at:
+#         http://license.coscl.org.cn/MulanPSL2
+# THIS SOFTWARE IS PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND,
+# EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO NON-INFRINGEMENT,
+# MERCHANTABILITY OR FIT FOR A PARTICULAR PURPOSE.
+# See the Mulan PSL v2 for more details.
+
+import ipaddress
+import os
+
+from memcache_hybrid import MetaService, MetaConfig
+
+
+def _extract_port(url, default):
+    """Extract port from a URL like tcp://host:port or http://host:port."""
+    return url.rsplit(":", 1)[-1] if url else str(default)
+
+
+def _format_address(host, port):
+    """Format an IPv4, IPv6, or DNS host with a port."""
+    raw_host = host.strip("[]")
+    try:
+        if isinstance(ipaddress.ip_address(raw_host), ipaddress.IPv6Address):
+            return f"[{raw_host}]:{port}"
+    except ValueError:
+        pass
+    return f"{host}:{port}"
+
+
+def main():
+    pod_ip = os.environ.get("POD_IP", "127.0.0.1")
+
+    # Always use Pod IP; only extract port from env vars if set
+    config_store_port = _extract_port(os.environ.get("MMC_CONFIG_STORE_URL", ""), 50089)
+    metrics_port = _extract_port(os.environ.get("MMC_METRICS_URL", ""), 50090)
+
+    config = MetaConfig()
+    config.meta_service_url = f"tcp://{_format_address(pod_ip, os.environ.get('KV_CACHE_STORE_PORT', '12345'))}"
+    config.config_store_url = f"tcp://{_format_address(pod_ip, config_store_port)}"
+    config.metrics_url = f"http://{_format_address(pod_ip, metrics_port)}"
+    config.ha_enable = False
+    config.log_level = "info"
+    config.log_output_target = "both"
+
+    # ── KV events broadcast (for kv-conductor cache-aware scheduling) ──
+    # Disabled by default. To enable: uncomment the block below, fill in
+    # model_name / block_size, then restart kv_store. When enabling:
+    # 1) The kv_events_endpoint port must match the port referenced by
+    #    kv_conductor_config.pool_endpoint (e.g. tcp://mindie-motor-kvs-master:5557),
+    #    and the K8s Service mindie-motor-kvs-master must expose that port
+    #    (see the kv-events port in kv_cache_store_template.yaml).
+    # 2) kv_events_model_name / kv_events_block_size must match the
+    #    modelname / block_size registered in kv_conductor_config,
+    #    otherwise events will not hit the kv-conductor index.
+    # 3) The LocalService backend_id is pre-configured in mmc-local-*.conf
+    #    as the Pod IP (replaced by common.sh at deploy time); nothing to
+    #    configure here.
+    config.kv_events_enable = True
+    config.kv_events_endpoint = f"tcp://{_format_address(pod_ip, 5557)}"
+    config.kv_events_model_name = "dsv41"
+    config.kv_events_block_size = 128
+
+    MetaService.setup(config)
+    MetaService.main()
+
+
+if __name__ == "__main__":
+    main()
+[root@hostname-pystl deployer]# kubectl -n dsv41-motor-1226 exec deploy/vllm-p0 -- cat /usr/local/Ascend/cann-9.2.1/compiler/version.info
+Version=9.2.1
+version_dir=cann
+required_package_runtime_version="9.2"
+required_package_ge-executor_version="9.2"
+required_package_metadef_version="9.2"
+required_package_bisheng-compiler_version="9.2"
+required_package_tbe-tik_version="9.2"
+timestamp=20261026_000125081
+[root@hostname-pystl deployer]# kubectl -n dsv41-motor-1226 exec deploy/vllm-p0 -- python3 --version
+Python 3.12.16
+[root@hostname-pystl deployer]# kubectl -n dsv41-motor-1226 exec deploy/vllm-p0 -- pip list | grep -iE 'motor|vllm|memcache|memfabric|mooncake|torch|transformers|huggingface|triton'
+huggingface_hub                          1.33.0
+memcache_hybrid                          1.3.0
+memfabric_hybrid                         1.3.0
+mooncake-transfer-engine                 0.3.13
+motor                                    3.2.0
+torch                                    2.10.0+cpu
+torch_npu                                2.10.0.post7
+torchaudio                               2.10.0+cpu
+torchvision                              0.25.0+cpu
+transformers                             5.14.1
+triton                                   3.6.0
+triton_ascend                            3.6.0.post2
+vllm                                     0.30.0+empty  /vllm-workspace/vllm
+vllm_ascend                              0.30.0        /vllm-workspace/vllm-ascend
+[root@hostname-pystl deployer]# kubectl -n dsv41-motor-1226 logs deploy/vllm-p0 | grep -E 'Prepared mmc|vllm serve ' | head -n 3
+(NodeManager pid=173) INFO 12-26 09:04:18 [node_manager][lifecycle.py:127] Prepared mmc-local-inprocess.conf: mode=inprocess, path=/usr/local/Ascend/pyMotor/conf/mmc-local-inprocess.conf, endpoints=1
+(NodeManager pid=173) INFO 12-26 09:04:36 [node_manager][service.py:199] vllm serve --data-parallel-size 2 --tensor-parallel-size 8 --pipeline-parallel-size 1 --data-parallel-rpc-port 9000 --served-model-name dsv41 --model /mnt/share/exp_dsv41_1017/DeepSeek-V4.1-Flash-1017-w8a8 --seed 1024 --enable-expert-parallel --max-model-len 262144 --max-num-batched-tokens 16384 --max-num-seqs 256 --block-size 128 --enforce-eager --enable-prefix-caching --trust-remote-code --gpu-memory-utilization 0.9 --quantization ascend --safetensors-load-strategy lazy --tokenizer-mode deepseek_v41 --tool-call-parser deepseek_v41 --enable-auto-tool-choice --reasoning-parser deepseek_v41 --speculative-config {"num_speculative_tokens": 5, "method": "dspark"} --additional-config {"enable_cpu_binding": true, "enable_shared_expert_dp": true, "enable_dsa_cp": true, "enable_flashcomm1": true} --kv-events-config {"publisher": "zmq", "enable_kv_cache_events": true, "endpoint": "tcp://*:5557", "topic": "kv-events"} --kv-transfer-config {"kv_connector": "MultiConnector", "kv_role": "kv_producer", "kv_port": "30000", "engine_id": "2", "kv_connector_extra_config": {"connectors": [{"kv_connector": "MooncakeHybridConnector", "kv_role": "kv_producer", "kv_port": "30000", "kv_connector_extra_config": {"prefill": {"dp_size": 2, "tp_size": 8, "pp_size": 1}, "decode": {"dp_size": 8, "tp_size": 2, "pp_size": 1}}}, {"kv_connector": "AscendStoreConnector", "kv_role": "kv_producer", "kv_connector_extra_config": {"lookup_rpc_port": "2", "backend": "memcache", "use_layerwise": false}}]}} --engram-config {"cpu_offload": true, "dp_shared_memory": true} --enable-scale-out --disable-access-log-for-endpoints /health,/metrics,/snapshot/health,/v1/fault_tolerance/status --cp-kv-cache-interleave-size 1 --host 192.168.190.11 --port 10000 --data-parallel-address 192.168.184.49 --data-parallel-rank 1
+(NodeManager pid=173) INFO 12-26 09:04:53 [node_manager][lifecycle.py:127] Prepared mmc-local-inprocess.conf: mode=inprocess, path=/usr/local/Ascend/pyMotor/conf/mmc-local-inprocess.conf, endpoints=1
+[root@hostname-pystl deployer]# kubectl -n dsv41-motor-1226 logs deploy/vllm-d0 | grep -E 'Prepared mmc|vllm serve ' | head -n 5
+(NodeManager pid=173) INFO 12-26 09:04:08 [node_manager][lifecycle.py:127] Prepared mmc-local-inprocess.conf: mode=inprocess, path=/usr/local/Ascend/pyMotor/conf/mmc-local-inprocess.conf, endpoints=4
+(NodeManager pid=173) INFO 12-26 09:04:26 [node_manager][service.py:199] vllm serve --data-parallel-size 8 --tensor-parallel-size 2 --pipeline-parallel-size 1 --data-parallel-rpc-port 9000 --served-model-name dsv41 --model /mnt/share/exp_dsv41_1017/DeepSeek-V4.1-Flash-1017-w8a8 --seed 1024 --enable-expert-parallel --max-model-len 262144 --max-num-batched-tokens 400 --max-num-seqs 64 --async-scheduling --block-size 128 --no-enable-prefix-caching --safetensors-load-strategy lazy --trust-remote-code --tokenizer-mode deepseek_v41 --tool-call-parser deepseek_v41 --enable-auto-tool-choice --reasoning-parser deepseek_v41 --gpu-memory-utilization 0.9 --quantization ascend --compilation-config {"cudagraph_mode": "FULL_DECODE_ONLY"} --speculative-config {"num_speculative_tokens": 5, "method": "dspark", "enforce_eager": true} --additional-config {"enable_cpu_binding": true, "multistream_overlap_shared_expert": true, "recompute_scheduler_enable": true, "ascend_compilation_config": {"enable_npugraph_ex": true, "enable_static_kernel": false}} --kv-transfer-config {"kv_connector": "MultiConnector", "kv_role": "kv_consumer", "kv_port": "30100", "engine_id": "1", "kv_connector_extra_config": {"connectors": [{"kv_connector": "MooncakeHybridConnector", "kv_role": "kv_consumer", "kv_port": "30100", "kv_connector_extra_config": {"prefill": {"dp_size": 2, "tp_size": 8, "pp_size": 1}, "decode": {"dp_size": 8, "tp_size": 2, "pp_size": 1}}}, {"kv_connector": "AscendStoreConnector", "kv_role": "kv_consumer", "kv_connector_extra_config": {"lookup_rpc_port": "1", "backend": "memcache", "use_layerwise": false}}]}} --engram-config {"cpu_offload": true, "dp_shared_memory": true} --enable-scale-out --disable-access-log-for-endpoints /health,/metrics,/snapshot/health,/v1/fault_tolerance/status --cp-kv-cache-interleave-size 1 --host 192.168.227.44 --port 10000 --data-parallel-address 192.168.254.119 --data-parallel-rank 4
+(NodeManager pid=173) INFO 12-26 09:04:26 [node_manager][service.py:199] vllm serve --data-parallel-size 8 --tensor-parallel-size 2 --pipeline-parallel-size 1 --data-parallel-rpc-port 9000 --served-model-name dsv41 --model /mnt/share/exp_dsv41_1017/DeepSeek-V4.1-Flash-1017-w8a8 --seed 1024 --enable-expert-parallel --max-model-len 262144 --max-num-batched-tokens 400 --max-num-seqs 64 --async-scheduling --block-size 128 --no-enable-prefix-caching --safetensors-load-strategy lazy --trust-remote-code --tokenizer-mode deepseek_v41 --tool-call-parser deepseek_v41 --enable-auto-tool-choice --reasoning-parser deepseek_v41 --gpu-memory-utilization 0.9 --quantization ascend --compilation-config {"cudagraph_mode": "FULL_DECODE_ONLY"} --speculative-config {"num_speculative_tokens": 5, "method": "dspark", "enforce_eager": true} --additional-config {"enable_cpu_binding": true, "multistream_overlap_shared_expert": true, "recompute_scheduler_enable": true, "ascend_compilation_config": {"enable_npugraph_ex": true, "enable_static_kernel": false}} --kv-transfer-config {"kv_connector": "MultiConnector", "kv_role": "kv_consumer", "kv_port": "30100", "engine_id": "1", "kv_connector_extra_config": {"connectors": [{"kv_connector": "MooncakeHybridConnector", "kv_role": "kv_consumer", "kv_port": "30100", "kv_connector_extra_config": {"prefill": {"dp_size": 2, "tp_size": 8, "pp_size": 1}, "decode": {"dp_size": 8, "tp_size": 2, "pp_size": 1}}}, {"kv_connector": "AscendStoreConnector", "kv_role": "kv_consumer", "kv_connector_extra_config": {"lookup_rpc_port": "1", "backend": "memcache", "use_layerwise": false}}]}} --engram-config {"cpu_offload": true, "dp_shared_memory": true} --enable-scale-out --disable-access-log-for-endpoints /health,/metrics,/snapshot/health,/v1/fault_tolerance/status --cp-kv-cache-interleave-size 1 --host 192.168.227.44 --port 10002 --data-parallel-address 192.168.254.119 --data-parallel-rank 5
+(NodeManager pid=173) INFO 12-26 09:04:26 [node_manager][service.py:199] vllm serve --data-parallel-size 8 --tensor-parallel-size 2 --pipeline-parallel-size 1 --data-parallel-rpc-port 9000 --served-model-name dsv41 --model /mnt/share/exp_dsv41_1017/DeepSeek-V4.1-Flash-1017-w8a8 --seed 1024 --enable-expert-parallel --max-model-len 262144 --max-num-batched-tokens 400 --max-num-seqs 64 --async-scheduling --block-size 128 --no-enable-prefix-caching --safetensors-load-strategy lazy --trust-remote-code --tokenizer-mode deepseek_v41 --tool-call-parser deepseek_v41 --enable-auto-tool-choice --reasoning-parser deepseek_v41 --gpu-memory-utilization 0.9 --quantization ascend --compilation-config {"cudagraph_mode": "FULL_DECODE_ONLY"} --speculative-config {"num_speculative_tokens": 5, "method": "dspark", "enforce_eager": true} --additional-config {"enable_cpu_binding": true, "multistream_overlap_shared_expert": true, "recompute_scheduler_enable": true, "ascend_compilation_config": {"enable_npugraph_ex": true, "enable_static_kernel": false}} --kv-transfer-config {"kv_connector": "MultiConnector", "kv_role": "kv_consumer", "kv_port": "30100", "engine_id": "1", "kv_connector_extra_config": {"connectors": [{"kv_connector": "MooncakeHybridConnector", "kv_role": "kv_consumer", "kv_port": "30100", "kv_connector_extra_config": {"prefill": {"dp_size": 2, "tp_size": 8, "pp_size": 1}, "decode": {"dp_size": 8, "tp_size": 2, "pp_size": 1}}}, {"kv_connector": "AscendStoreConnector", "kv_role": "kv_consumer", "kv_connector_extra_config": {"lookup_rpc_port": "1", "backend": "memcache", "use_layerwise": false}}]}} --engram-config {"cpu_offload": true, "dp_shared_memory": true} --enable-scale-out --disable-access-log-for-endpoints /health,/metrics,/snapshot/health,/v1/fault_tolerance/status --cp-kv-cache-interleave-size 1 --host 192.168.227.44 --port 10004 --data-parallel-address 192.168.254.119 --data-parallel-rank 6
+(NodeManager pid=173) INFO 12-26 09:04:26 [node_manager][service.py:199] vllm serve --data-parallel-size 8 --tensor-parallel-size 2 --pipeline-parallel-size 1 --data-parallel-rpc-port 9000 --served-model-name dsv41 --model /mnt/share/exp_dsv41_1017/DeepSeek-V4.1-Flash-1017-w8a8 --seed 1024 --enable-expert-parallel --max-model-len 262144 --max-num-batched-tokens 400 --max-num-seqs 64 --async-scheduling --block-size 128 --no-enable-prefix-caching --safetensors-load-strategy lazy --trust-remote-code --tokenizer-mode deepseek_v41 --tool-call-parser deepseek_v41 --enable-auto-tool-choice --reasoning-parser deepseek_v41 --gpu-memory-utilization 0.9 --quantization ascend --compilation-config {"cudagraph_mode": "FULL_DECODE_ONLY"} --speculative-config {"num_speculative_tokens": 5, "method": "dspark", "enforce_eager": true} --additional-config {"enable_cpu_binding": true, "multistream_overlap_shared_expert": true, "recompute_scheduler_enable": true, "ascend_compilation_config": {"enable_npugraph_ex": true, "enable_static_kernel": false}} --kv-transfer-config {"kv_connector": "MultiConnector", "kv_role": "kv_consumer", "kv_port": "30100", "engine_id": "1", "kv_connector_extra_config": {"connectors": [{"kv_connector": "MooncakeHybridConnector", "kv_role": "kv_consumer", "kv_port": "30100", "kv_connector_extra_config": {"prefill": {"dp_size": 2, "tp_size": 8, "pp_size": 1}, "decode": {"dp_size": 8, "tp_size": 2, "pp_size": 1}}}, {"kv_connector": "AscendStoreConnector", "kv_role": "kv_consumer", "kv_connector_extra_config": {"lookup_rpc_port": "1", "backend": "memcache", "use_layerwise": false}}]}} --engram-config {"cpu_offload": true, "dp_shared_memory": true} --enable-scale-out --disable-access-log-for-endpoints /health,/metrics,/snapshot/health,/v1/fault_tolerance/status --cp-kv-cache-interleave-size 1 --host 192.168.227.44 --port 10006 --data-parallel-address 192.168.254.119 --data-parallel-rank 7
+[root@hostname-pystl deployer]# kubectl -n dsv41-motor-1226 logs deploy/mindie-motor-kv-store | grep -E 'kv_events publisher|Started MetaService' | head -n 5
+2026-12-26 09:03:41.845932 18 trace [MMC mmc_kv_event_zmq_transport.cpp:212 MakeZmqPubTransport] kv_events publisher bound on tcp://192.168.227.42:5557 topic=kv@dsv41 model_name=dsv41 tenant_id=default
+2026-12-26 09:03:41.846062 18 trace [MMC mmc_kv_event_runtime.cpp:128 Start] kv_events publisher created, transport_type=0 enabled=1 curve=off ha=0
+2026-12-26 09:03:41.849362 18 trace [MMC mmc_meta_service.cpp:213 Start] Started MetaService (meta_service) at tcp://192.168.227.42:50088, metaNetServerPending=0
+[root@hostname-pystl deployer]# kubectl -n dsv41-motor-1226 logs deploy/mindie-motor-kv-conductor | grep -E 'KV conductor starting|worker registered|ZMQ subscriber connected' | head -n 15
+[2m2026-12-26T17:03:42.30360266+08:00[0m [32m INFO[0m KV conductor starting on 0.0.0.0:13333
+[2m2026-12-26T17:16:59.02210434+08:00[0m [32m INFO[0m worker registered [3minstance_id[0m[2m=[0mmemcache-pool [3mdp_rank[0m[2m=[0m0 [3mmodel[0m[2m=[0m/mnt/share/exp_dsv41_1017/DeepSeek-V4.1-Flash-1017-w8a8 [3mtenant[0m[2m=[0mdefault [3mengine_type[0m[2m=[0mvLLM [3mstore_backend[0m[2m=[0mMemcache [3mnum_endpoints[0m[2m=[0m1
+[2m2026-12-26T17:16:59.0235116+08:00[0m [32m INFO[0m ZMQ subscriber connected [3mendpoint[0m[2m=[0mtcp://mindie-motor-kvs-master.dsv41-motor-1226.svc.cluster.local:5557 [3mbackend_id[0m[2m=[0mmemcache-pool [3mdp_rank[0m[2m=[0m0
+[2m2026-12-26T17:16:59.03148222+08:00[0m [32m INFO[0m worker registered [3minstance_id[0m[2m=[0mvllm-prefill-2 [3mdp_rank[0m[2m=[0m0 [3mmodel[0m[2m=[0mdsv41 [3mtenant[0m[2m=[0mdefault [3mengine_type[0m[2m=[0mvLLM [3mstore_backend[0m[2m=[0mMemcache [3mnum_endpoints[0m[2m=[0m1
+[2m2026-12-26T17:16:59.03183865+08:00[0m [32m INFO[0m ZMQ subscriber connected [3mendpoint[0m[2m=[0mtcp://192.168.184.49:5557 [3mbackend_id[0m[2m=[0mvllm-prefill-2 [3mdp_rank[0m[2m=[0m0
+[2m2026-12-26T17:16:59.03628654+08:00[0m [32m INFO[0m worker registered [3minstance_id[0m[2m=[0mvllm-prefill-2 [3mdp_rank[0m[2m=[0m1 [3mmodel[0m[2m=[0mdsv41 [3mtenant[0m[2m=[0mdefault [3mengine_type[0m[2m=[0mvLLM [3mstore_backend[0m[2m=[0mMemcache [3mnum_endpoints[0m[2m=[0m1
+[2m2026-12-26T17:16:59.03663353+08:00[0m [32m INFO[0m ZMQ subscriber connected [3mendpoint[0m[2m=[0mtcp://192.168.190.11:5558 [3mbackend_id[0m[2m=[0mvllm-prefill-2 [3mdp_rank[0m[2m=[0m1
+[root@hostname-pystl deployer]# kubectl -n dsv41-motor-1226 logs deploy/mindie-motor-coordinator -c vllm-render | grep -E 'non-default args|Starting vLLM server|Application startup complete' | head -n 6
+INFO 12-26 09:04:30 [api_utils.py:286] non-default args: {'model_tag': '/mnt/share/exp_dsv41_1017/DeepSeek-V4.1-Flash-1017-w8a8', 'enable_auto_tool_choice': True, 'tool_call_parser': 'deepseek_v41', 'host': '0.0.0.0', 'port': 8100, 'disable_access_log_for_endpoints': '/health,/v1/chat/completions/derender,/v1/completions/derender', 'model': '/mnt/share/exp_dsv41_1017/DeepSeek-V4.1-Flash-1017-w8a8', 'tokenizer_mode': 'deepseek_v41', 'trust_remote_code': True, 'served_model_name': ['dsv41'], 'hf_overrides': {'quantization_config': None}, 'renderer_num_workers': 4, 'reasoning_parser': 'deepseek_v41'}
+INFO 12-26 09:05:15 [entry.py:42] Starting vLLM server on http://0.0.0.0:8100
+INFO:     Application startup complete.
+[root@hostname-pystl deployer]# kubectl -n dsv41-motor-1226 logs deploy/mindie-motor-coordinator -c mindie-motor-coordinator | grep -E 'render tokenize success|conductor query response|scheduled role=prefill|token-only prefill success' | tail -n 32
+(InferenceWorker-3 pid=108) INFO 12-26 12:47:30 [render][tokenization_service.py:109] render tokenize success request_id=551d5b30-e340-40f8-b849-e4a32d856799-87fb2590 model=dsv41 prompt_length=72749 latency_ms=301.90 tokenizer_source=render obfuscated_images=0
+(InferenceWorker-3 pid=108) INFO 12-26 12:47:30 [api_client][conductor_api_client.py:711] conductor query response: {'default': {}}
+(InferenceWorker-3 pid=108) INFO 12-26 12:47:30 [scheduler][scheduler_client.py:1307] scheduled role=prefill req_id=551d5b30-e340-40f8-b849-e4a32d856799-87fb2590 input_tokens=72749 instance=2 endpoint=1 policy=load_balance matched=None hbm=None cpu=None disk=None load=None committed=72749.0 score=0.0 fast_path=True repicked=False proposed=2-1 hit_rate=None
+(InferenceWorker-3 pid=108) INFO 12-26 12:47:31 [router][unified_pd.py:2673] [551d5b30-e340-40f8-b849-e4a32d856799-87fb2590] token-only prefill success request_id=551d5b30-e340-40f8-b849-e4a32d856799-87fb2590 prompt_length=72749 stream=true
+(InferenceWorker-2 pid=107) INFO 12-26 12:47:32 [render][tokenization_service.py:109] render tokenize success request_id=f247adfb-180f-4087-ba2c-a81eaecc0760-ad3df1df model=dsv41 prompt_length=88729 latency_ms=399.54 tokenizer_source=render obfuscated_images=0
+(InferenceWorker-2 pid=107) INFO 12-26 12:47:32 [api_client][conductor_api_client.py:711] conductor query response: {'default': {}}
+(InferenceWorker-2 pid=107) INFO 12-26 12:47:32 [scheduler][scheduler_client.py:1307] scheduled role=prefill req_id=f247adfb-180f-4087-ba2c-a81eaecc0760-ad3df1df input_tokens=88729 instance=2 endpoint=1 policy=load_balance matched=None hbm=None cpu=None disk=None load=None committed=88729.0 score=0.0 fast_path=True repicked=False proposed=2-1 hit_rate=None
+(InferenceWorker-2 pid=107) INFO 12-26 12:47:38 [router][unified_pd.py:2673] [f247adfb-180f-4087-ba2c-a81eaecc0760-ad3df1df] token-only prefill success request_id=f247adfb-180f-4087-ba2c-a81eaecc0760-ad3df1df prompt_length=88729 stream=true
+(InferenceWorker-0 pid=105) INFO 12-26 12:47:40 [render][tokenization_service.py:109] render tokenize success request_id=e159399a-7ded-4043-ae98-2d1b35f1f0c0-6f8d9ed9 model=dsv41 prompt_length=126506 latency_ms=543.98 tokenizer_source=render obfuscated_images=0
+(InferenceWorker-0 pid=105) INFO 12-26 12:47:40 [api_client][conductor_api_client.py:711] conductor query response: {'default': {'vllm-prefill-2': {'longest_matched': 121984, 'DP': {'0': {'matched_tokens': 121984, 'npu_blocks': 953, 'cpu_blocks': 0, 'disk_blocks': 0}}}}}
+(InferenceWorker-0 pid=105) INFO 12-26 12:47:40 [scheduler][scheduler_client.py:1307] scheduled role=prefill req_id=e159399a-7ded-4043-ae98-2d1b35f1f0c0-6f8d9ed9 input_tokens=126506 instance=2 endpoint=0 policy=kv_cache_affinity matched=121984 hbm=121984 cpu=0 disk=0 load=0.0 committed=4522.0 score=0.0 fast_path=True repicked=False proposed=2-0 hit_rate=0.9642546598580305
+(InferenceWorker-0 pid=105) INFO 12-26 12:47:41 [router][unified_pd.py:2673] [e159399a-7ded-4043-ae98-2d1b35f1f0c0-6f8d9ed9] token-only prefill success request_id=e159399a-7ded-4043-ae98-2d1b35f1f0c0-6f8d9ed9 prompt_length=126506 stream=true
+(InferenceWorker-1 pid=106) INFO 12-26 12:47:42 [render][tokenization_service.py:109] render tokenize success request_id=2c54e713-3b36-4e48-9278-a46a7b3ca2b6-5e5a64f2 model=dsv41 prompt_length=169392 latency_ms=788.58 tokenizer_source=render obfuscated_images=0
+(InferenceWorker-1 pid=106) INFO 12-26 12:47:42 [api_client][conductor_api_client.py:711] conductor query response: {'default': {'vllm-prefill-2': {'longest_matched': 161024, 'DP': {'0': {'matched_tokens': 161024, 'npu_blocks': 1258, 'cpu_blocks': 0, 'disk_blocks': 0}}}}}
+(InferenceWorker-1 pid=106) INFO 12-26 12:47:42 [scheduler][scheduler_client.py:1307] scheduled role=prefill req_id=2c54e713-3b36-4e48-9278-a46a7b3ca2b6-5e5a64f2 input_tokens=169392 instance=2 endpoint=0 policy=kv_cache_affinity matched=161024 hbm=161024 cpu=0 disk=0 load=0.0 committed=8368.0 score=0.0 fast_path=True repicked=False proposed=2-0 hit_rate=0.9505997921979786
+(InferenceWorker-1 pid=106) INFO 12-26 12:47:43 [router][unified_pd.py:2673] [2c54e713-3b36-4e48-9278-a46a7b3ca2b6-5e5a64f2] token-only prefill success request_id=2c54e713-3b36-4e48-9278-a46a7b3ca2b6-5e5a64f2 prompt_length=169392 stream=true
+(InferenceWorker-3 pid=108) INFO 12-26 12:47:44 [render][tokenization_service.py:109] render tokenize success request_id=3cdc63b3-a2be-4786-aadd-7af05d07c60b-f667909d model=dsv41 prompt_length=82137 latency_ms=347.34 tokenizer_source=render obfuscated_images=0
+(InferenceWorker-3 pid=108) INFO 12-26 12:47:44 [api_client][conductor_api_client.py:711] conductor query response: {'default': {}}
+(InferenceWorker-3 pid=108) INFO 12-26 12:47:44 [scheduler][scheduler_client.py:1307] scheduled role=prefill req_id=3cdc63b3-a2be-4786-aadd-7af05d07c60b-f667909d input_tokens=82137 instance=2 endpoint=1 policy=load_balance matched=None hbm=None cpu=None disk=None load=None committed=82137.0 score=0.0 fast_path=True repicked=False proposed=2-1 hit_rate=None
+(InferenceWorker-3 pid=108) INFO 12-26 12:47:45 [router][unified_pd.py:2673] [3cdc63b3-a2be-4786-aadd-7af05d07c60b-f667909d] token-only prefill success request_id=3cdc63b3-a2be-4786-aadd-7af05d07c60b-f667909d prompt_length=82137 stream=true
+(InferenceWorker-0 pid=105) INFO 12-26 12:47:50 [render][tokenization_service.py:109] render tokenize success request_id=4e40d82a-c2b4-4cf9-abc0-c95a430388ee-5c315268 model=dsv41 prompt_length=126894 latency_ms=566.32 tokenizer_source=render obfuscated_images=0
+(InferenceWorker-0 pid=105) INFO 12-26 12:47:50 [api_client][conductor_api_client.py:711] conductor query response: {'default': {'vllm-prefill-2': {'longest_matched': 121984, 'DP': {'0': {'matched_tokens': 121984, 'npu_blocks': 953, 'cpu_blocks': 0, 'disk_blocks': 0}}}}}
+(InferenceWorker-0 pid=105) INFO 12-26 12:47:50 [scheduler][scheduler_client.py:1307] scheduled role=prefill req_id=4e40d82a-c2b4-4cf9-abc0-c95a430388ee-5c315268 input_tokens=126894 instance=2 endpoint=0 policy=kv_cache_affinity matched=121984 hbm=121984 cpu=0 disk=0 load=0.0 committed=4910.0 score=0.0 fast_path=True repicked=False proposed=2-0 hit_rate=0.9613062871372957
+(InferenceWorker-0 pid=105) INFO 12-26 12:47:51 [router][unified_pd.py:2673] [4e40d82a-c2b4-4cf9-abc0-c95a430388ee-5c315268] token-only prefill success request_id=4e40d82a-c2b4-4cf9-abc0-c95a430388ee-5c315268 prompt_length=126894 stream=true
+(InferenceWorker-2 pid=107) INFO 12-26 12:47:54 [render][tokenization_service.py:109] render tokenize success request_id=857c180d-78a4-4df2-8b46-83ad772e8901-ce32a0e6 model=dsv41 prompt_length=55428 latency_ms=223.65 tokenizer_source=render obfuscated_images=0
+(InferenceWorker-2 pid=107) INFO 12-26 12:47:54 [api_client][conductor_api_client.py:711] conductor query response: {'default': {}}
+(InferenceWorker-2 pid=107) INFO 12-26 12:47:54 [scheduler][scheduler_client.py:1307] scheduled role=prefill req_id=857c180d-78a4-4df2-8b46-83ad772e8901-ce32a0e6 input_tokens=55428 instance=2 endpoint=1 policy=load_balance matched=None hbm=None cpu=None disk=None load=None committed=55428.0 score=0.0 fast_path=True repicked=False proposed=2-1 hit_rate=None
+(InferenceWorker-2 pid=107) INFO 12-26 12:47:56 [router][unified_pd.py:2673] [857c180d-78a4-4df2-8b46-83ad772e8901-ce32a0e6] token-only prefill success request_id=857c180d-78a4-4df2-8b46-83ad772e8901-ce32a0e6 prompt_length=55428 stream=true
+(InferenceWorker-1 pid=106) INFO 12-26 12:47:56 [render][tokenization_service.py:109] render tokenize success request_id=ec65e66d-6656-49a0-9a3a-4a6a98543cba-fa4bf3f1 model=dsv41 prompt_length=170997 latency_ms=762.11 tokenizer_source=render obfuscated_images=0
+(InferenceWorker-1 pid=106) INFO 12-26 12:47:56 [api_client][conductor_api_client.py:711] conductor query response: {'default': {'vllm-prefill-2': {'longest_matched': 169344, 'DP': {'0': {'matched_tokens': 169344, 'npu_blocks': 1323, 'cpu_blocks': 0, 'disk_blocks': 0}}}}}
+(InferenceWorker-1 pid=106) INFO 12-26 12:47:56 [scheduler][scheduler_client.py:1307] scheduled role=prefill req_id=ec65e66d-6656-49a0-9a3a-4a6a98543cba-fa4bf3f1 input_tokens=170997 instance=2 endpoint=0 policy=kv_cache_affinity matched=169344 hbm=169344 cpu=0 disk=0 load=0.0 committed=1653.0 score=0.0 fast_path=True repicked=False proposed=2-0 hit_rate=0.9903331637397147
+(InferenceWorker-1 pid=106) INFO 12-26 12:47:57 [router][unified_pd.py:2673] [ec65e66d-6656-49a0-9a3a-4a6a98543cba-fa4bf3f1] token-only prefill success request_id=ec65e66d-6656-49a0-9a3a-4a6a98543cba-fa4bf3f1 prompt_length=170997 stream=true
+[root@hostname-pystl deployer]# 
+[root@hostname-ncpqo ~]# cat /etc/os-release | grep PRETTY_NAME; uname -r
+PRETTY_NAME="Ubuntu 22.04.4 LTS"
+5.15.0-94-generic
+[root@hostname-ncpqo ~]# cat /usr/local/Ascend/driver/version.info
+Version=26.1.1
+ascendhal_version=7.35.23
+aicpu_version=1.0
+tdt_version=1.0
+log_version=1.0
+prof_version=2.0
+dvppkernels_version=1.1
+tsfw_version=1.0
+Innerversion=V100R001C10SPC009B220
+compatible_version=[V100R001C21],[V100R001C22],[V100R001C23],[V100R001C25],[V100R001C10]
+compatible_version_fw=[7.0.0,9.9.9]
+package_version=26.1.1
+[root@hostname-ncpqo ~]# npu-smi info -t board -i 0 | grep -E 'NPU ID|Product Name|Software Version|Firmware Version|Board ID'
+	NPU ID                         : 0
+	Product Name                   : IT21HMDC_Bin1
+	Software Version               : 26.1.1
+	Firmware Version               : 9.0.0.9.220
+	Board ID                       : 0x62
+[root@hostname-ncpqo ~]# npu-smi info | head -n 22
++------------------------------------------------------------------------------------------------------------------+
+| npu-smi 26.1.1                              Version: 26.1.1                                                      |
++---------------------------+---------------+----------------------------------------------------------------------+
+| NPU   Name                | Health        | Power(W)             Temp(C)                 Hugepages-Usage(page)   |
+| Chip                      | Bus-Id        | AICore(%)            Memory-Usage(MB)        HBM-Usage(MB)           |
++===========================+===============+======================================================================+
+| 0     910B3               | OK            | 95.8                 45                      0    / 0                |
+| 0                         | 0000:C1:00.0  | 0                    0    / 0                61469/ 65536            |
++===========================+===============+======================================================================+
+| 1     910B3               | OK            | 90.1                 46                      0    / 0                |
+| 0                         | 0000:C2:00.0  | 0                    0    / 0                61464/ 65536            |
++===========================+===============+======================================================================+
+| 2     910B3               | OK            | 88.0                 45                      0    / 0                |
+| 0                         | 0000:81:00.0  | 0                    0    / 0                61469/ 65536            |
++===========================+===============+======================================================================+
+| 3     910B3               | OK            | 93.5                 46                      0    / 0                |
+| 0                         | 0000:82:00.0  | 0                    0    / 0                61467/ 65536            |
++===========================+===============+======================================================================+
+| 4     910B3               | OK            | 93.5                 49                      0    / 0                |
+| 0                         | 0000:01:00.0  | 0                    0    / 0                61472/ 65536            |
++===========================+===============+======================================================================+
+| 5     910B3               | OK            | 96.8                 51                      0    / 0                |
+[root@hostname-ncpqo ~]# crictl images --digests | grep -E 'REPOSITORY|3.2.0-vllm_ascend0.30.0'
+swr.cn-south-1.myhuaweicloud.com/ascendhub/mindie-motor               3.2.0-vllm_ascend0.30.0-a2-ubuntu22.04-py3.12                                               <none>              b77ce11d4b1eb       8.89GB
+[root@hostname-ncpqo ~]# crictl inspecti b77ce11d4b1eb | grep -E '"id"|"repoTags"|"size"|"created"|"architecture"|"sha256:' | head -n 30
+    "id": "sha256:b77ce11d4b1eb3e89c39077edde4ec07e690300c2275a853177b12eb87e5c2b1",
+    "repoTags": [
+    "size": "8892962268",
+    "chainID": "sha256:9bbbccad3199e688dd665015c4cfcfe0e2caa3a9c126886ed46b99f3a759942e",
+      "created": "2026-10-30T02:10:58.554167274Z",
+      "architecture": "arm64",
+          "sha256:244b24abb260690ae90ebdff115f11f95949aba6794a095c369c95b0dffebbea",
+          "sha256:79f137f208b6a49b3121de65d39ca98e561f01606596023495339eddeae074c1",
+          "sha256:206fc01212a4542fc6d682ee21b7aec21bc96f188fe498b127a052b16c574736",
+          "sha256:2198d61eee8c715023a5598027b74cc3a1915a382c471e8e2a914167b3ea9110",
+          "sha256:0390cc3bcc572e8c8992ac3d220d90d4f800ee83607320528c961e39ed94f6db",
+          "sha256:62d9c7781cd1b14e1e1d76a1c358b37021582f3de78a4ac4157aa7c47e0c9ff4",
+          "sha256:cc1a750e684d7f5048125db7fd23b62348b6dc0fe672cb95585af248367bdb8e",
+          "sha256:8d426d113c247f16b5ae0e83ef37dc98aa185e46c30715c246b6f3dda73d6cc8",
+          "sha256:cc1221c0f5c09f12137db85862a9cbb0ed5087997959aecc06f2a626c5e41585",
+          "sha256:0f1fcd5a024be5b0b69298ec204dd0492867a9aa763aa3dc375c6821e84df58b",
+          "sha256:2946d15495eed108d1d6c5efbd16133080e9f49a873f1766bd9eea5d43c2381c",
+          "sha256:fa1a7caaeaba81bea3f2cd9fe1b0814aa5ee42a95f06c3eac800f644891998f6",
+          "sha256:a9587706d86a1ed174500bb53af2b6197baa7263d5a71873239ac45ede0f059a",
+          "sha256:75cf5fc499d0813f2f7b5bc9cc8773472375b0666c7c9a7c26a5ef47333606c9",
+          "sha256:ee984a71525f7aa1f0cbaff001fc6d8e1819594ed4f1530d05ca29281e34fa9c",
+          "sha256:8e0b9f0b1163512ac38353292e75293c7d5c3c490ac13098c88699380b18e5a4",
+          "sha256:878dade204d8330e3af8adccc815890c67f8e14db34712e424450997973474aa",
+          "sha256:9b8566e63cec84a48fad8de87a2d03c239575d82b64827285672bd8f4fda096b",
+          "sha256:c98c87ced2fb50e47b19d9ec83472868f24e3f088a736abfc2ca71ad64699562",
+          "sha256:8af9a3eea2800d6dc4d541e6707bb38cdaaa503e2f6db509121d63996efc81ec"
+          "created": "2026-09-24T22:24:49.245878693Z",
+          "created": "2026-09-24T22:24:49.295723449Z",
+          "created": "2026-09-24T22:24:49.345370129Z",
+          "created": "2026-09-24T22:24:51.683473891Z",
+[root@hostname-ncpqo ~]# du -sh /mnt/share/exp_dsv41_1017/DeepSeek-V4.1-Flash-1017-w8a8
+728G	/mnt/share/exp_dsv41_1017/DeepSeek-V4.1-Flash-1017-w8a8
+[root@hostname-ncpqo ~]# 
+[root@hostname-yrde7 ~]# docker images --digests | grep -E 'REPOSITORY|dsv41-agentx-bench'
+REPOSITORY                                                           TAG                                                                               DIGEST                                                                    IMAGE ID       CREATED       SIZE
+dsv41-agentx-bench                                                   v1                                                                                sha256:cedeaece2d39d79a55204a125f432b588b5cae136a9a85e63967f655e7827147   cedeaece2d39   4 days ago    1.41GB
+[root@hostname-yrde7 ~]# curl -sS http://179.171.2.3:31215/v1/models; echo
+{"object":"list","data":[{"id":"dsv41","object":"model","owned_by":"motor","slo_ttft":1000,"slo_tpot":50,"p_max_seqlen":262144,"d_max_seqlen":262144,"p_instances_num":1,"d_instances_num":1,"created":1798275825}]}
+[root@hostname-yrde7 ~]# curl -sS http://192.168.227.45:13333/workers; echo
+{"indexer":[{"model_name":"/mnt/share/exp_dsv41_1017/DeepSeek-V4.1-Flash-1017-w8a8","tenant_id":"default","total_blocks":0,"worker_count":0},{"model_name":"dsv41","tenant_id":"default","total_blocks":11685,"worker_count":4}],"workers":[{"block_size":128,"endpoints":{"0":{"dp_rank":0,"engine_type":"vLLM","medium_endpoints":{"npu":"tcp://192.168.184.49:5557"},"replay_endpoint":null},"1":{"dp_rank":1,"engine_type":"vLLM","medium_endpoints":{"npu":"tcp://192.168.190.11:5558"},"replay_endpoint":null}},"instance_id":"vllm-prefill-2","model_name":"dsv41","tenant_id":"default"},{"block_size":128,"endpoints":{"0":{"dp_rank":0,"engine_type":"vLLM","medium_endpoints":{"cpu":"tcp://mindie-motor-kvs-master.dsv41-motor-1226.svc.cluster.local:5557","disk":"tcp://mindie-motor-kvs-master.dsv41-motor-1226.svc.cluster.local:5557","npu":"tcp://mindie-motor-kvs-master.dsv41-motor-1226.svc.cluster.local:5557"},"replay_endpoint":null}},"instance_id":"memcache-pool","model_name":"/mnt/share/exp_dsv41_1017/DeepSeek-V4.1-Flash-1017-w8a8","tenant_id":"default"}]}
+[root@hostname-yrde7 ~]# curl -sS http://192.168.227.42:50090/metrics | grep -E '^memcache_total_capacity_bytes|^memcache_segment_capacity_bytes|^memcache_segment_allocated_bytes|^memcache_get_requests_total|^memcache_get_successes_total|^memcache_get_failures_total|^memcache_get_hits_dram_total|^memcache_evict_operations_total'
+memcache_segment_capacity_bytes{segment="rank-0-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-1-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-2-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-3-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-4-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-5-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-6-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-7-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-8-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-9-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-10-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-11-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-12-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-13-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-14-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-15-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-16-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-17-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-18-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-19-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-20-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-21-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-22-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-23-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-24-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-25-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-26-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-27-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-28-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-29-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-30-dram"} 17179869184
+memcache_segment_capacity_bytes{segment="rank-31-dram"} 17179869184
+memcache_segment_allocated_bytes{segment="rank-0-dram"} 7441420288
+memcache_segment_allocated_bytes{segment="rank-1-dram"} 7428362240
+memcache_segment_allocated_bytes{segment="rank-2-dram"} 7482073088
+memcache_segment_allocated_bytes{segment="rank-3-dram"} 7451975680
+memcache_segment_allocated_bytes{segment="rank-4-dram"} 7490179072
+memcache_segment_allocated_bytes{segment="rank-5-dram"} 7357943808
+memcache_segment_allocated_bytes{segment="rank-6-dram"} 7439200256
+memcache_segment_allocated_bytes{segment="rank-7-dram"} 7451635712
+memcache_segment_allocated_bytes{segment="rank-8-dram"} 7424991232
+memcache_segment_allocated_bytes{segment="rank-9-dram"} 7325351936
+memcache_segment_allocated_bytes{segment="rank-10-dram"} 7342231552
+memcache_segment_allocated_bytes{segment="rank-11-dram"} 7421341696
+memcache_segment_allocated_bytes{segment="rank-12-dram"} 7450820608
+memcache_segment_allocated_bytes{segment="rank-13-dram"} 7395684352
+memcache_segment_allocated_bytes{segment="rank-14-dram"} 7447511040
+memcache_segment_allocated_bytes{segment="rank-15-dram"} 7387156480
+memcache_segment_allocated_bytes{segment="rank-16-dram"} 7363801088
+memcache_segment_allocated_bytes{segment="rank-17-dram"} 7402897408
+memcache_segment_allocated_bytes{segment="rank-18-dram"} 7482904576
+memcache_segment_allocated_bytes{segment="rank-19-dram"} 7395155968
+memcache_segment_allocated_bytes{segment="rank-20-dram"} 7370526720
+memcache_segment_allocated_bytes{segment="rank-21-dram"} 7364591616
+memcache_segment_allocated_bytes{segment="rank-22-dram"} 7323553792
+memcache_segment_allocated_bytes{segment="rank-23-dram"} 7476916224
+memcache_segment_allocated_bytes{segment="rank-24-dram"} 7388471296
+memcache_segment_allocated_bytes{segment="rank-25-dram"} 7460052992
+memcache_segment_allocated_bytes{segment="rank-26-dram"} 7398805504
+memcache_segment_allocated_bytes{segment="rank-27-dram"} 7262777344
+memcache_segment_allocated_bytes{segment="rank-28-dram"} 7482994688
+memcache_segment_allocated_bytes{segment="rank-29-dram"} 7350550528
+memcache_segment_allocated_bytes{segment="rank-30-dram"} 7385833472
+memcache_segment_allocated_bytes{segment="rank-31-dram"} 7508869120
+memcache_total_capacity_bytes{medium="hbm"} 0
+memcache_total_capacity_bytes{medium="dram"} 549755813888
+memcache_get_requests_total 896208
+memcache_get_successes_total 896208
+memcache_get_failures_total 0
+memcache_evict_operations_total 0
+memcache_get_hits_dram_total 896208
+[root@hostname-yrde7 ~]# ls -lh /mnt/share/dsv41_motor_exp3_1226/bench_out_c12_900s_clean/exp_evidence_motor_v320_exp3_kva_16g_c12_900s_20261226_122902Z
+total 536K
+-rw-rw-r--+ 1 root root  67K Dec 26 12:48 agentx_console.log
+drwxrwxr-x+ 3 root root 4.0K Dec 26 12:48 agentx_raw
+-rw-rw-r--+ 1 root root 7.4K Dec 26 12:48 agentx_summary.csv
+-rw-rw-r--+ 1 root root  665 Dec 26 12:48 bench_timing.txt
+-rw-rw-r--+ 1 root root  394 Dec 26 12:28 command.txt
+drwxrwxr-x+ 2 root root 4.0K Dec 26 12:28 k8s_logs
+-rw-rw-r--+ 1 root root  85K Dec 26 12:28 metaservice_metrics_t0.txt
+-rw-rw-r--+ 1 root root  86K Dec 26 12:48 metaservice_metrics_t1.txt
+-rw-rw-r--+ 1 root root  593 Dec 26 12:48 metrics_delta.txt
+-rw-rw-r--+ 1 root root  754 Dec 26 12:28 metrics_t0.json
+-rw-rw-r--+ 1 root root  784 Dec 26 12:48 metrics_t1.json
+-rw-rw-r--+ 1 root root  60K Dec 26 12:28 p0_metrics_t0.txt
+-rw-rw-r--+ 1 root root  62K Dec 26 12:48 p0_metrics_t1.txt
+-rw-rw-r--+ 1 root root  60K Dec 26 12:28 p1_metrics_t0.txt
+-rw-rw-r--+ 1 root root  62K Dec 26 12:48 p1_metrics_t1.txt
+drwxrwxr-x+ 2 root root 4.0K Dec 26 12:28 preflight
+-rw-rw-r--+ 1 root root  471 Dec 26 12:28 run_env.txt
+[root@hostname-yrde7 ~]# cat /mnt/share/dsv41_motor_exp3_1226/bench_out_c12_900s_clean/exp_evidence_motor_v320_exp3_kva_16g_c12_900s_20261226_122902Z/run_env.txt
+EXP_NAME=motor_v320_exp3_kva_16g_c12_900s
+DEPLOY_MODE=direct
+K8S_NS=mindie-motor
+HAS_K8S=0
+TARGET_URL=http://179.171.2.3:31215
+MODEL_NAME=dsv41
+CONCURRENCY=12
+DURATION_SEC=900.0
+P0_METRICS_URL=http://192.168.184.49:10000
+P1_METRICS_URL=http://192.168.190.11:10000
+METASERVICE_URL=http://192.168.227.42:50090/metrics
+BARE_MODE=0
+UTC_INIT=2026-12-26T12:29:02Z
+Linux hostname-yrde7.foreman.pxe 5.15.0-94-generic #104-Ubuntu SMP Tue Jan 9 15:26:57 UTC 2024 aarch64 GNU/Linux
+[root@hostname-yrde7 ~]# cat /mnt/share/dsv41_motor_exp3_1226/bench_out_c12_900s_clean/exp_evidence_motor_v320_exp3_kva_16g_c12_900s_20261226_122902Z/command.txt; echo
+/opt/venv-agentx/bin/python -m agentx_cli profile --concurrency 12 --output-artifact-dir /work/exp_evidence_motor_v320_exp3_kva_16g_c12_900s_20261226_122902Z/agentx_raw --url http://179.171.2.3:31215 --endpoint /v1/chat/completions --model dsv41 --custom-dataset-type weka_trace --input-file /tmp/cc-traces-weka-062126-256k-json --tokenizer /model --benchmark-duration 900.0 --unsafe-override 
+
+[root@hostname-yrde7 ~]# cat /mnt/share/dsv41_motor_exp3_1226/bench_out_c12_900s_clean/exp_evidence_motor_v320_exp3_kva_16g_c12_900s_20261226_122902Z/bench_timing.txt
+START_UTC=2026-12-26T12:29:05Z
+END_UTC=2026-12-26T12:49:18Z
+EXIT_CODE=0
+Prefill HBM Hit Rate (HBM/Total)             = 63.46% (hits=31,720,320 / queries=49,984,328)
+Prefill MemCache Conditional (EXT/EXT_Q)     = 77.01% (hits=14,065,792 / ext_queries=18,264,008)
+Prefill MemCache Share of Total (EXT/Total)  = 28.14% (hits=14,065,792 / total_queries=49,984,328)
+Combined HBM + MemCache Coverage             = 91.60%
+  http://192.168.184.49:10000: HBM=63.79% (16,000,000/25,081,639) | EXT_cond=77.62% (7,049,472/9,081,639) | EXT_share=28.11%
+  http://192.168.190.11:10000: HBM=63.13% (15,720,320/24,902,689) | EXT_cond=76.41% (7,016,320/9,182,369) | EXT_share=28.17%
+[root@hostname-yrde7 ~]# cat /mnt/share/dsv41_motor_exp3_1226/bench_out_c12_900s_clean/exp_evidence_motor_v320_exp3_kva_16g_c12_900s_20261226_122902Z/metrics_delta.txt
+Prefill HBM Hit Rate (HBM/Total)             = 63.46% (hits=31,720,320 / queries=49,984,328)
+Prefill MemCache Conditional (EXT/EXT_Q)     = 77.01% (hits=14,065,792 / ext_queries=18,264,008)
+Prefill MemCache Share of Total (EXT/Total)  = 28.14% (hits=14,065,792 / total_queries=49,984,328)
+Combined HBM + MemCache Coverage             = 91.60%
+  http://192.168.184.49:10000: HBM=63.79% (16,000,000/25,081,639) | EXT_cond=77.62% (7,049,472/9,081,639) | EXT_share=28.11%
+  http://192.168.190.11:10000: HBM=63.13% (15,720,320/24,902,689) | EXT_cond=76.41% (7,016,320/9,182,369) | EXT_share=28.17%
+[root@hostname-yrde7 ~]# cat /mnt/share/dsv41_motor_exp3_1226/bench_out_c12_900s_clean/exp_evidence_motor_v320_exp3_kva_16g_c12_900s_20261226_122902Z/agentx_summary.csv
+Metric,avg,min,max,sum,p1,p5,p10,p25,p50,p75,p90,p95,p99,std
+Active Decode Throughput (tokens/sec),237.25,0.00,100215.63,,,,,,230.46,,436.76,479.15,554.17,221.99
+Active Decode Throughput Per User (tokens/sec/user),29.14,0.00,11589.02,,,,,,29.48,,33.93,37.05,42.39,19.60
+Active Prefill Throughput (tokens/sec),64858.12,176.24,188457.13,,,,,,56319.60,,117229.01,131040.70,159464.98,33972.13
+Active Prefill Throughput Per User (tokens/sec/user),35995.88,109.97,66701.05,,,,,,37734.10,,56770.17,60585.43,65930.39,15665.19
+Active Total Throughput (tokens/sec),39224.24,26.47,188606.01,,,,,,36788.90,,100511.02,120498.39,152790.57,41307.80
+Credit-to-Start Latency (ms),1.65,0.62,90.57,701.87,0.71,0.80,0.86,1.02,1.21,1.49,2.12,3.15,5.75,4.42
+Decode Duration (ms),18070.57,48.59,253074.78,7698062.32,398.31,3332.75,3911.28,5098.25,8429.86,16657.82,34493.57,64927.00,169810.90,30785.51
+E2E Output Token Throughput (tokens/sec/user),19.68,0.79,50.33,8382.38,1.98,11.51,13.52,16.56,19.32,22.95,25.55,27.91,38.11,5.77
+Effective Concurrency,9.67,0.00,21.00,,,,,,10.00,,17.00,19.00,20.00,5.79
+Effective Decode Concurrency,8.31,0.00,20.00,,,,,,9.00,,15.00,16.00,19.00,4.96
+Effective Decode Throughput (tokens/sec),232.89,0.00,100215.63,,,,,,225.32,,435.26,478.32,553.88,222.24
+Effective Decode Throughput Per User (tokens/sec/user),28.61,0.00,11589.02,,,,,,29.42,,33.89,36.98,42.35,19.81
+Effective Latency (CO-aware) (ms),21117.56,1647.48,256205.76,8996080.03,2380.24,5313.55,6084.16,7506.10,11090.89,20261.05,39554.18,67501.06,174004.45,31482.62
+Effective Prefill Concurrency,1.36,0.00,10.00,,,,,,1.00,,4.00,5.00,8.00,1.79
+Effective Prefill Throughput (tokens/sec),38639.82,0.00,188457.13,,,,,,34746.96,,99816.97,120318.45,152519.22,41238.81
+Effective Prefill Throughput Per User (tokens/sec/user),21444.88,0.00,66701.05,,,,,,19944.96,,51943.66,57518.34,64514.60,21406.61
+Effective Total Throughput (tokens/sec),38872.72,0.00,188606.01,,,,,,35001.75,,100189.96,120498.39,152790.57,41288.10
+Full Decode Duration (ms),18143.88,51.37,253080.60,7729291.50,400.48,3336.07,3913.93,5101.38,8433.20,16661.79,34976.74,64933.67,169816.16,30837.45
+Full-Response Inter Token Latency (ms),41.34,23.19,320.38,17610.70,25.81,30.90,32.95,35.89,39.33,43.20,46.81,49.56,108.59,18.78
+Full-Response Output Token Throughput Per User (tokens/sec/user),25.60,3.12,43.13,10906.93,9.33,20.18,21.36,23.15,25.43,27.86,30.35,32.36,38.77,4.49
+HTTP Blocked (ms),0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00
+HTTP Chunks Received,183.43,5.00,2442.00,78141.00,8.25,38.00,44.50,56.00,90.50,159.50,365.00,649.00,1662.00,304.63
+HTTP Chunks Sent,1.00,1.00,1.00,426.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,0.00
+HTTP Connecting (ms),0.05,0.00,2.80,21.22,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,1.28,0.27
+HTTP Connection Overhead (ms),0.05,0.00,2.80,21.22,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,1.28,0.27
+HTTP Connection Reused (ratio),0.96,0.00,1.00,408.00,0.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,1.00,0.20
+HTTP Data Received (KB),43.27,1.13,581.79,18433.71,1.91,8.91,10.49,13.23,21.26,37.37,85.12,151.88,389.72,72.20
+HTTP Data Sent (KB),314.28,1.39,945.96,133882.97,10.69,112.56,124.92,192.39,307.58,413.02,515.10,560.00,676.54,152.91
+HTTP DNS Lookup (ms),0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00
+HTTP Duration (excl. conn) (ms),21115.82,1646.45,256204.16,8995338.30,2378.66,5312.29,6083.12,7504.70,11089.41,20259.15,39552.81,67498.08,174002.62,31482.57
+HTTP Receiving (ms),18141.78,49.76,253076.96,7728398.72,399.33,3337.60,3912.41,5099.92,8431.65,16658.38,34975.02,64929.00,169812.78,30837.21
+HTTP Sending (ms),0.27,0.13,4.34,115.35,0.13,0.14,0.15,0.17,0.20,0.22,0.31,0.82,1.72,0.37
+HTTP Total Time (ms),21115.87,1647.33,256204.16,8995359.52,2378.66,5312.29,6083.12,7504.70,11089.41,20259.15,39552.81,67498.63,174002.62,31482.61
+HTTP Waiting (TTFB) (ms),2973.77,1164.32,25937.91,1266824.23,1326.80,1529.81,1685.57,1888.49,2261.48,2947.83,4085.94,4935.38,23506.14,2999.23
+Input Sequence Length (tokens),84354.83,426.00,254198.00,35935159.00,2795.50,30167.25,33677.50,51527.00,82607.00,110740.25,138215.00,149932.75,183152.75,41131.85
+Inter Chunk Latency (ms),100.69,0.00,10972.62,7698062.32,24.85,89.16,91.09,93.68,96.00,101.04,103.75,105.83,167.98,172.10
+Inter Token Latency (ms),41.24,19.08,320.35,17568.50,24.67,30.66,32.76,35.88,39.32,43.14,46.71,49.07,108.57,18.78
+OSL Mismatch Diff % (%),0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00
+Output Sequence Length (tokens),509.43,2.00,10393.00,217018.00,14.75,84.00,102.50,124.25,213.50,396.75,963.00,1842.00,5611.00,1064.51
+Output Token Count (tokens),892.58,3.00,10135.00,113358.00,5.00,13.60,26.60,69.50,194.00,933.50,2665.60,4202.60,8344.28,1680.62
+Output Token Throughput Per User (tokens/sec/user),25.69,3.12,52.42,10943.19,9.33,20.38,21.41,23.18,25.44,27.87,30.52,32.61,40.54,4.66
+Prefill Throughput Per User (tokens/sec/user),34255.75,43.70,77669.69,14592950.73,1007.56,7986.86,11393.18,22225.49,34056.59,45899.95,56325.61,59637.64,64818.79,16056.53
+Reasoning Token Count (tokens),243.33,2.00,1682.00,103660.00,14.75,68.00,88.50,115.00,175.50,286.75,486.00,688.50,1033.75,212.30
+Request Latency (ms),21045.57,1645.63,256203.60,8965412.58,2378.05,5311.35,6082.43,7503.93,11088.54,20258.43,39082.35,67497.46,174002.26,31435.21
+Time to First Output Token (ms),16235.60,2844.88,69247.88,2061920.79,3680.07,4542.93,5489.31,7769.25,11725.10,21173.23,34712.42,41671.24,55802.33,12471.37
+Time to First Token (ms),2975.00,1165.68,25943.44,1267350.25,1327.35,1530.75,1686.36,1890.08,2262.25,2949.01,4087.08,4936.40,23507.15,2999.50
+Time to Second Token (ms),72.73,0.00,10972.62,30983.05,0.72,1.07,3.92,21.39,39.39,62.02,72.90,78.47,127.63,541.97
+Tokens In Flight (tokens),948814.01,0.00,1860348.91,,,,,,1071310.22,,1556940.64,1637870.71,1746858.61,516930.93
+Usage Completion Tokens (tokens),509.43,2.00,10393.00,217018.00,14.75,84.00,102.50,124.25,213.50,396.75,963.00,1842.00,5611.00,1064.51
+Usage Prompt Cache Read Tokens (tokens),0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00
+Usage Prompt Tokens (tokens),84354.83,426.00,254198.00,35935159.00,2795.50,30167.25,33677.50,51527.00,82607.00,110740.25,138215.00,149932.75,183152.75,41131.85
+Usage Reasoning Tokens (tokens),243.33,2.00,1682.00,103660.00,14.75,68.00,88.50,115.00,175.50,286.75,486.00,688.50,1033.75,212.30
+Usage Total Tokens (tokens),84864.27,443.00,254469.00,36152177.00,3229.00,30486.00,34142.50,51932.75,82925.00,111046.00,138586.00,154457.75,183651.50,41344.19
+
+Metric,Value
+Benchmark Duration (sec),928.17
+E2E Normalized Interactivity p75 (tokens/sec/user),16.56
+E2E Normalized Interactivity p90 (tokens/sec/user),13.52
+Input Token Throughput (tokens/sec),38639.82
+OSL Mismatch Count,0.00
+Output Token Throughput (tokens/sec),233.35
+Overall Usage Prompt Cache Read % (%),0.00
+Request Count,426.00
+Request Error Rate (%),0.00
+Request Throughput (requests/sec),0.46
+Theoretical Prefix Cache Hit (%),95.94
+Total Input Sequence Length (tokens),35935159.00
+Total Output Sequence Length (tokens),217018.00
+Total Output Tokens (tokens),113358.00
+Total Reasoning Tokens (tokens),103660.00
+Total Token Throughput (tokens/sec),38873.17
+Total Usage Completion Tokens (tokens),217018.00
+Total Usage Prompt Cache Read Tokens (tokens),0.00
+Total Usage Prompt Tokens (tokens),35935159.00
+Total Usage Reasoning Tokens (tokens),103660.00
+Total Usage Total Tokens (tokens),36152177.00
+[root@hostname-yrde7 ~]# 
+[END] 2026/12/26 20:56:50

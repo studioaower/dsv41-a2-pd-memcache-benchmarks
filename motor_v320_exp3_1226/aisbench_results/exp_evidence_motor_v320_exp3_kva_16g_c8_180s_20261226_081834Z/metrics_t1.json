@@ -1,0 +1,22 @@
+{
+  "totals": {
+    "vllm:prefix_cache_hits_total": 4710656.0,
+    "vllm:prefix_cache_queries_total": 7986538.0,
+    "vllm:external_prefix_cache_hits_total": 1899264.0,
+    "vllm:external_prefix_cache_queries_total": 3275882.0
+  },
+  "per_ep": {
+    "http://192.168.184.44:10000": {
+      "vllm:prefix_cache_hits_total": 2231936.0,
+      "vllm:prefix_cache_queries_total": 3664784.0,
+      "vllm:external_prefix_cache_hits_total": 830976.0,
+      "vllm:external_prefix_cache_queries_total": 1432848.0
+    },
+    "http://192.168.190.10:10000": {
+      "vllm:prefix_cache_hits_total": 2478720.0,
+      "vllm:prefix_cache_queries_total": 4321754.0,
+      "vllm:external_prefix_cache_hits_total": 1068288.0,
+      "vllm:external_prefix_cache_queries_total": 1843034.0
+    }
+  }
+}

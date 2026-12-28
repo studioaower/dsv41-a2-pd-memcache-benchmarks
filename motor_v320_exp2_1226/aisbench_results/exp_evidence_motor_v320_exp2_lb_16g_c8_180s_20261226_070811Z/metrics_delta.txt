@@ -1,0 +1,6 @@
+Prefill HBM Hit Rate (HBM/Total)             = 61.24% (hits=4,798,208 / queries=7,835,285)
+Prefill MemCache Conditional (EXT/EXT_Q)     = 53.90% (hits=1,636,992 / ext_queries=3,037,077)
+Prefill MemCache Share of Total (EXT/Total)  = 20.89% (hits=1,636,992 / total_queries=7,835,285)
+Combined HBM + MemCache Coverage             = 82.13%
+  http://192.168.184.37:10000: HBM=43.38% (1,262,848/2,910,971) | EXT_cond=49.49% (815,616/1,648,123) | EXT_share=28.02%
+  http://192.168.190.12:10000: HBM=71.79% (3,535,360/4,924,314) | EXT_cond=59.14% (821,376/1,388,954) | EXT_share=16.68%

@@ -1,0 +1,13 @@
+# Auto-managed by sync_dsv41_benchmarks_github.py
+.DS_Store
+Thumbs.db
+motor_v320_image_parts/
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.7z
+*.rar
+*.iso
+*.bin
+*.safetensors

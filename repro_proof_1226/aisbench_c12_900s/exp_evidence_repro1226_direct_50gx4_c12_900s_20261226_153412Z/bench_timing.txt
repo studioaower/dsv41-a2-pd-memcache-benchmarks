@@ -1,0 +1,9 @@
+START_UTC=2026-12-26T15:34:21Z
+END_UTC=2026-12-26T15:55:27Z
+EXIT_CODE=0
+Prefill HBM Hit Rate (HBM/Total)             = 60.18% (hits=28,921,088 / queries=48,053,839)
+Prefill MemCache Conditional (EXT/EXT_Q)     = 78.20% (hits=14,961,920 / ext_queries=19,132,751)
+Prefill MemCache Share of Total (EXT/Total)  = 31.14% (hits=14,961,920 / total_queries=48,053,839)
+Combined HBM + MemCache Coverage             = 91.32%
+  http://178.27.3.199:7100: HBM=59.36% (13,034,880/21,957,829) | EXT_cond=78.94% (7,043,712/8,922,949) | EXT_share=32.08%
+  http://178.27.3.202:7100: HBM=60.88% (15,886,208/26,096,010) | EXT_cond=77.55% (7,918,208/10,209,802) | EXT_share=30.34%

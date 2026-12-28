@@ -1,0 +1,29 @@
+=== kubectl get pods,svc,cm -o wide ===
+NAME                                           READY   STATUS    RESTARTS   AGE   IP                NODE      NOMINATED NODE   READINESS GATES
+pod/mindie-motor-controller-6f64555459-wqdjt   1/1     Running   0          25m   192.168.254.112   node-03   <none>           <none>
+pod/mindie-motor-coordinator-c74f6d989-xswcl   1/1     Running   0          25m   192.168.227.35    node-04   <none>           <none>
+pod/mindie-motor-kv-store-7846b745f5-gbjc6     1/1     Running   0          25m   192.168.254.114   node-03   <none>           <none>
+pod/vllm-d0-66f95db4b-g7t8h                    1/1     Running   0          25m   192.168.254.113   node-03   <none>           <none>
+pod/vllm-d0-66f95db4b-p75n8                    1/1     Running   0          25m   192.168.227.33    node-04   <none>           <none>
+pod/vllm-p0-78875c598-cbwfx                    1/1     Running   0          25m   192.168.190.12    node-01   <none>           <none>
+pod/vllm-p0-78875c598-rh4mn                    1/1     Running   0          25m   192.168.184.37    node-02   <none>           <none>
+
+NAME                                                    TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)                                  AGE   SELECTOR
+service/mindie-motor-controller-observability-service   NodePort    10.97.97.66      <none>        1027:31227/TCP                           25m   app=mindie-motor-controller
+service/mindie-motor-controller-service                 ClusterIP   10.104.24.70     <none>        1026/TCP                                 25m   app=mindie-motor-controller
+service/mindie-motor-coordinator-infer                  NodePort    10.101.9.196     <none>        1025:31215/TCP                           25m   app=mindie-motor-coordinator
+service/mindie-motor-coordinator-mgmt                   ClusterIP   10.108.28.199    <none>        1026/TCP                                 25m   app=mindie-motor-coordinator
+service/mindie-motor-coordinator-obs                    NodePort    10.106.221.114   <none>        1027:31217/TCP                           25m   app=mindie-motor-coordinator
+service/mindie-motor-kvs-master                         ClusterIP   10.111.161.74    <none>        50088/TCP,50089/TCP,50090/TCP,5557/TCP   25m   app=mindie-motor-kv-store
+
+NAME                                      DATA   AGE
+configmap/job-summary-vllm-d0-66f95db4b   10     25m
+configmap/job-summary-vllm-p0-78875c598   10     25m
+configmap/kube-root-ca.crt                1      25m
+configmap/motor-config                    26     25m
+=== Node labels ===
+NAME      STATUS   ROLES    AGE   VERSION    DSV41-MOTOR-1226
+node-01   Ready    worker   52d   v1.28.15   prefill
+node-02   Ready    worker   52d   v1.28.15   prefill
+node-03   Ready    worker   52d   v1.28.15   decode
+node-04   Ready    worker   51d   v1.28.15   decode
