@@ -1,6 +1,6 @@
 # DeepSeek-V4.1-Flash Ascend 800I A2 PD 分离 + MemCache + MindIE-Motor 3.2.0 压测归档
 
-4 机 32 卡（`2P + 2D`，Prefill `DP2×TP8`、Decode `DP8×TP2 EP16`）在 `DeepSeek-V4.1-Flash-1017-w8a8` 模型与 `AgentX 256K`（`cc-traces-weka-062126-256k-json`，900s）数据集上的完整实验配置、原始日志、性能证据包与可视化对比图表。
+4 机 32 卡（`2P + 2D`，Prefill `DP2×TP8`、Decode `DP8×TP2 EP16`）在 `DeepSeek-V4.1-Flash-1017-w8a8` 模型与 `AgentX 256K`（`cc-traces-weka-062126-256k-json`，900s）数据集上的完整实验配置、原始日志、性能证据包与 12 张高清对比图表。
 
 > **自动同步说明**：本仓库由本地 `/Users/aower/Desktop/aiInfra/dianxinUnion` 原样自动同步（零脱敏，保留全部原始日志与配置），仅忽略 `>= 50 MB` 超大文件、Docker 镜像分片目录（`motor_v320_image_parts/`）以及与已解压目录重复的 `.tar / .tar.gz / .zip` 归档包。
 
@@ -10,18 +10,24 @@
 
 ```text
 .
-├── README.md                                        # 本说明文档（目录树 + 6 张核心对比图 + 核心结论）
+├── README.md                                        # 本说明文档（目录树 + 12 张配对对比图 + 核心结论）
 ├── .gitignore                                       # 忽略规则（跳过 8.46GB 镜像分片、重复压缩包及 >=50MB 文件）
 ├── EXP1_EXP2_EXP3_C12_900S_COMPARISON.md            # 本地 3 组核心实验（Exp 1 直拉 vs Exp 2 LB vs Exp 3 KVA）详细对比报告
 ├── EXP_6WAY_C12_900S_COMPARISON.md                  # 本地全量 6 组实验（含控制面放 P 与 KVA 最小配置）综合对比报告
 │
-├── charts/                                          # 【可视化对比图】6 张高清 PNG 对比图表（下方可直接预览）
-│   ├── 01_lab_3way_core_metrics.png                 # 图 1：本地核心 3 组对比（柱状图 + 核心指标表：Exp 1/2/3）
-│   ├── 02_lab_6way_full_comparison.png              # 图 2：本地全量 6 组实验对比总表（Exp 1/2/2P/3/3P/3Min）
-│   ├── 03_site_4way_c12_comparison.png              # 图 3：客户现场 c=12/900s 四组对比表（Direct/LB/KVA r=4/KVA r=1）
-│   ├── 04_site_vs_lab_clean_steady_state.png        # 图 4：剔除 t=300s 24s 编译窗口后，现场 vs 本地稳态性能对照表
-│   ├── 05_t300s_triton_jit_9runs_repro.png          # 图 5：t=300s 双节点接力 Triton JIT 冻结 9 组全量复现对照表
-│   └── 06_site_c32_comparison.png                   # 图 6：客户现场 c=32/900s 高并发 LB vs KVA 对比表
+├── charts/                                          # 【可视化对比图】6 组 × 2 张 = 12 张高清 PNG（A=核心三指标 / B=全量29项详表）
+│   ├── 01a_lab_3way_core_3metrics.png               # 组1-A：本地核心 3 组（Exp 1/2/3）核心三指标（TTFT / TPOT / 吞吐 + 柱状图）
+│   ├── 01b_lab_3way_full_metrics.png                # 组1-B：本地核心 3 组（Exp 1/2/3）全量常用 29 项指标详表
+│   ├── 02a_lab_6way_core_3metrics.png               # 组2-A：本地全量 6 组（Exp 1/2/2P/3/3P/3Min）核心三指标 + 柱状图
+│   ├── 02b_lab_6way_full_metrics.png                # 组2-B：本地全量 6 组全量常用 29 项指标详表
+│   ├── 03a_site_4way_c12_core_3metrics.png          # 组3-A：客户现场 c=12/900s 四组（Direct/LB/KVA r4/r1）核心三指标 + 柱状图
+│   ├── 03b_site_4way_c12_full_metrics.png           # 组3-B：客户现场 c=12/900s 四组全量常用 29 项指标详表
+│   ├── 04a_clean_steady_core_3metrics.png           # 组4-A：剔除 t=300s 24s 编译窗口后，现场 vs 本地稳态核心三指标 + 柱状图
+│   ├── 04b_clean_steady_full_metrics.png            # 组4-B：剔除 t=300s 编译窗口后，稳态全量指标 + 严格同请求交集 + 环境差异表
+│   ├── 05a_t300s_freeze_core_3metrics.png           # 组5-A：t=300s Triton JIT 冻结对核心三指标影响（9 组对照 + 柱状图）
+│   ├── 05b_t300s_freeze_full_metrics.png            # 组5-B：t=300s 双节点接力冻结 9 组全量细粒度诊断参数表
+│   ├── 06a_site_c32_core_3metrics.png               # 组6-A：客户现场高并发 c=32/900s（LB vs KVA）核心三指标 + 柱状图
+│   └── 06b_site_c32_full_metrics.png                # 组6-B：客户现场高并发 c=32/900s（LB vs KVA）全量常用 29 项指标详表
 │
 ├── repro_proof_1226/                                # 【本地 Exp 1】原生直拉 Proxy 基准（vllm-ascend 0.30.0 + 50G×4 MemCache）
 │   ├── exp1_direct_proxy_c12_900s_1226.log          # Exp 1 终端式全流程实录（c=12 / 900s）
@@ -38,17 +44,14 @@
 │   ├── baseline_v320/                               # 官方 v3.2.0 典配基线（env.json / mmc-local-inprocess.conf / user_config.json）
 │   ├── adapted_v320/                                # Exp 2 实际运行的 Motor 适配配置（3 个文件）
 │   ├── diff_images/                                 # Exp 2 相对 v3.2.0 典配的 3 张彩色 Diff 图
-│   │   ├── diff_1_user_config.png
-│   │   ├── diff_2_env.png
-│   │   └── diff_3_mmc_local_inprocess.png
-│   ├── generated_k8s_yamls/                         # deployer 生成的 5 份 K8s 部署 YAML（controller/coordinator/kv_store/p0/d0）
+│   ├── generated_k8s_yamls/                         # deployer 生成的 5 份 K8s 部署 YAML
 │   ├── proof_logs/                                  # Exp 2 全套 Pod 运行日志（p0/p1/d0/d1/controller/coordinator/kv_store/metrics）
 │   ├── aisbench_results/                            # 3 分钟 c=8 冒烟压测原始证据包
 │   └── aisbench_c12_900s/                           # Exp 2 正式 c=12 / 900s 压测原始证据包
 │
 ├── motor_v320_exp2p_1226/                           # 【本地 Exp 2-P】Motor LB 变体：控制面从 Decode 挪至 Prefill
 │   ├── exp2p_motor_v320_c12_900s_1226.log           # Exp 2-P 压测实录
-│   ├── adapted_exp2p/                               # Exp 2-P 实际配置文件（env.json / mmc-local-inprocess.conf / user_config.json）
+│   ├── adapted_exp2p/                               # Exp 2-P 实际配置文件（3 个文件）
 │   ├── diff_images_vs_exp2/                         # 相对 Exp 2 的 user_config.json Diff 图
 │   └── aisbench_c12_900s/                           # Exp 2-P 正式 c=12 / 900s 压测原始证据包
 │
@@ -57,10 +60,10 @@
 │   ├── exp3_motor_v320_c12_900s_1226.log            # Exp 3 正式 c=12 / 900s 压测实录
 │   ├── baseline_v320/                               # 官方 v3.2.0 典配基线（含 memcache_meta_service.py）
 │   ├── exp2_final/                                  # Exp 2 最终配置快照（用于与 Exp 3 做 Diff 对照）
-│   ├── adapted_exp3/                                # Exp 3 实际运行配置（含开启 kv_cache_affinity 与 kv_conductor）
-│   ├── diff_images_vs_exp2/                         # 相对 Exp 2 的 2 张 Diff 图（user_config + memcache_meta_service）
+│   ├── adapted_exp3/                                # Exp 3 实际运行配置（开启 kv_cache_affinity 与 kv_conductor）
+│   ├── diff_images_vs_exp2/                         # 相对 Exp 2 的 2 张 Diff 图
 │   ├── diff_images_vs_v320/                         # 相对 v3.2.0 典配的 4 张 Diff 图
-│   ├── generated_k8s_yamls/                         # deployer 生成的 6 份 K8s YAML（多出 mindie_motor_kv_conductor.yaml）
+│   ├── generated_k8s_yamls/                         # deployer 生成的 6 份 K8s YAML
 │   ├── proof_logs/                                  # Exp 3 全套 Pod 日志（含 coordinator_full / kv_conductor / vllm_render）
 │   ├── aisbench_results/                            # 3 分钟 c=8 冒烟压测原始证据包
 │   └── aisbench_c12_900s/                           # Exp 3 正式 c=12 / 900s 压测原始证据包
@@ -78,12 +81,12 @@
 │   ├── diff_images_vs_exp3/                         # 相对 Exp 3 的 2 张 Diff 图
 │   └── aisbench_c12_900s/                           # Exp 3-Min 正式 c=12 / 900s 压测原始证据包
 │
-├── motor_v320_exp3w1_1226/                          # 【待跑配置】Exp 3-W1（仅将 renderer_num_workers 从 4 改为 1 的修复配置）
+├── motor_v320_exp3w1_1226/                          # 【待跑配置】Exp 3-W1（renderer_num_workers=1 修复配置）
 │   └── adapted_exp3w1/                              # 含标准版 user_config.json 及无 node_selector 版 user_config_no_selector.json
 │
 ├── dx_file_d0_1226/                                 # 【客户原始脚本 v1】12-26 客户首次提供的 4 节点终端日志及还原脚本
 │   ├── dx_file_{p0,p1,d0,d1}_1226.log               # 客户 4 节点原始终端回显日志
-│   └── restored/{p0,p1,d0,d1}/                      # 从终端日志完整还原的 server.sh / proxy.sh / mmc / meta.conf 等脚本
+│   └── restored/{p0,p1,d0,d1}/                      # 从终端日志还原的 server.sh / proxy.sh / mmc / meta.conf 等脚本
 │
 ├── new_customer/                                    # 【客户修正脚本 v2】客户修正 MemCache=50G 后的 4 节点最新终端日志
 │   ├── dx_file_p0_1226.log / dx-file-p1-12261446.log
@@ -113,8 +116,6 @@
 
 ### 标准压测证据包（`exp_evidence_*`）内部 22 个文件说明
 
-每个 `aisbench_c12_900s/exp_evidence_*/` 目录结构统一如下：
-
 ```text
 exp_evidence_<实验名>_<时间戳>/
 ├── agentx_summary.csv                               # 压测汇总指标表（TTFT/TPOT/吞吐/请求数/报错率，最常看）
@@ -122,10 +123,10 @@ exp_evidence_<实验名>_<时间戳>/
 ├── command.txt / run_env.txt / bench_timing.txt     # 精确压测命令、环境变量、起止 UTC 时间
 ├── preflight/smoke_test.json                        # 压测前连通性冒烟检查结果
 ├── metrics_t0.json / metrics_t1.json / metrics_delta.txt # Coordinator 压测前后指标快照与差值
-├── p0_metrics_t{0,1}.txt / p1_metrics_t{0,1}.txt    # P0/P1 vLLM Prometheus 指标压测前后快照（含 HBM 前缀命中率）
+├── p0_metrics_t{0,1}.txt / p1_metrics_t{0,1}.txt    # P0/P1 vLLM Prometheus 指标快照（含 HBM 前缀命中率）
 ├── metaservice_metrics_t{0,1}.txt                   # MemCache MetaService 压测前后指标快照
 └── agentx_raw/
-    ├── profile_export.jsonl                         # 【核心】每条请求的起止纳秒时间戳、ISL/OSL、TTFT/TPOT/TTST/E2EL（同请求交集分析依据）
+    ├── profile_export.jsonl                         # 【核心】每条请求的起止纳秒时间戳、ISL/OSL、TTFT/TPOT/TTST/E2EL
     ├── profile_export_aiperf.{csv,json}             # AIPerf 原始汇总导出
     ├── profile_export_aiperf_timeslices.{csv,json}  # 按时间切片统计的吞吐与延迟曲线原始数据
     ├── profile_export_console.txt                   # AIPerf 渲染的终端汇总表格
@@ -134,25 +135,59 @@ exp_evidence_<实验名>_<时间戳>/
 
 ---
 
-## 二、6 张核心可视化对比图
+## 二、12 张配对对比图表（每组含 A 核心三指标 + B 全量 29 项详表）
 
-### 1. 本地 4 机 32 卡核心三组对比（`Exp 1` vs `Exp 2` vs `Exp 3`）
-![Lab 3-Way Core Metrics](charts/01_lab_3way_core_metrics.png)
+### 组 1：本地 4 机 32 卡核心三组（`Exp 1` vs `Exp 2` vs `Exp 3`，`c=12 / 900s`）
+**1-A：核心三指标（TTFT / TPOT / 吞吐）**
+![01a Lab 3-Way Core 3 Metrics](charts/01a_lab_3way_core_3metrics.png)
 
-### 2. 本地 4 机 32 卡全量 6 组实验对比总表（含控制面放 P 与 KVA 最小配置）
-![Lab 6-Way Full Comparison](charts/02_lab_6way_full_comparison.png)
+**1-B：全量常用指标详表（29 项全参数）**
+![01b Lab 3-Way Full Metrics](charts/01b_lab_3way_full_metrics.png)
 
-### 3. 客户现场 4 机 32 卡 `c=12 / 900s` 四组实验对比
-![Field 4-Way Comparison](charts/03_site_4way_c12_comparison.png)
+---
 
-### 4. 剔除 `t=300s` 编译毛刺后：现场 vs 本地稳态性能对比
-![Clean Steady-State Comparison](charts/04_site_vs_lab_clean_steady_state.png)
+### 组 2：本地 4 机 32 卡全量 6 组实验（含控制面放 P 与 KVA 最小配置）
+**2-A：核心三指标（TTFT / TPOT / 吞吐）**
+![02a Lab 6-Way Core 3 Metrics](charts/02a_lab_6way_core_3metrics.png)
 
-### 5. `t=300s` 双节点接力 Triton JIT 编译冻结：9 组全量复现对照表
-![t=300s Triton JIT 9-Run Reproduction](charts/05_t300s_triton_jit_9runs_repro.png)
+**2-B：全量常用指标详表（29 项全参数）**
+![02b Lab 6-Way Full Metrics](charts/02b_lab_6way_full_metrics.png)
 
-### 6. 客户现场高并发 `c=32 / 900s`：Motor LB vs Motor KVA 对比
-![Field c=32 Comparison](charts/06_site_c32_comparison.png)
+---
+
+### 组 3：客户现场 4 机 32 卡 `c=12 / 900s` 四组实验（`Direct` / `LB` / `KVA r=4` / `KVA r=1`）
+**3-A：核心三指标（TTFT / TPOT / 吞吐）**
+![03a Site 4-Way Core 3 Metrics](charts/03a_site_4way_c12_core_3metrics.png)
+
+**3-B：全量常用指标详表（29 项全参数）**
+![03b Site 4-Way Full Metrics](charts/03b_site_4way_c12_full_metrics.png)
+
+---
+
+### 组 4：剔除 `t=300s` 24 秒编译窗口后 — 现场 vs 本地稳态对照
+**4-A：稳态核心三指标（TTFT / TPOT / 吞吐）**
+![04a Clean Steady Core 3 Metrics](charts/04a_clean_steady_core_3metrics.png)
+
+**4-B：稳态全量指标、严格同请求交集与环境差异详表**
+![04b Clean Steady Full Metrics](charts/04b_clean_steady_full_metrics.png)
+
+---
+
+### 组 5：`t=300s` 双节点接力 Triton JIT 编译冻结（9 组全量复现对照）
+**5-A：冻结对核心三指标的定量影响**
+![05a t=300s Freeze Core 3 Metrics](charts/05a_t300s_freeze_core_3metrics.png)
+
+**5-B：9 组全量细粒度诊断参数表**
+![05b t=300s Freeze Full Metrics](charts/05b_t300s_freeze_full_metrics.png)
+
+---
+
+### 组 6：客户现场高并发 `c=32 / 900s`（`Motor LB` vs `Motor KVA`）
+**6-A：核心三指标（TTFT / TPOT / 吞吐）**
+![06a Site c=32 Core 3 Metrics](charts/06a_site_c32_core_3metrics.png)
+
+**6-B：全量常用指标详表（29 项全参数）**
+![06b Site c=32 Full Metrics](charts/06b_site_c32_full_metrics.png)
 
 ---
 
