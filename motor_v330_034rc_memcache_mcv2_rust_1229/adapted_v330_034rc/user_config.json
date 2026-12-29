@@ -7,7 +7,7 @@
     "single_d_instance_pod_num": 1,
     "p_pod_npu_num": 8,
     "d_pod_npu_num": 8,
-    "image_name": "docker.io/library/mindie-motor:dev-nightly-202612090001-vllm_ascendnightly-releases-0.34.0-a2-ubuntu22.04-py3.12-aarch64",
+    "image_name": "docker.io/library/mindie-motor:3.3.0-v330head-vllm_ascend0.34.0rc1-a2-ubuntu22.04-py3.12",
     "job_id": "dsv41-034rc-1229",
     "hardware_type": "800I_A2",
     "weight_mount_path": "/mnt/weight/DeepSeek-V4.1-Flash-1017-w4a8",
