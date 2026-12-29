@@ -434,3 +434,169 @@ SNAP_T0: {"vllm:prefix_cache_hits_total": 0.0, "vllm:prefix_cache_queries_total"
 11:49:34.044 NOTICE   Phase profiling (profiling) sending complete | sent=498, completed=490, in_flight=8 | sessions: sent=13, completed=3 | timeout_triggered=True (runner.py:1047)
 11:49:34.044 INFO     Waiting for event 'profiling phase credits returned' with timeout of 29.99709987999995s (runner.py:1236)
 11:49:34.044 INFO     Sent 498 requests. Waiting for all to complete... (records_manager.py:1188)
+11:50:00.102 INFO     [realtime 15:26 profiling] (records_manager.py:1521)
+11:50:00.102 INFO       rps=0.2 (avg 0.5)  tput_in=45,911/s  tput_out=324/s  done=495 ok=495 err=0 (records_manager.py:1521)
+11:50:00.102 INFO       ttft    p50=1,637ms  p75= 2,153ms  p95= 4,989ms  p99= 10,470ms (records_manager.py:1521)
+11:50:00.102 INFO       itl     p50=   24ms  p75=    26ms  p95=    32ms  p99=     46ms (records_manager.py:1521)
+11:50:00.103 INFO       e2e     p50=7,567ms  p75=14,695ms  p95=55,500ms  p99=126,018ms (records_manager.py:1521)
+11:50:00.103 INFO       intvty  p50=     42  p75=      47  p95=      55  p99=       62  (1/tpot tok/s) (records_manager.py:1521)
+11:50:00.103 INFO       isl     p50= 85,236  p75= 111,539  p90= 135,283  p99=  183,599  (tokens) (records_manager.py:1521)
+11:50:00.103 INFO       osl     p50=    227  p75=     465  p90=   1,273  p99=    6,122  (tokens) (records_manager.py:1521)
+11:50:00.103 INFO       tot     in=42,372,516  out=298,910 (records_manager.py:1521)
+11:50:00.103 INFO       trace  theoretical_prefix_cache_hit=95.0% (records_manager.py:1521)
+11:50:04.042 INFO     Timeout of 29.99709987999995s elapsed for event 'profiling phase credits returned' (runner.py:1224)
+11:50:04.042 WARNING  Phase profiling timed out, cancelling all credits. Stats: sent=498, completed=495, cancelled=0, in_flight=3 (runner.py:1111)
+11:50:04.043 INFO     Sent cancellation requests for 3 in-flight credits across 2 workers (sticky_router.py:511)
+11:50:04.043 INFO     Waiting for all cancelled credits to be returned for phase profiling. Need 3 more credits. (runner.py:1125)
+11:50:04.045 INFO     All cancelled credits returned for phase profiling (runner.py:1144)
+11:50:04.046 NOTICE   Phase profiling (profiling) complete | completed=495, cancelled=3, errors=0 | sessions: completed=3, cancelled=0 | elapsed=930.00s | grace_period_timeout=True (runner.py:1170)
+11:50:04.046 INFO     Global system-idle cap summary: limit=10s, jumps=0, skipped=0.000s (agentic_replay.py:957)
+11:50:04.046 INFO     BranchOrchestrator stats: spawned=34 completed=19 errored=0 suspended=4 resumed=2 parents_failed_due_to_child_error=0 joins_suppressed=2 delayed=12 (branch_orchestrator.py:1876)
+11:50:04.047 INFO     Session-tree slots for phase profiling: peak_open=12 (target concurrency 12); released 10 still-open at teardown; late_events=0 (runner.py:556)
+11:50:04.047 INFO     Received CREDIT_PHASE_COMPLETE message, Phase complete: PhaseRecordsStats(phase=CreditPhase.PROFILING, phase_index=0, profiling_index=0, phase_name='profiling', phase_kind='profiling', start_ns=1798544074041728160, sent_end_ns=1798544974043723390, requests_end_ns=1798545004045866790, baseline_start_ns=1798544074041676960, baseline_end_ns=1798545004045904410, total_expected_requests=None, expected_duration_sec=None, expected_num_sessions=None, expected_grace_period_sec=None, final_requests_sent=None, final_requests_completed=495, final_requests_cancelled=3, final_request_errors=0, final_sent_sessions=None, final_completed_sessions=None, final_cancelled_sessions=None, timeout_triggered=True, grace_period_timeout_triggered=True, was_cancelled=False, records_end_ns=None, success_records=495, error_records=0) (records_manager.py:1216)
+11:50:04.047 NOTICE   All credits completed (phase_orchestrator.py:252)
+11:50:04.047 NOTICE   All requests have completed, please wait for the results to be processed (currently 495 of 495 records processed)... (records_manager.py:1227)
+11:50:04.047 INFO     Processed 495 valid requests and 0 errors (495 total). (records_manager.py:1084)
+11:50:04.047 INFO     Received all records, processing now... (records_manager.py:1090)
+11:50:04.047 INFO     Received credits complete from 'timing_manager' (system_controller.py:448)
+11:50:04.048 INFO     All credits complete, please wait for the results to be processed... (records_manager.py:1253)
+11:50:04.048 INFO     Waiting 2.0s for server metrics flush period... (records_manager.py:1144)
+11:50:06.046 INFO     Processing records results... (records_manager.py:2259)
+11:50:08.859 INFO     Profiling metric coverage passed for 'profiling': TTFT=100.0%, inter-token latency=100.0% (required=95.0%). (records_manager.py:1990)
+11:50:09.268 INFO     _finalize_and_process_results completed (records_manager.py:1151)
+11:50:09.421 INFO     All results received, initiating shutdown (system_controller.py:864)
+11:50:09.924 WARNING  Service dataset_manager process (pid: 89) still alive after bus shutdown grace; killing (SIGKILL / TerminateProcess — children ignore SIGTERM) (multiprocess_service_manager.py:287)
+11:50:09.928 WARNING  Service worker process (pid: 96) still alive after bus shutdown grace; killing (SIGKILL / TerminateProcess — children ignore SIGTERM) (multiprocess_service_manager.py:287)
+11:50:09.928 WARNING  Service worker process (pid: 97) still alive after bus shutdown grace; killing (SIGKILL / TerminateProcess — children ignore SIGTERM) (multiprocess_service_manager.py:287)
+11:50:09.929 WARNING  Service worker process (pid: 98) still alive after bus shutdown grace; killing (SIGKILL / TerminateProcess — children ignore SIGTERM) (multiprocess_service_manager.py:287)
+11:50:09.930 WARNING  Service worker process (pid: 99) still alive after bus shutdown grace; killing (SIGKILL / TerminateProcess — children ignore SIGTERM) (multiprocess_service_manager.py:287)
+11:50:09.930 WARNING  Service worker process (pid: 100) still alive after bus shutdown grace; killing (SIGKILL / TerminateProcess — children ignore SIGTERM) (multiprocess_service_manager.py:287)
+11:50:09.931 WARNING  Service worker process (pid: 101) still alive after bus shutdown grace; killing (SIGKILL / TerminateProcess — children ignore SIGTERM) (multiprocess_service_manager.py:287)
+11:50:09.931 WARNING  Service worker process (pid: 102) still alive after bus shutdown grace; killing (SIGKILL / TerminateProcess — children ignore SIGTERM) (multiprocess_service_manager.py:287)
+11:50:09.932 WARNING  Service worker process (pid: 103) still alive after bus shutdown grace; killing (SIGKILL / TerminateProcess — children ignore SIGTERM) (multiprocess_service_manager.py:287)
+11:50:09.932 WARNING  Service worker process (pid: 104) still alive after bus shutdown grace; killing (SIGKILL / TerminateProcess — children ignore SIGTERM) (multiprocess_service_manager.py:287)
+11:50:09.933 WARNING  Service worker process (pid: 105) still alive after bus shutdown grace; killing (SIGKILL / TerminateProcess — children ignore SIGTERM) (multiprocess_service_manager.py:287)
+11:50:09.933 WARNING  Service worker process (pid: 106) still alive after bus shutdown grace; killing (SIGKILL / TerminateProcess — children ignore SIGTERM) (multiprocess_service_manager.py:287)
+11:50:09.933 WARNING  Service worker process (pid: 107) still alive after bus shutdown grace; killing (SIGKILL / TerminateProcess — children ignore SIGTERM) (multiprocess_service_manager.py:287)
+11:50:11.181 INFO     Exporting all records (exporter_manager.py:69)
+11:50:13.529 INFO     Exporting console data (exporter_manager.py:326)
+
+
+                                                   NVIDIA AIPerf | LLM Metrics: Effective                                                   
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃                                    Metric ┃        avg ┃      min ┃          max ┃          p99 ┃          p90 ┃        p50 ┃        std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━┩
+│          Effective Concurrency (requests) │       8.15 │     0.00 │        20.00 │        19.00 │        15.00 │       9.00 │       4.78 │
+│  Effective Decode Throughput (tokens/sec) │     320.87 │     0.00 │    53,545.27 │       770.41 │       546.26 │     316.02 │     202.82 │
+│ Effective Prefill Throughput (tokens/sec) │  45,561.64 │     0.00 │   318,530.02 │   200,447.98 │   124,317.34 │  24,412.44 │  53,610.63 │
+│   Effective Decode Concurrency (requests) │       7.01 │     0.00 │        19.00 │        17.00 │        13.00 │       7.00 │       4.14 │
+│  Effective Prefill Concurrency (requests) │       1.14 │     0.00 │        11.00 │         7.00 │         3.00 │       1.00 │       1.55 │
+│   Effective Total Throughput (tokens/sec) │  45,882.52 │     0.00 │   318,969.25 │   200,667.55 │   124,688.64 │  24,630.38 │  53,648.34 │
+│      Effective Decode Throughput Per User │      46.87 │     0.00 │     6,907.26 │        62.96 │        57.68 │      49.82 │      18.57 │
+│                         (tokens/sec/user) │            │          │              │              │              │            │            │
+│     Effective Prefill Throughput Per User │  26,286.32 │     0.00 │   108,067.47 │    97,783.34 │    73,093.64 │  17,503.64 │  29,818.92 │
+│                         (tokens/sec/user) │            │          │              │              │              │            │            │
+│                 Tokens In Flight (tokens) │ 808,219.46 │     0.00 │ 1,804,966.52 │ 1,642,873.57 │ 1,377,156.45 │ 880,821.73 │ 436,603.08 │
+│         Effective Latency (CO-aware) (ms) │  15,312.28 │ 1,231.54 │   217,379.57 │   126,019.59 │    31,808.71 │   7,569.13 │  24,116.15 │
+└───────────────────────────────────────────┴────────────┴──────────┴──────────────┴──────────────┴──────────────┴────────────┴────────────┘
+                                             NVIDIA AIPerf | LLM Metrics: Active                                              
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃                                 Metric ┃       avg ┃    min ┃        max ┃        p99 ┃        p90 ┃       p50 ┃       std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━┩
+│  Active Decode Throughput (tokens/sec) │    329.75 │   0.00 │  53,545.27 │     771.72 │     549.39 │    325.48 │    198.36 │
+│ Active Prefill Throughput (tokens/sec) │ 82,606.52 │ 725.70 │ 318,530.02 │ 212,073.25 │ 147,378.22 │ 75,919.31 │ 46,376.72 │
+│      Active Decode Throughput Per User │     48.16 │   0.00 │   6,907.26 │      63.01 │      57.77 │     50.04 │     17.09 │
+│                      (tokens/sec/user) │           │        │            │            │            │           │           │
+│     Active Prefill Throughput Per User │ 47,658.98 │ 725.70 │ 108,067.47 │ 103,387.66 │  81,404.99 │ 45,276.14 │ 24,362.39 │
+│                      (tokens/sec/user) │           │        │            │            │            │           │           │
+│   Active Total Throughput (tokens/sec) │ 46,562.06 │  46.20 │ 318,969.25 │ 202,245.60 │ 124,879.90 │ 26,208.78 │ 53,750.63 │
+└────────────────────────────────────────┴───────────┴────────┴────────────┴────────────┴────────────┴───────────┴───────────┘
+                                                NVIDIA AIPerf | LLM Metrics: Usage                                                
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃                                 Metric ┃           avg ┃    min ┃        max ┃        p99 ┃        p90 ┃       p50 ┃       std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━┩
+│           Usage Prompt Tokens (tokens) │     85,601.04 │ 361.00 │ 254,196.00 │ 183,599.36 │ 135,282.80 │ 85,236.00 │ 40,555.53 │
+│       Usage Completion Tokens (tokens) │        603.86 │   2.00 │  10,393.00 │   6,121.82 │   1,273.20 │    227.00 │  1,213.70 │
+│        Usage Reasoning Tokens (tokens) │        314.16 │   2.00 │   4,444.00 │   1,535.68 │     632.60 │    208.00 │    376.91 │
+│            Usage Total Tokens (tokens) │     86,204.90 │ 382.00 │ 254,467.00 │ 184,597.04 │ 135,918.00 │ 85,885.00 │ 40,814.94 │
+│     Total Usage Prompt Tokens (tokens) │ 42,372,516.00 │    N/A │        N/A │        N/A │        N/A │       N/A │       N/A │
+│ Total Usage Completion Tokens (tokens) │    298,910.00 │    N/A │        N/A │        N/A │        N/A │       N/A │       N/A │
+│  Total Usage Reasoning Tokens (tokens) │    155,510.00 │    N/A │        N/A │        N/A │        N/A │       N/A │       N/A │
+│      Total Usage Total Tokens (tokens) │ 42,671,426.00 │    N/A │        N/A │        N/A │        N/A │       N/A │       N/A │
+└────────────────────────────────────────┴───────────────┴────────┴────────────┴────────────┴────────────┴───────────┴───────────┘
+                                                      NVIDIA AIPerf | LLM Metrics                                                       
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━━━━┓
+┃                                         Metric ┃       avg ┃      min ┃        max ┃        p99 ┃        p90 ┃       p50 ┃       std ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━━━━┩
+│                       Time to First Token (ms) │  2,141.27 │   797.88 │  13,170.24 │  10,470.24 │   3,517.39 │  1,636.77 │  1,662.37 │
+│                      Time to Second Token (ms) │     26.31 │     0.00 │   2,428.84 │      93.78 │      44.28 │     10.24 │    152.90 │
+│                Time to First Output Token (ms) │ 14,054.70 │ 2,701.59 │ 104,139.48 │  72,611.64 │  26,323.76 │  9,908.89 │ 13,466.34 │
+│                           Request Latency (ms) │ 15,309.85 │ 1,229.59 │ 217,377.12 │ 126,017.74 │  31,806.23 │  7,566.81 │ 24,116.10 │
+│                           Decode Duration (ms) │ 13,168.58 │    11.50 │ 214,789.47 │ 123,284.29 │  29,356.40 │  5,345.67 │ 23,818.88 │
+│                      Full Decode Duration (ms) │ 13,171.91 │    13.82 │ 214,797.27 │ 123,287.31 │  29,359.71 │  5,348.38 │ 23,819.27 │
+│                       Inter Token Latency (ms) │     24.68 │    11.50 │     152.57 │      45.62 │      29.80 │     23.73 │      8.33 │
+│              Full-Response Inter Token Latency │     24.72 │    13.82 │     152.60 │      45.64 │      29.82 │     23.75 │      8.32 │
+│                                           (ms) │           │          │            │            │            │           │           │
+│               Output Token Throughput Per User │     42.49 │     6.55 │      86.96 │      62.38 │      52.14 │     42.14 │      7.90 │
+│                              (tokens/sec/user) │           │          │            │            │            │           │           │
+│  E2E Output Token Throughput (tokens/sec/user) │     31.63 │     0.68 │      63.62 │      57.34 │      43.54 │     31.01 │      9.75 │
+│ Full-Response Output Token Throughput Per User │     42.40 │     6.55 │      72.34 │      62.36 │      52.12 │     42.11 │      7.73 │
+│                              (tokens/sec/user) │           │          │            │            │            │           │           │
+│                Output Sequence Length (tokens) │    603.86 │     2.00 │  10,393.00 │   6,121.82 │   1,273.20 │    227.00 │  1,213.70 │
+│                 Input Sequence Length (tokens) │ 85,601.04 │   361.00 │ 254,196.00 │ 183,599.36 │ 135,282.80 │ 85,236.00 │ 40,555.53 │
+│           Output Token Throughput (tokens/sec) │    321.41 │      N/A │        N/A │        N/A │        N/A │       N/A │       N/A │
+│            Input Token Throughput (tokens/sec) │ 45,561.64 │      N/A │        N/A │        N/A │        N/A │       N/A │       N/A │
+│              Request Throughput (requests/sec) │      0.53 │      N/A │        N/A │        N/A │        N/A │       N/A │       N/A │
+│                         Request Error Rate (%) │      0.00 │      N/A │        N/A │        N/A │        N/A │       N/A │       N/A │
+│                       Request Count (requests) │    495.00 │      N/A │        N/A │        N/A │        N/A │       N/A │       N/A │
+│               Theoretical Prefix Cache Hit (%) │     95.68 │      N/A │        N/A │        N/A │        N/A │       N/A │       N/A │
+└────────────────────────────────────────────────┴───────────┴──────────┴────────────┴────────────┴────────────┴───────────┴───────────┘
+
+Token usage is reported but no prompt-cache read tokens were seen (usage.prompt_tokens_details.cached_tokens absent). If your server uses 
+prefix/KV caching, enable cache reporting so AIPerf can populate the prompt-cache metrics: vLLM --enable-prompt-tokens-details, SGLang 
+--enable-cache-report (TRT-LLM reports it by default).
+
+CLI Command: aiperf profile --concurrency 12 --output-artifact-dir 
+'/work/exp_evidence_exp_034rc_mcv2_mmc_rust_r1_c12_cold_20261229_112833Z/agentx_raw' --url 
+'http://179.170.2.2:31315' --endpoint '/v1/chat/completions' --model 'dsv41' --custom-dataset-type 
+'weka_trace' --input-file '/tmp/cc-traces-weka-062126-256k-json' --tokenizer '/model' 
+--benchmark-duration 900.0 --unsafe-override
+Benchmark Duration: 922.93 sec
+CSV Export: 
+/work/exp_evidence_exp_034rc_mcv2_mmc_rust_r1_c12_cold_20261229_112833Z/agentx_raw/profile_export_ai
+perf.csv
+JSON Export: 
+/work/exp_evidence_exp_034rc_mcv2_mmc_rust_r1_c12_cold_20261229_112833Z/agentx_raw/profile_export_ai
+perf.json
+Timeslice CSV Export: 
+/work/exp_evidence_exp_034rc_mcv2_mmc_rust_r1_c12_cold_20261229_112833Z/agentx_raw/profile_export_ai
+perf_timeslices.csv
+Timeslice JSON Export: 
+/work/exp_evidence_exp_034rc_mcv2_mmc_rust_r1_c12_cold_20261229_112833Z/agentx_raw/profile_export_ai
+perf_timeslices.json
+Log File: 
+/work/exp_evidence_exp_034rc_mcv2_mmc_rust_r1_c12_cold_20261229_112833Z/agentx_raw/logs/aiperf.log
+
+[4/4] 采集压测后 Prefill /metrics 增量 t1 ...
+========================================================================
+ 实验完成摘要（EXIT_CODE=0）
+========================================================================
+START_UTC=2026-12-29T11:28:55Z
+END_UTC=2026-12-29T11:50:13Z
+EXIT_CODE=0
+Prefill HBM Hit Rate (HBM/Total)             = 82.63% (hits=46,403,840 / queries=56,158,342)
+Prefill MemCache Conditional (EXT/EXT_Q)     = 55.97% (hits=5,459,200 / ext_queries=9,754,502)
+Prefill MemCache Share of Total (EXT/Total)  = 9.72% (hits=5,459,200 / total_queries=56,158,342)
+Combined HBM + MemCache Coverage             = 92.35%
+  http://192.168.190.21:10000: HBM=81.77% (22,760,064/27,835,582) | EXT_cond=54.35% (2,758,784/5,075,518) | EXT_share=9.91%
+  http://192.168.190.21:10002: HBM=83.48% (23,643,776/28,322,760) | EXT_cond=57.71% (2,700,416/4,678,984) | EXT_share=9.53%
+--- 关键性能指标速览 (agentx_summary.csv) ---
+Inter Token Latency (ms),24.68,11.50,152.57,12218.33,16.03,18.13,19.18,21.31,23.73,26.32,29.80,31.82,45.62,8.33
+Request Latency (ms),15309.85,1229.59,217377.12,7578376.24,1879.75,3586.49,3981.03,4964.21,7566.81,14694.73,31806.23,55500.36,126017.74,24116.10
+Time to First Token (ms),2141.27,797.88,13170.24,1059926.85,977.38,1096.10,1180.16,1350.39,1636.77,2153.15,3517.39,4989.17,10470.24,1662.37
+Time to Second Token (ms),26.31,0.00,2428.84,13021.45,0.28,0.38,0.43,0.73,10.24,27.54,44.28,55.43,93.78,152.90
+Request Count,495.00
+Request Error Rate (%),0.00
+Total Token Throughput (tokens/sec),45883.05
+--- 结果已打包落盘（宿主机挂载目录可直接拿到） ---
+-rw-rw-r--+ 1 root root 2.8M Dec 29  2026 /work/exp_evidence_exp_034rc_mcv2_mmc_rust_r1_c12_cold_20261229_112833Z.tar.gz
