@@ -119,3 +119,6 @@ SNAP_T0: {"vllm:prefix_cache_hits_total": 0.0, "vllm:prefix_cache_queries_total"
 11:31:53.279 INFO     Phase warmup progress | returned=4/131 | sent=11 | in_flight=7 | errors=0 | elapsed=30.0s (runner.py:1300)
 11:32:23.286 INFO     Phase warmup progress | returned=8/131 | sent=11 | in_flight=3 | errors=0 | elapsed=60.0s (runner.py:1300)
 11:32:53.288 INFO     Phase warmup progress | returned=10/131 | sent=11 | in_flight=1 | errors=0 | elapsed=90.0s (runner.py:1300)
+11:33:06.478 INFO     Replay interval barriers active: 68266 requests, 34015 gated turns, join-widths={1: 26371, 2: 5215, 3: 1416, 4: 473, 5: 151, 6: 80, 7: 62, 8: 91, 9: 72, 10: 51, 11: 20, 12: 9, 13: 2, 14: 2} (replay_dependencies.py:231)
+11:33:06.478 INFO     WARMUP cache pressure: replaying live trajectories until each lane reaches 10 additional requests with zero idle delay and max_tokens=1 (agentic_replay.py:804)
+11:33:23.292 INFO     Phase warmup progress | returned=34/131 | sent=52 | in_flight=18 | errors=0 | elapsed=120.0s (runner.py:1300)
