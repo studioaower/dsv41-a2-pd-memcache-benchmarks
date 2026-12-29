@@ -1,6 +1,6 @@
-# DeepSeek-V4.1-Flash Ascend 800I A2 PD 分离 + MemCache + MindIE-Motor 3.2.0 压测归档
+# DeepSeek-V4.1-Flash Ascend 800I A2 PD 分离 + MemCache + MindIE-Motor（3.2.0 & 3.3.0 / 0.34rc1）压测归档
 
-4 机 32 卡（`2P + 2D`，Prefill `DP2×TP8`、Decode `DP8×TP2 EP16`）在 `DeepSeek-V4.1-Flash-1017-w8a8` 模型与 `AgentX 256K`（`cc-traces-weka-062126-256k-json`，900s）数据集上的完整实验配置、原始日志、性能证据包、**16 张高清对比图表**与 **离线集成 Rust Render 操作手册 PDF**。
+覆盖 **4 机 32 卡（`2P+2D`，W8A8，Motor 3.2.0 + vLLM-Ascend 0.30.0）** 与 **2 机 16 卡（`1P+1D`，W4A8，Motor 3.3.0 + vLLM-Ascend 0.34.0rc1 + MooncakeConnectorV2 + 原生 Rust Render）** 在 `AgentX 256K`（`cc-traces-weka-062126-256k-json`，900s）数据集上的完整实验配置、彩色 Diff 图、原始日志、性能证据包、**20 张高清对比图表**与 **离线集成 Rust Render 操作手册 PDF**。
 
 > **自动同步说明**：本仓库由本地 `/Users/aower/Desktop/aiInfra/dianxinUnion` 原样自动同步（零脱敏，保留全部原始日志与配置），仅忽略 `>= 50 MB` 超大文件、Docker 镜像分片目录（`motor_v320_image_parts/`）以及与已解压目录重复的 `.tar / .tar.gz / .zip` 归档包。
 
@@ -10,13 +10,13 @@
 
 ```text
 .
-├── README.md                                        # 本说明文档（目录树 + 16 张配对对比图 + 核心结论）
+├── README.md                                        # 本说明文档（目录树 + 20 张配对对比图 + 核心结论）
 ├── .gitignore                                       # 忽略规则（跳过 8.46GB 镜像分片、重复压缩包及 >=50MB 文件）
 ├── MindIE-Motor_3.2.0_离线集成Rust_Render操作手册与实测报告.pdf  # 【交付手册】面向离线环境的 Rust Render 集成指南（含 hostPath 与 4 行 Dockerfile 封镜像两种方案）
 ├── EXP1_EXP2_EXP3_C12_900S_COMPARISON.md            # 本地 3 组核心实验（Exp 1 直拉 vs Exp 2 LB vs Exp 3 KVA）详细对比报告
 ├── EXP_6WAY_C12_900S_COMPARISON.md                  # 本地全量 6 组实验（含控制面放 P 与 KVA 最小配置）综合对比报告
 │
-├── charts/                                          # 【可视化对比图】8 组 × 2 张 = 16 张高清 PNG（A=核心三指标 / B=全量详表）
+├── charts/                                          # 【可视化对比图】10 组 × 2 张 = 20 张高清 PNG（A=核心三指标 / B=全量详表）
 │   ├── 01a_lab_3way_core_3metrics.png               # 组1-A：本地核心 3 组（Exp 1/2/3）核心三指标（TTFT / TPOT / 吞吐 + 柱状图）
 │   ├── 01b_lab_3way_full_metrics.png                # 组1-B：本地核心 3 组（Exp 1/2/3）全量常用 29 项指标详表
 │   ├── 02a_lab_6way_core_3metrics.png               # 组2-A：本地全量 6 组（Exp 1/2/2P/3/3P/3Min）核心三指标 + 柱状图
@@ -32,7 +32,11 @@
 │   ├── 07a_triton_cache_r1_vs_r2_core_3metrics.png  # 组7-A：持久化 /root/.triton/cache 停删重建 Pod（R1 vs R2）与 Rust 连续预热核心三指标
 │   ├── 07b_triton_cache_r1_vs_r2_full_metrics.png   # 组7-B：Triton 缓存持久化与连续预热全量指标明细
 │   ├── 08a_warm_py_vs_rust_c12_c32_c64_core_3metrics.png # 组8-A：预热态 Python Render vs Rust Render（c=12/32/64）核心三指标 + 柱状图
-│   └── 08b_warm_py_vs_rust_c12_c32_c64_full_metrics.png  # 组8-B：预热态 Python Render vs Rust Render（c=12/32/64）全量指标详表
+│   ├── 08b_warm_py_vs_rust_c12_c32_c64_full_metrics.png  # 组8-B：预热态 Python Render vs Rust Render（c=12/32/64）全量指标详表
+│   ├── 09a_034rc_6run_cold_vs_warm_core_3metrics.png     # 组9-A：0.34.0rc1 + Motor 3.3.0 + MemCache + MooncakeV2 + Rust Render 6 组核心三指标
+│   ├── 09b_034rc_6run_cold_vs_warm_full_metrics.png      # 组9-B：0.34.0rc1 + Motor 3.3.0 6 组全量扩展指标（含 HBM/MemCache 实测命中率）
+│   ├── 10a_034rc_vs_320_rust_warm_core_3metrics.png      # 组10-A：跨代稳态对比 3.2.0(32卡 W8A8) vs 3.3.0+0.34rc1(16卡 W4A8) 核心三指标
+│   └── 10b_034rc_vs_320_rust_warm_full_metrics.png       # 组10-B：跨代稳态对比 3.2.0(32卡 W8A8) vs 3.3.0+0.34rc1(16卡 W4A8) 全量扩展指标
 │
 ├── repro_proof_1226/                                # 【本地 Exp 1】原生直拉 Proxy 基准（vllm-ascend 0.30.0 + 50G×4 MemCache）
 │   ├── exp1_direct_proxy_c12_900s_1226.log          # Exp 1 终端式全流程实录（c=12 / 900s）
@@ -109,6 +113,16 @@
 │   ├── aisbench_c32_900s_warm/                      # Python Render c=32 / 900s 预热对照证据包
 │   └── aisbench_c64_900s_warm/                      # Python Render c=64 / 900s 预热对照证据包
 │
+├── motor_v330_034rc_memcache_mcv2_rust_1229/        # 【★新一代 2 机 16 卡全量 6 轮实测】vLLM-Ascend 0.34.0rc1 + Motor 3.3.0 + MemCache + MooncakeV2 + 原生 Rust Render
+│   ├── README.md                                    # 完整实验报告（配置、6 组结果、跨代对比、Controller 5s 超时补丁）
+│   ├── baseline_pr2293/ & baseline_v330_pre2293/    # 官方 PR #2293 0.34.0rc 典配基线 & 合入前旧基线
+│   ├── adapted_v330_034rc/                          # 实际配置 + 自构建 motor-3.3.0 wheel (3.5 MB) & Dockerfile
+│   ├── diff_images_vs_pr2293/ & diff_images_vs_v330_pre2293/ # 5 张彩色配置 Diff 图（含 controller.sh timeout=60 补丁）
+│   ├── generated_k8s_yamls/                         # 实际下发的 5 份 K8s 部署 YAML
+│   ├── charts/                                      # 09a/09b（6 组冷/热）与 10a/10b（跨代 32卡 vs 16卡）配对图
+│   ├── aisbench_r{1..6}_c{12,32,64}_{cold,warm}/    # 全 6 轮（c=12/32/64 × 冷/热）原始压测证据包（0 报错）
+│   └── proof_logs/                                  # 全 6 轮无截断 Pod 组件日志 + orchestrator_r3_r6.log
+│
 ├── dx_file_d0_1226/                                 # 【客户原始脚本 v1】12-26 客户首次提供的 4 节点终端日志及还原脚本
 │   ├── dx_file_{p0,p1,d0,d1}_1226.log               # 客户 4 节点原始终端回显日志
 │   └── restored/{p0,p1,d0,d1}/                      # 从终端日志还原的 server.sh / proxy.sh / mmc / meta.conf 等脚本
@@ -160,7 +174,7 @@ exp_evidence_<实验名>_<时间戳>/
 
 ---
 
-## 二、16 张配对对比图表（每组含 A 核心三指标 + B 全量详表）
+## 二、20 张配对对比图表（每组含 A 核心三指标 + B 全量详表）
 
 ### 组 1：本地 4 机 32 卡核心三组（`Exp 1` vs `Exp 2` vs `Exp 3`，`c=12 / 900s`）
 **1-A：核心三指标（TTFT / TPOT / 吞吐）**
@@ -234,6 +248,24 @@ exp_evidence_<实验名>_<时间戳>/
 
 ---
 
+### 组 9：新一代 `vLLM-Ascend 0.34.0rc1 + Motor 3.3.0 + MemCache + MooncakeConnectorV2 + 原生 Rust Render` 6 组冷/热对比（2 机 16 卡 W4A8）
+**9-A：核心三指标（TTFT / TPOT / 吞吐 + 柱状图）**
+![09a 034rc 6-Run Cold vs Warm Core 3 Metrics](charts/09a_034rc_6run_cold_vs_warm_core_3metrics.png)
+
+**9-B：全量扩展指标明细（含 TTST / E2E / HBM & MemCache 实测命中增量）**
+![09b 034rc 6-Run Cold vs Warm Full Metrics](charts/09b_034rc_6run_cold_vs_warm_full_metrics.png)
+
+---
+
+### 组 10：跨代稳态对比 — `Motor 3.2.0 + 0.30`（4 机 32 卡 W8A8）vs `Motor 3.3.0 + 0.34.0rc1`（2 机 16 卡 W4A8）
+**10-A：核心三指标与单卡吞吐效率对比（硬件减半全面领先）**
+![10a Cross-Gen Warm Core 3 Metrics](charts/10a_034rc_vs_320_rust_warm_core_3metrics.png)
+
+**10-B：全量扩展指标与 KV 分层命中对比**
+![10b Cross-Gen Warm Full Metrics](charts/10b_034rc_vs_320_rust_warm_full_metrics.png)
+
+---
+
 ## 三、核心结论速览
 
 1. **同起跑线本地基准（`c=12 / 900s`）**：Motor LB（`38,534 tok/s`，`+4.81%`）与 Motor KVA（`38,873 tok/s`，`+5.73%`）全面胜出原生直拉（`36,766 tok/s`），TPOT 降 **13.4%~14.6%**，E2E 延迟降 **4.5%~6.8%**；控制面挪至 Prefill 的 **Exp 3-P** 取得全量最优：**`39,253 tok/s`（`+6.76%`）**、TTFT Avg **`2,824 ms` / P50 `2,231 ms`**、TPOT Avg **`39.07 ms` / P99 `63.14 ms`**。
@@ -242,3 +274,7 @@ exp_evidence_<实验名>_<时间戳>/
    - `c=12`（预热态）：TTFT Avg `2,531 → 2,250 ms`（**-11.1%**），P50 `2,283 → 1,931 ms`（**-15.4%**），Render 回退 `17.4% → 0%`。
    - `c=32`（预热态）：TTFT Avg `3,992 → 3,279 ms`（**-17.9% / -713 ms**），P50 `-17.0%`，P99 `14,333 → 9,471 ms`（**-33.9% / -4.86 s**），总吞吐 `80,091 → 82,029 tok/s`（**+2.42%**），Render 回退 **`26.0% → 0%`**。
    - `c=64`（预热态）：总吞吐突破 **`128,206 tok/s`**（**+1.73%**），Output 达 **`994.0 tok/s`**（**+1.61%**），TTFT P50 `4,935 → 4,350 ms`（**-11.9%**），ITL Max `163.6 → 83.8 ms`（**-48.8%**），全 4 轮 **0 报错 / 0 Render 回退**。
+4. **新一代 `vLLM-Ascend 0.34.0rc1 + Motor 3.3.0 + MemCache 400G + MooncakeConnectorV2 + 原生 Rust Render`（2 机 16 卡 W4A8，6 轮 0 报错 / 0 回退）全面超越上一代 4 机 32 卡**：
+   - **`c=12`（冷 → 热）**：预热使 TTFT Avg `2,141 → 1,891 ms`（**-11.7%**）、TTFT P99 `10,470 → 7,187 ms`（**-31.4%**）、TPOT Avg `24.68 → 22.82 ms`（P99 `-33.7%` 至 `30.26 ms`，单用户 `44.95 tok/s/user`）；相较 32 卡 3.2.0 稳态，**硬件减半下 TTFT -16.0%、TPOT -40.7%、单卡吞吐 +126.7%**。
+   - **`c=32`（冷 → 热）**：预热使 TTFT Avg `3,221 → 3,125 ms`（P90 `-11.5%`）、总吞吐 **`92,842 tok/s`（`5,803 tok/s/NPU`）**，MemCache 条件命中达 **`87.63%`**（综合覆盖 `91.61%`）；相较 32 卡 3.2.0 稳态，**TPOT -24.9%、绝对总吞吐 +13.2%、单卡吞吐 +126.4%**。
+   - **`c=64`（冷 → 热）**：总吞吐冲至 **`141,793 tok/s`（`8,862 tok/s/NPU`）**、Output 达 **`1,125.2 tok/s`**、TPOT 稳压 **`35.76 ms`（P99 `51.59 ms`）**，MemCache 接住 **`89.72%`** 的 HBM Miss（占全量 Prompt Token `78.1%`，两轮累计 DRAM 命中 `1,057 万次`），综合覆盖率稳守 **`91.06%`**；相较 32 卡 3.2.0 稳态，**硬件减半下绝对总吞吐反超 +10.6%、单卡吞吐 +121.2%、TPOT -18.4%**。详情见 [motor_v330_034rc_memcache_mcv2_rust_1229/README.md](motor_v330_034rc_memcache_mcv2_rust_1229/README.md)。

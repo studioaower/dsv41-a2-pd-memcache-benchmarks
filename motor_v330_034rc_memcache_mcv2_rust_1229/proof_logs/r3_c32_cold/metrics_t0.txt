@@ -1,0 +1,1244 @@
+=== SNAPSHOT t0 UTC=2026-12-29T15:46:59Z ===
+NAME                                            READY   STATUS    RESTARTS   AGE   IP               NODE      NOMINATED NODE   READINESS GATES
+pod/mindie-motor-controller-569cd6c4c4-97kmq    1/1     Running   0          31m   192.168.184.61   node-02   <none>           <none>
+pod/mindie-motor-coordinator-64bcd94f6f-djv8q   2/2     Running   0          31m   192.168.184.4    node-02   <none>           <none>
+pod/mindie-motor-kv-store-ff8dc65cd-4wnsb       1/1     Running   0          31m   192.168.184.56   node-02   <none>           <none>
+pod/vllm-d0-dc9c44bcd-frddl                     1/1     Running   0          31m   192.168.184.5    node-02   <none>           <none>
+pod/vllm-p0-76ccf969d5-rgnwj                    1/1     Running   0          31m   192.168.190.15   node-01   <none>           <none>
+
+NAME                                                    TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)                                  AGE   SELECTOR
+service/mindie-motor-controller-observability-service   NodePort    10.100.166.25    <none>        1027:31327/TCP                           31m   app=mindie-motor-controller
+service/mindie-motor-controller-service                 ClusterIP   10.108.215.219   <none>        1026/TCP                                 31m   app=mindie-motor-controller
+service/mindie-motor-coordinator-infer                  NodePort    10.107.84.102    <none>        1025:31315/TCP                           31m   app=mindie-motor-coordinator
+service/mindie-motor-coordinator-mgmt                   ClusterIP   10.107.198.146   <none>        1026/TCP                                 31m   app=mindie-motor-coordinator
+service/mindie-motor-coordinator-obs                    NodePort    10.111.161.181   <none>        1027:31317/TCP                           31m   app=mindie-motor-coordinator
+service/mindie-motor-kvs-master                         ClusterIP   10.109.183.241   <none>        50088/TCP,50089/TCP,50090/TCP,5557/TCP   31m   app=mindie-motor-kv-store
+--- MetaService :50090/metrics ---
+# HELP memcache_segment_capacity_bytes Segment total capacity in bytes
+# TYPE memcache_segment_capacity_bytes gauge
+memcache_segment_capacity_bytes{segment="rank-0-dram"} 26843545600
+memcache_segment_capacity_bytes{segment="rank-1-dram"} 26843545600
+memcache_segment_capacity_bytes{segment="rank-2-dram"} 26843545600
+memcache_segment_capacity_bytes{segment="rank-3-dram"} 26843545600
+memcache_segment_capacity_bytes{segment="rank-4-dram"} 26843545600
+memcache_segment_capacity_bytes{segment="rank-5-dram"} 26843545600
+memcache_segment_capacity_bytes{segment="rank-6-dram"} 26843545600
+memcache_segment_capacity_bytes{segment="rank-7-dram"} 26843545600
+memcache_segment_capacity_bytes{segment="rank-8-dram"} 26843545600
+memcache_segment_capacity_bytes{segment="rank-9-dram"} 26843545600
+memcache_segment_capacity_bytes{segment="rank-10-dram"} 26843545600
+memcache_segment_capacity_bytes{segment="rank-11-dram"} 26843545600
+memcache_segment_capacity_bytes{segment="rank-12-dram"} 26843545600
+memcache_segment_capacity_bytes{segment="rank-13-dram"} 26843545600
+memcache_segment_capacity_bytes{segment="rank-14-dram"} 26843545600
+memcache_segment_capacity_bytes{segment="rank-15-dram"} 26843545600
+# HELP memcache_segment_allocated_bytes Segment allocated bytes
+# TYPE memcache_segment_allocated_bytes gauge
+memcache_segment_allocated_bytes{segment="rank-0-dram"} 0
+memcache_segment_allocated_bytes{segment="rank-1-dram"} 0
+memcache_segment_allocated_bytes{segment="rank-2-dram"} 0
+memcache_segment_allocated_bytes{segment="rank-3-dram"} 0
+memcache_segment_allocated_bytes{segment="rank-4-dram"} 0
+memcache_segment_allocated_bytes{segment="rank-5-dram"} 0
+memcache_segment_allocated_bytes{segment="rank-6-dram"} 0
+memcache_segment_allocated_bytes{segment="rank-7-dram"} 0
+memcache_segment_allocated_bytes{segment="rank-8-dram"} 0
+memcache_segment_allocated_bytes{segment="rank-9-dram"} 0
+memcache_segment_allocated_bytes{segment="rank-10-dram"} 0
+memcache_segment_allocated_bytes{segment="rank-11-dram"} 0
+memcache_segment_allocated_bytes{segment="rank-12-dram"} 0
+memcache_segment_allocated_bytes{segment="rank-13-dram"} 0
+memcache_segment_allocated_bytes{segment="rank-14-dram"} 0
+memcache_segment_allocated_bytes{segment="rank-15-dram"} 0
+# HELP memcache_segment_fragmentation_bytes Segment internal fragmentation bytes (chunked minus requested)
+# TYPE memcache_segment_fragmentation_bytes gauge
+memcache_segment_fragmentation_bytes{segment="rank-0-dram"} 0
+memcache_segment_fragmentation_bytes{segment="rank-1-dram"} 0
+memcache_segment_fragmentation_bytes{segment="rank-2-dram"} 0
+memcache_segment_fragmentation_bytes{segment="rank-3-dram"} 0
+memcache_segment_fragmentation_bytes{segment="rank-4-dram"} 0
+memcache_segment_fragmentation_bytes{segment="rank-5-dram"} 0
+memcache_segment_fragmentation_bytes{segment="rank-6-dram"} 0
+memcache_segment_fragmentation_bytes{segment="rank-7-dram"} 0
+memcache_segment_fragmentation_bytes{segment="rank-8-dram"} 0
+memcache_segment_fragmentation_bytes{segment="rank-9-dram"} 0
+memcache_segment_fragmentation_bytes{segment="rank-10-dram"} 0
+memcache_segment_fragmentation_bytes{segment="rank-11-dram"} 0
+memcache_segment_fragmentation_bytes{segment="rank-12-dram"} 0
+memcache_segment_fragmentation_bytes{segment="rank-13-dram"} 0
+memcache_segment_fragmentation_bytes{segment="rank-14-dram"} 0
+memcache_segment_fragmentation_bytes{segment="rank-15-dram"} 0
+# HELP memcache_total_capacity_bytes Total capacity by medium in bytes
+# TYPE memcache_total_capacity_bytes gauge
+memcache_total_capacity_bytes{medium="hbm"} 0
+memcache_total_capacity_bytes{medium="dram"} 429496729600
+# HELP memcache_allocated_bytes Allocated bytes by medium
+# TYPE memcache_allocated_bytes gauge
+memcache_allocated_bytes{medium="hbm"} 0
+memcache_allocated_bytes{medium="dram"} 0
+# HELP memcache_alloc_requests_total Total number of Alloc requests
+# TYPE memcache_alloc_requests_total counter
+memcache_alloc_requests_total 0
+# HELP memcache_alloc_successes_total Total number of Alloc successes
+# TYPE memcache_alloc_successes_total counter
+memcache_alloc_successes_total 0
+# HELP memcache_alloc_failures_total Total number of Alloc failures
+# TYPE memcache_alloc_failures_total counter
+memcache_alloc_failures_total 0
+# HELP memcache_batch_alloc_requests_total Total number of BatchAlloc requests
+# TYPE memcache_batch_alloc_requests_total counter
+memcache_batch_alloc_requests_total 0
+# HELP memcache_batch_alloc_successes_total Total number of BatchAlloc successes
+# TYPE memcache_batch_alloc_successes_total counter
+memcache_batch_alloc_successes_total 0
+# HELP memcache_batch_alloc_failures_total Total number of BatchAlloc failures
+# TYPE memcache_batch_alloc_failures_total counter
+memcache_batch_alloc_failures_total 0
+# HELP memcache_get_requests_total Total number of Get requests
+# TYPE memcache_get_requests_total counter
+memcache_get_requests_total 0
+# HELP memcache_get_successes_total Total number of Get successes
+# TYPE memcache_get_successes_total counter
+memcache_get_successes_total 0
+# HELP memcache_get_failures_total Total number of Get failures
+# TYPE memcache_get_failures_total counter
+memcache_get_failures_total 0
+# HELP memcache_get_not_found_total Total number of Get not found results
+# TYPE memcache_get_not_found_total counter
+memcache_get_not_found_total 0
+# HELP memcache_batch_get_requests_total Total number of BatchGet requests
+# TYPE memcache_batch_get_requests_total counter
+memcache_batch_get_requests_total 0
+# HELP memcache_batch_get_successes_total Total number of BatchGet successes
+# TYPE memcache_batch_get_successes_total counter
+memcache_batch_get_successes_total 0
+# HELP memcache_batch_get_failures_total Total number of BatchGet failures
+# TYPE memcache_batch_get_failures_total counter
+memcache_batch_get_failures_total 0
+# HELP memcache_batch_get_not_found_total Total number of BatchGet not found results
+# TYPE memcache_batch_get_not_found_total counter
+memcache_batch_get_not_found_total 0
+# HELP memcache_remove_requests_total Total number of Remove requests
+# TYPE memcache_remove_requests_total counter
+memcache_remove_requests_total 0
+# HELP memcache_remove_successes_total Total number of Remove successes
+# TYPE memcache_remove_successes_total counter
+memcache_remove_successes_total 0
+# HELP memcache_remove_failures_total Total number of Remove failures
+# TYPE memcache_remove_failures_total counter
+memcache_remove_failures_total 0
+# HELP memcache_remove_not_found_total Total number of Remove not found results
+# TYPE memcache_remove_not_found_total counter
+memcache_remove_not_found_total 0
+# HELP memcache_batch_remove_requests_total Total number of BatchRemove requests
+# TYPE memcache_batch_remove_requests_total counter
+memcache_batch_remove_requests_total 0
+# HELP memcache_batch_remove_successes_total Total number of BatchRemove successes
+# TYPE memcache_batch_remove_successes_total counter
+memcache_batch_remove_successes_total 0
+# HELP memcache_batch_remove_failures_total Total number of BatchRemove failures
+# TYPE memcache_batch_remove_failures_total counter
+memcache_batch_remove_failures_total 0
+# HELP memcache_batch_remove_not_found_total Total number of BatchRemove not found results
+# TYPE memcache_batch_remove_not_found_total counter
+memcache_batch_remove_not_found_total 0
+# HELP memcache_remove_all_requests_total Total number of RemoveAll requests
+# TYPE memcache_remove_all_requests_total counter
+memcache_remove_all_requests_total 0
+# HELP memcache_remove_all_successes_total Total number of RemoveAll successes
+# TYPE memcache_remove_all_successes_total counter
+memcache_remove_all_successes_total 0
+# HELP memcache_remove_all_failures_total Total number of RemoveAll failures
+# TYPE memcache_remove_all_failures_total counter
+memcache_remove_all_failures_total 0
+# HELP memcache_update_state_requests_total Total number of UpdateState requests
+# TYPE memcache_update_state_requests_total counter
+memcache_update_state_requests_total 0
+# HELP memcache_update_state_successes_total Total number of UpdateState successes
+# TYPE memcache_update_state_successes_total counter
+memcache_update_state_successes_total 0
+# HELP memcache_update_state_failures_total Total number of UpdateState failures
+# TYPE memcache_update_state_failures_total counter
+memcache_update_state_failures_total 0
+# HELP memcache_update_state_not_found_total Total number of UpdateState not found results
+# TYPE memcache_update_state_not_found_total counter
+memcache_update_state_not_found_total 0
+# HELP memcache_batch_update_state_requests_total Total number of BatchUpdateState requests
+# TYPE memcache_batch_update_state_requests_total counter
+memcache_batch_update_state_requests_total 0
+# HELP memcache_batch_update_state_successes_total Total number of BatchUpdateState successes
+# TYPE memcache_batch_update_state_successes_total counter
+memcache_batch_update_state_successes_total 0
+# HELP memcache_batch_update_state_failures_total Total number of BatchUpdateState failures
+# TYPE memcache_batch_update_state_failures_total counter
+memcache_batch_update_state_failures_total 0
+# HELP memcache_batch_update_state_not_found_total Total number of BatchUpdateState not found results
+# TYPE memcache_batch_update_state_not_found_total counter
+memcache_batch_update_state_not_found_total 0
+# HELP memcache_query_requests_total Total number of Query requests
+# TYPE memcache_query_requests_total counter
+memcache_query_requests_total 0
+# HELP memcache_query_successes_total Total number of Query successes
+# TYPE memcache_query_successes_total counter
+memcache_query_successes_total 0
+# HELP memcache_query_failures_total Total number of Query failures
+# TYPE memcache_query_failures_total counter
+memcache_query_failures_total 0
+# HELP memcache_query_not_found_total Total number of Query not found results
+# TYPE memcache_query_not_found_total counter
+memcache_query_not_found_total 0
+# HELP memcache_batch_query_requests_total Total number of BatchQuery requests
+# TYPE memcache_batch_query_requests_total counter
+memcache_batch_query_requests_total 0
+# HELP memcache_batch_query_successes_total Total number of BatchQuery successes
+# TYPE memcache_batch_query_successes_total counter
+memcache_batch_query_successes_total 0
+# HELP memcache_batch_query_failures_total Total number of BatchQuery failures
+# TYPE memcache_batch_query_failures_total counter
+memcache_batch_query_failures_total 0
+# HELP memcache_batch_query_not_found_total Total number of BatchQuery not found results
+# TYPE memcache_batch_query_not_found_total counter
+memcache_batch_query_not_found_total 0
+# HELP memcache_get_all_keys_requests_total Total number of GetAllKeys requests
+# TYPE memcache_get_all_keys_requests_total counter
+memcache_get_all_keys_requests_total 0
+# HELP memcache_get_all_keys_successes_total Total number of GetAllKeys successes
+# TYPE memcache_get_all_keys_successes_total counter
+memcache_get_all_keys_successes_total 0
+# HELP memcache_get_all_keys_failures_total Total number of GetAllKeys failures
+# TYPE memcache_get_all_keys_failures_total counter
+memcache_get_all_keys_failures_total 0
+# HELP memcache_exist_key_requests_total Total number of ExistKey requests
+# TYPE memcache_exist_key_requests_total counter
+memcache_exist_key_requests_total 0
+# HELP memcache_exist_key_successes_total Total number of ExistKey successes
+# TYPE memcache_exist_key_successes_total counter
+memcache_exist_key_successes_total 0
+# HELP memcache_exist_key_failures_total Total number of ExistKey failures
+# TYPE memcache_exist_key_failures_total counter
+memcache_exist_key_failures_total 0
+# HELP memcache_exist_key_not_found_total Total number of ExistKey not found results
+# TYPE memcache_exist_key_not_found_total counter
+memcache_exist_key_not_found_total 0
+# HELP memcache_batch_exist_key_requests_total Total number of BatchExistKey requests
+# TYPE memcache_batch_exist_key_requests_total counter
+memcache_batch_exist_key_requests_total 0
+# HELP memcache_batch_exist_key_successes_total Total number of BatchExistKey successes
+# TYPE memcache_batch_exist_key_successes_total counter
+memcache_batch_exist_key_successes_total 0
+# HELP memcache_batch_exist_key_failures_total Total number of BatchExistKey failures
+# TYPE memcache_batch_exist_key_failures_total counter
+memcache_batch_exist_key_failures_total 0
+# HELP memcache_batch_exist_key_not_found_total Total number of BatchExistKey not found results
+# TYPE memcache_batch_exist_key_not_found_total counter
+memcache_batch_exist_key_not_found_total 0
+# HELP memcache_mount_requests_total Total number of Mount requests
+# TYPE memcache_mount_requests_total counter
+memcache_mount_requests_total 16
+# HELP memcache_mount_successes_total Total number of Mount successes
+# TYPE memcache_mount_successes_total counter
+memcache_mount_successes_total 16
+# HELP memcache_mount_failures_total Total number of Mount failures
+# TYPE memcache_mount_failures_total counter
+memcache_mount_failures_total 0
+# HELP memcache_unmount_requests_total Total number of Unmount requests
+# TYPE memcache_unmount_requests_total counter
+memcache_unmount_requests_total 0
+# HELP memcache_unmount_successes_total Total number of Unmount successes
+# TYPE memcache_unmount_successes_total counter
+memcache_unmount_successes_total 0
+# HELP memcache_unmount_failures_total Total number of Unmount failures
+# TYPE memcache_unmount_failures_total counter
+memcache_unmount_failures_total 0
+# HELP memcache_evict_operations_total Total number of eviction operations
+# TYPE memcache_evict_operations_total counter
+memcache_evict_operations_total 0
+# HELP memcache_evict_running Whether eviction (GC) is currently running (1=yes, 0=no)
+# TYPE memcache_evict_running gauge
+memcache_evict_running 0
+# HELP memcache_flush_blobs_total Total number of SSD blobs registered via async flush
+# TYPE memcache_flush_blobs_total counter
+memcache_flush_blobs_total 0
+# HELP memcache_flush_bytes_total Total bytes flushed to SSD via async flush
+# TYPE memcache_flush_bytes_total counter
+memcache_flush_bytes_total 0
+# HELP memcache_get_hits_dram_total Total number of Get hits served from DRAM
+# TYPE memcache_get_hits_dram_total counter
+memcache_get_hits_dram_total 0
+# HELP memcache_get_hits_ssd_total Total number of Get hits served from SSD (rewarm)
+# TYPE memcache_get_hits_ssd_total counter
+memcache_get_hits_ssd_total 0
+# HELP memcache_query_hit_keys_total Total number of keys hit by Query and BatchQuery
+# TYPE memcache_query_hit_keys_total counter
+memcache_query_hit_keys_total 0
+# HELP memcache_rewarm_total Total number of SSD->DRAM rewarm operations
+# TYPE memcache_rewarm_total counter
+memcache_rewarm_total 0
+# HELP memcache_rewarm_failed_total Total number of failed SSD->DRAM rewarm operations
+# TYPE memcache_rewarm_failed_total counter
+memcache_rewarm_failed_total 0
+# HELP memcache_rewarm_bytes_total Total bytes rewarmed from SSD to DRAM
+# TYPE memcache_rewarm_bytes_total counter
+memcache_rewarm_bytes_total 0
+# HELP memcache_rewarm_bytes_current Current bytes occupied by rewarmed data
+# TYPE memcache_rewarm_bytes_current gauge
+memcache_rewarm_bytes_current 0
+# HELP memcache_stored_keys Current number of stored keys
+# TYPE memcache_stored_keys gauge
+memcache_stored_keys 0
+# HELP memcache_kv_events_published_total Total KV cache events published
+# TYPE memcache_kv_events_published_total counter
+memcache_kv_events_published_total 0
+# HELP memcache_kv_events_published_by_type_total Total KV cache events published by event type
+# TYPE memcache_kv_events_published_by_type_total counter
+memcache_kv_events_published_by_type_total{type="stored"} 0
+memcache_kv_events_published_by_type_total{type="removed"} 0
+memcache_kv_events_published_by_type_total{type="cleared"} 0
+# HELP memcache_kv_events_published_by_medium_total Total KV cache events published by storage medium
+# TYPE memcache_kv_events_published_by_medium_total counter
+memcache_kv_events_published_by_medium_total{medium="hbm"} 0
+memcache_kv_events_published_by_medium_total{medium="dram"} 0
+memcache_kv_events_published_by_medium_total{medium="ssd"} 0
+memcache_kv_events_published_by_medium_total{medium="unknown"} 0
+# HELP memcache_kv_events_dropped_total Total KV cache events dropped on queue pressure
+# TYPE memcache_kv_events_dropped_total counter
+memcache_kv_events_dropped_total 0
+# HELP memcache_kv_events_dropped_stored_total Total KV cache stored events dropped on full queue
+# TYPE memcache_kv_events_dropped_stored_total counter
+memcache_kv_events_dropped_stored_total 0
+# HELP memcache_kv_events_dropped_high_priority_total Total KV cache removed or cleared events dropped after hard queue limit
+# TYPE memcache_kv_events_dropped_high_priority_total counter
+memcache_kv_events_dropped_high_priority_total 0
+# HELP memcache_kv_events_skipped_unparsed_total Total KV cache events that could not derive block_hashes from object key
+# TYPE memcache_kv_events_skipped_unparsed_total counter
+memcache_kv_events_skipped_unparsed_total 0
+# HELP memcache_kv_events_queue_size Current KV cache event queue size
+# TYPE memcache_kv_events_queue_size gauge
+memcache_kv_events_queue_size 0
+# HELP memcache_kv_events_queue_capacity Configured KV cache event soft queue capacity
+# TYPE memcache_kv_events_queue_capacity gauge
+memcache_kv_events_queue_capacity 0
+# HELP memcache_kv_events_publisher_active Whether KV event publishing is active
+# TYPE memcache_kv_events_publisher_active gauge
+memcache_kv_events_publisher_active 0
+# HELP memcache_kv_events_last_sequence Last published KV event ZMQ sequence
+# TYPE memcache_kv_events_last_sequence gauge
+memcache_kv_events_last_sequence 0
+# HELP memcache_metric_stale Client metric stale status (1 = stale, 0 = fresh)
+# TYPE memcache_metric_stale gauge
+memcache_metric_stale{rank="15"} 0
+memcache_metric_stale{rank="10"} 0
+memcache_metric_stale{rank="14"} 0
+memcache_metric_stale{rank="1"} 0
+memcache_metric_stale{rank="2"} 0
+memcache_metric_stale{rank="3"} 0
+memcache_metric_stale{rank="4"} 0
+memcache_metric_stale{rank="5"} 0
+memcache_metric_stale{rank="6"} 0
+memcache_metric_stale{rank="0"} 0
+memcache_metric_stale{rank="13"} 0
+memcache_metric_stale{rank="7"} 0
+memcache_metric_stale{rank="8"} 0
+memcache_metric_stale{rank="9"} 0
+memcache_metric_stale{rank="12"} 0
+memcache_metric_stale{rank="11"} 0
+# HELP memcache_bandwidth_bytes Client bandwidth window bytes transferred
+# TYPE memcache_bandwidth_bytes gauge
+# HELP memcache_bandwidth_duration_ms Client bandwidth window duration in milliseconds
+# TYPE memcache_bandwidth_duration_ms gauge
+memcache_bandwidth_duration_ms{rank="15",operation="batch_put"} 0
+memcache_bandwidth_duration_ms{rank="15",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="15",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms{rank="10",operation="batch_put"} 0
+memcache_bandwidth_duration_ms{rank="10",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="10",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms{rank="14",operation="batch_put"} 0
+memcache_bandwidth_duration_ms{rank="14",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="14",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms{rank="1",operation="batch_put"} 0
+memcache_bandwidth_duration_ms{rank="1",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="1",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms{rank="2",operation="batch_put"} 0
+memcache_bandwidth_duration_ms{rank="2",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="2",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms{rank="3",operation="batch_put"} 0
+memcache_bandwidth_duration_ms{rank="3",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="3",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms{rank="4",operation="batch_put"} 0
+memcache_bandwidth_duration_ms{rank="4",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="4",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms{rank="5",operation="batch_put"} 0
+memcache_bandwidth_duration_ms{rank="5",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="5",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms{rank="6",operation="batch_put"} 0
+memcache_bandwidth_duration_ms{rank="6",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="6",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms{rank="0",operation="batch_put"} 0
+memcache_bandwidth_duration_ms{rank="0",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="0",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms{rank="13",operation="batch_put"} 0
+memcache_bandwidth_duration_ms{rank="13",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="13",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms{rank="7",operation="batch_put"} 0
+memcache_bandwidth_duration_ms{rank="7",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="7",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms{rank="8",operation="batch_put"} 0
+memcache_bandwidth_duration_ms{rank="8",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="8",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms{rank="9",operation="batch_put"} 0
+memcache_bandwidth_duration_ms{rank="9",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="9",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms{rank="12",operation="batch_put"} 0
+memcache_bandwidth_duration_ms{rank="12",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="12",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms{rank="11",operation="batch_put"} 0
+memcache_bandwidth_duration_ms{rank="11",operation="batch_get"} 0
+memcache_bandwidth_duration_ms{rank="11",operation="batch_exist"} 0
+# HELP memcache_bandwidth_bytes_cum_total Client bandwidth cumulative bytes transferred
+# TYPE memcache_bandwidth_bytes_cum_total counter
+# HELP memcache_bandwidth_duration_ms_cum_total Client bandwidth cumulative duration in milliseconds
+# TYPE memcache_bandwidth_duration_ms_cum_total counter
+memcache_bandwidth_duration_ms_cum_total{rank="15",operation="batch_put"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="15",operation="batch_get"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="15",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="10",operation="batch_put"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="10",operation="batch_get"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="10",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="14",operation="batch_put"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="14",operation="batch_get"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="14",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="1",operation="batch_put"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="1",operation="batch_get"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="1",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="2",operation="batch_put"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="2",operation="batch_get"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="2",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="3",operation="batch_put"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="3",operation="batch_get"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="3",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="4",operation="batch_put"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="4",operation="batch_get"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="4",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="5",operation="batch_put"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="5",operation="batch_get"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="5",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="6",operation="batch_put"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="6",operation="batch_get"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="6",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="0",operation="batch_put"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="0",operation="batch_get"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="0",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="13",operation="batch_put"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="13",operation="batch_get"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="13",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="7",operation="batch_put"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="7",operation="batch_get"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="7",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="8",operation="batch_put"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="8",operation="batch_get"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="8",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="9",operation="batch_put"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="9",operation="batch_get"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="9",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="12",operation="batch_put"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="12",operation="batch_get"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="12",operation="batch_exist"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="11",operation="batch_put"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="11",operation="batch_get"} 0
+memcache_bandwidth_duration_ms_cum_total{rank="11",operation="batch_exist"} 0
+# HELP memcache_bandwidth_latency_seconds Client bandwidth operation latency in seconds
+# TYPE memcache_bandwidth_latency_seconds gauge
+memcache_bandwidth_latency_seconds{rank="15",operation="batch_put",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="15",operation="batch_put",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="15",operation="batch_put",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="15",operation="batch_put",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="15",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="15",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="15",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="15",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="15",operation="batch_exist",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="15",operation="batch_exist",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="15",operation="batch_exist",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="15",operation="batch_exist",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="10",operation="batch_put",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="10",operation="batch_put",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="10",operation="batch_put",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="10",operation="batch_put",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="10",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="10",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="10",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="10",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="10",operation="batch_exist",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="10",operation="batch_exist",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="10",operation="batch_exist",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="10",operation="batch_exist",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="14",operation="batch_put",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="14",operation="batch_put",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="14",operation="batch_put",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="14",operation="batch_put",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="14",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="14",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="14",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="14",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="14",operation="batch_exist",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="14",operation="batch_exist",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="14",operation="batch_exist",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="14",operation="batch_exist",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="1",operation="batch_put",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="1",operation="batch_put",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="1",operation="batch_put",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="1",operation="batch_put",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="1",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="1",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="1",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="1",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="1",operation="batch_exist",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="1",operation="batch_exist",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="1",operation="batch_exist",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="1",operation="batch_exist",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="2",operation="batch_put",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="2",operation="batch_put",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="2",operation="batch_put",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="2",operation="batch_put",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="2",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="2",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="2",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="2",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="2",operation="batch_exist",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="2",operation="batch_exist",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="2",operation="batch_exist",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="2",operation="batch_exist",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="3",operation="batch_put",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="3",operation="batch_put",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="3",operation="batch_put",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="3",operation="batch_put",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="3",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="3",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="3",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="3",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="3",operation="batch_exist",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="3",operation="batch_exist",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="3",operation="batch_exist",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="3",operation="batch_exist",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="4",operation="batch_put",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="4",operation="batch_put",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="4",operation="batch_put",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="4",operation="batch_put",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="4",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="4",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="4",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="4",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="4",operation="batch_exist",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="4",operation="batch_exist",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="4",operation="batch_exist",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="4",operation="batch_exist",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="5",operation="batch_put",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="5",operation="batch_put",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="5",operation="batch_put",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="5",operation="batch_put",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="5",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="5",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="5",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="5",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="5",operation="batch_exist",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="5",operation="batch_exist",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="5",operation="batch_exist",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="5",operation="batch_exist",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="6",operation="batch_put",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="6",operation="batch_put",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="6",operation="batch_put",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="6",operation="batch_put",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="6",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="6",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="6",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="6",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="6",operation="batch_exist",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="6",operation="batch_exist",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="6",operation="batch_exist",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="6",operation="batch_exist",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="0",operation="batch_put",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="0",operation="batch_put",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="0",operation="batch_put",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="0",operation="batch_put",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="0",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="0",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="0",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="0",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="0",operation="batch_exist",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="0",operation="batch_exist",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="0",operation="batch_exist",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="0",operation="batch_exist",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="13",operation="batch_put",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="13",operation="batch_put",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="13",operation="batch_put",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="13",operation="batch_put",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="13",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="13",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="13",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="13",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="13",operation="batch_exist",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="13",operation="batch_exist",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="13",operation="batch_exist",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="13",operation="batch_exist",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="7",operation="batch_put",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="7",operation="batch_put",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="7",operation="batch_put",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="7",operation="batch_put",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="7",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="7",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="7",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="7",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="7",operation="batch_exist",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="7",operation="batch_exist",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="7",operation="batch_exist",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="7",operation="batch_exist",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="8",operation="batch_put",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="8",operation="batch_put",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="8",operation="batch_put",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="8",operation="batch_put",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="8",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="8",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="8",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="8",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="8",operation="batch_exist",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="8",operation="batch_exist",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="8",operation="batch_exist",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="8",operation="batch_exist",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="9",operation="batch_put",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="9",operation="batch_put",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="9",operation="batch_put",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="9",operation="batch_put",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="9",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="9",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="9",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="9",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="9",operation="batch_exist",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="9",operation="batch_exist",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="9",operation="batch_exist",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="9",operation="batch_exist",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="12",operation="batch_put",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="12",operation="batch_put",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="12",operation="batch_put",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="12",operation="batch_put",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="12",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="12",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="12",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="12",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="12",operation="batch_exist",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="12",operation="batch_exist",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="12",operation="batch_exist",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="12",operation="batch_exist",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="11",operation="batch_put",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="11",operation="batch_put",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="11",operation="batch_put",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="11",operation="batch_put",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="11",operation="batch_get",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="11",operation="batch_get",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="11",operation="batch_get",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="11",operation="batch_get",quantile="Avg"} 0
+memcache_bandwidth_latency_seconds{rank="11",operation="batch_exist",quantile="P50"} 0
+memcache_bandwidth_latency_seconds{rank="11",operation="batch_exist",quantile="P90"} 0
+memcache_bandwidth_latency_seconds{rank="11",operation="batch_exist",quantile="P99"} 0
+memcache_bandwidth_latency_seconds{rank="11",operation="batch_exist",quantile="Avg"} 0
+# HELP memcache_bandwidth_bytes_per_sec Client bandwidth instantaneous bytes per second
+# TYPE memcache_bandwidth_bytes_per_sec gauge
+# HELP memcache_ubs_io_disk_capacity_bytes Client UBS IO SSD total capacity in bytes
+# TYPE memcache_ubs_io_disk_capacity_bytes gauge
+memcache_ubs_io_disk_capacity_bytes{rank="15"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="10"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="14"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="1"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="2"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="3"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="4"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="5"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="6"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="0"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="13"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="7"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="8"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="9"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="12"} 0
+memcache_ubs_io_disk_capacity_bytes{rank="11"} 0
+# HELP memcache_ubs_io_disk_used_bytes Client UBS IO SSD used bytes
+# TYPE memcache_ubs_io_disk_used_bytes gauge
+memcache_ubs_io_disk_used_bytes{rank="15"} 0
+memcache_ubs_io_disk_used_bytes{rank="10"} 0
+memcache_ubs_io_disk_used_bytes{rank="14"} 0
+memcache_ubs_io_disk_used_bytes{rank="1"} 0
+memcache_ubs_io_disk_used_bytes{rank="2"} 0
+memcache_ubs_io_disk_used_bytes{rank="3"} 0
+memcache_ubs_io_disk_used_bytes{rank="4"} 0
+memcache_ubs_io_disk_used_bytes{rank="5"} 0
+memcache_ubs_io_disk_used_bytes{rank="6"} 0
+memcache_ubs_io_disk_used_bytes{rank="0"} 0
+memcache_ubs_io_disk_used_bytes{rank="13"} 0
+memcache_ubs_io_disk_used_bytes{rank="7"} 0
+memcache_ubs_io_disk_used_bytes{rank="8"} 0
+memcache_ubs_io_disk_used_bytes{rank="9"} 0
+memcache_ubs_io_disk_used_bytes{rank="12"} 0
+memcache_ubs_io_disk_used_bytes{rank="11"} 0
+# HELP memcache_ubs_io_mem_capacity_bytes Client UBS IO memory total capacity in bytes
+# TYPE memcache_ubs_io_mem_capacity_bytes gauge
+memcache_ubs_io_mem_capacity_bytes{rank="15"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="10"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="14"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="1"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="2"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="3"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="4"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="5"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="6"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="0"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="13"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="7"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="8"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="9"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="12"} 0
+memcache_ubs_io_mem_capacity_bytes{rank="11"} 0
+# HELP memcache_ubs_io_mem_used_bytes Client UBS IO memory used bytes
+# TYPE memcache_ubs_io_mem_used_bytes gauge
+memcache_ubs_io_mem_used_bytes{rank="15"} 0
+memcache_ubs_io_mem_used_bytes{rank="10"} 0
+memcache_ubs_io_mem_used_bytes{rank="14"} 0
+memcache_ubs_io_mem_used_bytes{rank="1"} 0
+memcache_ubs_io_mem_used_bytes{rank="2"} 0
+memcache_ubs_io_mem_used_bytes{rank="3"} 0
+memcache_ubs_io_mem_used_bytes{rank="4"} 0
+memcache_ubs_io_mem_used_bytes{rank="5"} 0
+memcache_ubs_io_mem_used_bytes{rank="6"} 0
+memcache_ubs_io_mem_used_bytes{rank="0"} 0
+memcache_ubs_io_mem_used_bytes{rank="13"} 0
+memcache_ubs_io_mem_used_bytes{rank="7"} 0
+memcache_ubs_io_mem_used_bytes{rank="8"} 0
+memcache_ubs_io_mem_used_bytes{rank="9"} 0
+memcache_ubs_io_mem_used_bytes{rank="12"} 0
+memcache_ubs_io_mem_used_bytes{rank="11"} 0
+# HELP memcache_ubs_io_disk_num Client UBS IO total disk count
+# TYPE memcache_ubs_io_disk_num gauge
+memcache_ubs_io_disk_num{rank="15"} 0
+memcache_ubs_io_disk_num{rank="10"} 0
+memcache_ubs_io_disk_num{rank="14"} 0
+memcache_ubs_io_disk_num{rank="1"} 0
+memcache_ubs_io_disk_num{rank="2"} 0
+memcache_ubs_io_disk_num{rank="3"} 0
+memcache_ubs_io_disk_num{rank="4"} 0
+memcache_ubs_io_disk_num{rank="5"} 0
+memcache_ubs_io_disk_num{rank="6"} 0
+memcache_ubs_io_disk_num{rank="0"} 0
+memcache_ubs_io_disk_num{rank="13"} 0
+memcache_ubs_io_disk_num{rank="7"} 0
+memcache_ubs_io_disk_num{rank="8"} 0
+memcache_ubs_io_disk_num{rank="9"} 0
+memcache_ubs_io_disk_num{rank="12"} 0
+memcache_ubs_io_disk_num{rank="11"} 0
+# HELP memcache_ubs_io_fault_disk_num Client UBS IO fault disk count
+# TYPE memcache_ubs_io_fault_disk_num gauge
+memcache_ubs_io_fault_disk_num{rank="15"} 0
+memcache_ubs_io_fault_disk_num{rank="10"} 0
+memcache_ubs_io_fault_disk_num{rank="14"} 0
+memcache_ubs_io_fault_disk_num{rank="1"} 0
+memcache_ubs_io_fault_disk_num{rank="2"} 0
+memcache_ubs_io_fault_disk_num{rank="3"} 0
+memcache_ubs_io_fault_disk_num{rank="4"} 0
+memcache_ubs_io_fault_disk_num{rank="5"} 0
+memcache_ubs_io_fault_disk_num{rank="6"} 0
+memcache_ubs_io_fault_disk_num{rank="0"} 0
+memcache_ubs_io_fault_disk_num{rank="13"} 0
+memcache_ubs_io_fault_disk_num{rank="7"} 0
+memcache_ubs_io_fault_disk_num{rank="8"} 0
+memcache_ubs_io_fault_disk_num{rank="9"} 0
+memcache_ubs_io_fault_disk_num{rank="12"} 0
+memcache_ubs_io_fault_disk_num{rank="11"} 0
+# HELP memcache_ubs_io_disk_status Client UBS IO per-disk status (0=normal, non-zero=fault)
+# TYPE memcache_ubs_io_disk_status gauge
+# HELP memcache_ubs_io_disk_read_bandwidth_bytes_per_sec Client UBS IO per-disk read bandwidth
+# TYPE memcache_ubs_io_disk_read_bandwidth_bytes_per_sec gauge
+# HELP memcache_ubs_io_disk_write_bandwidth_bytes_per_sec Client UBS IO per-disk write bandwidth
+# TYPE memcache_ubs_io_disk_write_bandwidth_bytes_per_sec gauge
+# HELP memcache_ubs_io_disk_total_bandwidth_bytes_per_sec Client UBS IO per-disk total bandwidth
+# TYPE memcache_ubs_io_disk_total_bandwidth_bytes_per_sec gauge
+
+--- Prefill 192.168.190.15:10000/metrics (prefix/kv/req) ---
+# HELP vllm:mooncake_xfer_time_seconds Histogram of Mooncake KV cache D2D transfer duration.
+# TYPE vllm:mooncake_xfer_time_seconds histogram
+vllm:mooncake_xfer_time_seconds_bucket{engine="0",le="0.005",model_name="dsv41"} 0.0
+vllm:mooncake_xfer_time_seconds_bucket{engine="0",le="0.01",model_name="dsv41"} 0.0
+vllm:mooncake_xfer_time_seconds_bucket{engine="0",le="0.025",model_name="dsv41"} 0.0
+vllm:mooncake_xfer_time_seconds_bucket{engine="0",le="0.05",model_name="dsv41"} 0.0
+vllm:mooncake_xfer_time_seconds_bucket{engine="0",le="0.075",model_name="dsv41"} 0.0
+vllm:mooncake_xfer_time_seconds_bucket{engine="0",le="0.1",model_name="dsv41"} 0.0
+vllm:mooncake_xfer_time_seconds_bucket{engine="0",le="0.2",model_name="dsv41"} 0.0
+vllm:mooncake_xfer_time_seconds_bucket{engine="0",le="0.3",model_name="dsv41"} 0.0
+vllm:mooncake_xfer_time_seconds_bucket{engine="0",le="0.5",model_name="dsv41"} 0.0
+vllm:mooncake_xfer_time_seconds_bucket{engine="0",le="0.75",model_name="dsv41"} 0.0
+vllm:mooncake_xfer_time_seconds_bucket{engine="0",le="1.0",model_name="dsv41"} 0.0
+vllm:mooncake_xfer_time_seconds_bucket{engine="0",le="5.0",model_name="dsv41"} 0.0
+vllm:mooncake_xfer_time_seconds_bucket{engine="0",le="+Inf",model_name="dsv41"} 0.0
+vllm:mooncake_xfer_time_seconds_count{engine="0",model_name="dsv41"} 0.0
+vllm:mooncake_xfer_time_seconds_sum{engine="0",model_name="dsv41"} 0.0
+# HELP vllm:mooncake_xfer_time_seconds_created Histogram of Mooncake KV cache D2D transfer duration.
+# TYPE vllm:mooncake_xfer_time_seconds_created gauge
+vllm:mooncake_xfer_time_seconds_created{engine="0",model_name="dsv41"} 1.798557983304341e+09
+# HELP vllm:mooncake_bytes_transferred Histogram of bytes transferred per Mooncake KV cache D2D transfer.
+# TYPE vllm:mooncake_bytes_transferred histogram
+vllm:mooncake_bytes_transferred_bucket{engine="0",le="2048.0",model_name="dsv41"} 0.0
+vllm:mooncake_bytes_transferred_bucket{engine="0",le="8192.0",model_name="dsv41"} 0.0
+vllm:mooncake_bytes_transferred_bucket{engine="0",le="32768.0",model_name="dsv41"} 0.0
+vllm:mooncake_bytes_transferred_bucket{engine="0",le="131072.0",model_name="dsv41"} 0.0
+vllm:mooncake_bytes_transferred_bucket{engine="0",le="524288.0",model_name="dsv41"} 0.0
+vllm:mooncake_bytes_transferred_bucket{engine="0",le="2.097152e+06",model_name="dsv41"} 0.0
+vllm:mooncake_bytes_transferred_bucket{engine="0",le="8.388608e+06",model_name="dsv41"} 0.0
+vllm:mooncake_bytes_transferred_bucket{engine="0",le="3.3554432e+07",model_name="dsv41"} 0.0
+vllm:mooncake_bytes_transferred_bucket{engine="0",le="1.34217728e+08",model_name="dsv41"} 0.0
+vllm:mooncake_bytes_transferred_bucket{engine="0",le="5.36870912e+08",model_name="dsv41"} 0.0
+vllm:mooncake_bytes_transferred_bucket{engine="0",le="2.147483648e+09",model_name="dsv41"} 0.0
+vllm:mooncake_bytes_transferred_bucket{engine="0",le="8.589934592e+09",model_name="dsv41"} 0.0
+vllm:mooncake_bytes_transferred_bucket{engine="0",le="+Inf",model_name="dsv41"} 0.0
+vllm:mooncake_bytes_transferred_count{engine="0",model_name="dsv41"} 0.0
+vllm:mooncake_bytes_transferred_sum{engine="0",model_name="dsv41"} 0.0
+# HELP vllm:mooncake_bytes_transferred_created Histogram of bytes transferred per Mooncake KV cache D2D transfer.
+# TYPE vllm:mooncake_bytes_transferred_created gauge
+vllm:mooncake_bytes_transferred_created{engine="0",model_name="dsv41"} 1.7985579833044777e+09
+# HELP vllm:mooncake_num_failed_transfers_total Number of failed Mooncake KV cache D2D transfers.
+# TYPE vllm:mooncake_num_failed_transfers_total counter
+vllm:mooncake_num_failed_transfers_total{engine="0",model_name="dsv41"} 0.0
+# HELP vllm:mooncake_num_failed_transfers_created Number of failed Mooncake KV cache D2D transfers.
+# TYPE vllm:mooncake_num_failed_transfers_created gauge
+vllm:mooncake_num_failed_transfers_created{engine="0",model_name="dsv41"} 1.7985579833045864e+09
+# HELP vllm:ascend_store_delayed_release_requests Number of finished requests whose KV cache block release is delayed by an asynchronous AscendStore save.
+# TYPE vllm:ascend_store_delayed_release_requests gauge
+vllm:ascend_store_delayed_release_requests{engine="0",model_name="dsv41"} 0.0
+# HELP vllm:ascend_store_delayed_release_blocks Number of KV cache block references retained for finished requests while asynchronous AscendStore saves complete.
+# TYPE vllm:ascend_store_delayed_release_blocks gauge
+vllm:ascend_store_delayed_release_blocks{engine="0",model_name="dsv41"} 0.0
+# HELP vllm:ascend_store_load_get_duration_seconds Histogram of per-worker non-layerwise AscendStore Backend.get duration.
+# TYPE vllm:ascend_store_load_get_duration_seconds histogram
+vllm:ascend_store_load_get_duration_seconds_bucket{engine="0",le="0.001",model_name="dsv41"} 0.0
+vllm:ascend_store_load_get_duration_seconds_bucket{engine="0",le="0.005",model_name="dsv41"} 0.0
+vllm:ascend_store_load_get_duration_seconds_bucket{engine="0",le="0.01",model_name="dsv41"} 0.0
+vllm:ascend_store_load_get_duration_seconds_bucket{engine="0",le="0.05",model_name="dsv41"} 0.0
+vllm:ascend_store_load_get_duration_seconds_bucket{engine="0",le="0.1",model_name="dsv41"} 0.0
+vllm:ascend_store_load_get_duration_seconds_bucket{engine="0",le="0.2",model_name="dsv41"} 0.0
+vllm:ascend_store_load_get_duration_seconds_bucket{engine="0",le="0.3",model_name="dsv41"} 0.0
+vllm:ascend_store_load_get_duration_seconds_bucket{engine="0",le="0.4",model_name="dsv41"} 0.0
+vllm:ascend_store_load_get_duration_seconds_bucket{engine="0",le="0.5",model_name="dsv41"} 0.0
+vllm:ascend_store_load_get_duration_seconds_bucket{engine="0",le="0.75",model_name="dsv41"} 0.0
+vllm:ascend_store_load_get_duration_seconds_bucket{engine="0",le="1.0",model_name="dsv41"} 0.0
+vllm:ascend_store_load_get_duration_seconds_bucket{engine="0",le="1.5",model_name="dsv41"} 0.0
+vllm:ascend_store_load_get_duration_seconds_bucket{engine="0",le="2.0",model_name="dsv41"} 0.0
+vllm:ascend_store_load_get_duration_seconds_bucket{engine="0",le="3.0",model_name="dsv41"} 0.0
+vllm:ascend_store_load_get_duration_seconds_bucket{engine="0",le="4.0",model_name="dsv41"} 0.0
+vllm:ascend_store_load_get_duration_seconds_bucket{engine="0",le="+Inf",model_name="dsv41"} 0.0
+vllm:ascend_store_load_get_duration_seconds_count{engine="0",model_name="dsv41"} 0.0
+vllm:ascend_store_load_get_duration_seconds_sum{engine="0",model_name="dsv41"} 0.0
+# HELP vllm:ascend_store_load_get_duration_seconds_created Histogram of per-worker non-layerwise AscendStore Backend.get duration.
+# TYPE vllm:ascend_store_load_get_duration_seconds_created gauge
+vllm:ascend_store_load_get_duration_seconds_created{engine="0",model_name="dsv41"} 1.7985579833047407e+09
+# HELP vllm:ascend_store_load_get_keys_total Number of keys passed to completed AscendStore Backend.get calls.
+# TYPE vllm:ascend_store_load_get_keys_total counter
+vllm:ascend_store_load_get_keys_total{engine="0",model_name="dsv41"} 0.0
+# HELP vllm:ascend_store_load_get_keys_created Number of keys passed to completed AscendStore Backend.get calls.
+# TYPE vllm:ascend_store_load_get_keys_created gauge
+vllm:ascend_store_load_get_keys_created{engine="0",model_name="dsv41"} 1.7985579833048153e+09
+# HELP vllm:num_requests_running Number of requests in model execution batches.
+# TYPE vllm:num_requests_running gauge
+vllm:num_requests_running{engine="0",model_name="dsv41"} 0.0
+# HELP vllm:num_requests_waiting Number of requests waiting to be processed.
+# TYPE vllm:num_requests_waiting gauge
+vllm:num_requests_waiting{engine="0",model_name="dsv41"} 0.0
+# HELP vllm:num_requests_waiting_by_reason Number of waiting requests by reason. Reason labels: 'capacity' = waiting for scheduling capacity; 'deferred' = deferred by transient constraints (LoRA budget, KV transfer, blocked status). Sum of all reasons equals vllm:num_requests_waiting.
+# TYPE vllm:num_requests_waiting_by_reason gauge
+vllm:num_requests_waiting_by_reason{engine="0",model_name="dsv41",reason="capacity"} 0.0
+vllm:num_requests_waiting_by_reason{engine="0",model_name="dsv41",reason="deferred"} 0.0
+# HELP vllm:kv_cache_usage_perc KV-cache usage. 1 means 100 percent usage.
+# TYPE vllm:kv_cache_usage_perc gauge
+vllm:kv_cache_usage_perc{engine="0",model_name="dsv41"} 0.0
+# HELP vllm:prefix_cache_queries_total Prefix cache queries, in terms of number of queried tokens.
+# TYPE vllm:prefix_cache_queries_total counter
+vllm:prefix_cache_queries_total{engine="0",model_name="dsv41"} 74.0
+# HELP vllm:prefix_cache_queries_created Prefix cache queries, in terms of number of queried tokens.
+# TYPE vllm:prefix_cache_queries_created gauge
+vllm:prefix_cache_queries_created{engine="0",model_name="dsv41"} 1.7985579833052514e+09
+# HELP vllm:prefix_cache_hits_total Prefix cache hits, in terms of number of cached tokens.
+# TYPE vllm:prefix_cache_hits_total counter
+vllm:prefix_cache_hits_total{engine="0",model_name="dsv41"} 0.0
+# HELP vllm:prefix_cache_hits_created Prefix cache hits, in terms of number of cached tokens.
+# TYPE vllm:prefix_cache_hits_created gauge
+vllm:prefix_cache_hits_created{engine="0",model_name="dsv41"} 1.7985579833052804e+09
+# HELP vllm:external_prefix_cache_queries_total External prefix cache queries from KV connector cross-instance cache sharing, in terms of number of queried tokens.
+# TYPE vllm:external_prefix_cache_queries_total counter
+vllm:external_prefix_cache_queries_total{engine="0",model_name="dsv41"} 74.0
+# HELP vllm:external_prefix_cache_queries_created External prefix cache queries from KV connector cross-instance cache sharing, in terms of number of queried tokens.
+# TYPE vllm:external_prefix_cache_queries_created gauge
+vllm:external_prefix_cache_queries_created{engine="0",model_name="dsv41"} 1.7985579833053079e+09
+# HELP vllm:external_prefix_cache_hits_total External prefix cache hits from KV connector cross-instance cache sharing, in terms of number of cached tokens.
+# TYPE vllm:external_prefix_cache_hits_total counter
+vllm:external_prefix_cache_hits_total{engine="0",model_name="dsv41"} 0.0
+# HELP vllm:external_prefix_cache_hits_created External prefix cache hits from KV connector cross-instance cache sharing, in terms of number of cached tokens.
+# TYPE vllm:external_prefix_cache_hits_created gauge
+vllm:external_prefix_cache_hits_created{engine="0",model_name="dsv41"} 1.7985579833053343e+09
+# HELP vllm:prompt_tokens_cached_by_source_total Prefix-cache hit tokens by the cache tier that supplied them: device (local HBM), host (offloaded to DRAM), disk, p2p (transferred from another vLLM instance) or external_unspecified. Counted at admission; sums to vllm:prefix_cache_hits + vllm:external_prefix_cache_hits.
+# HELP vllm:prompt_tokens_cached_by_source_created Prefix-cache hit tokens by the cache tier that supplied them: device (local HBM), host (offloaded to DRAM), disk, p2p (transferred from another vLLM instance) or external_unspecified. Counted at admission; sums to vllm:prefix_cache_hits + vllm:external_prefix_cache_hits.
+# HELP vllm:time_to_first_token_seconds Histogram of time to first token in seconds.
+# TYPE vllm:time_to_first_token_seconds histogram
+vllm:time_to_first_token_seconds_bucket{engine="0",le="0.001",model_name="dsv41"} 0.0
+vllm:time_to_first_token_seconds_bucket{engine="0",le="0.005",model_name="dsv41"} 0.0
+vllm:time_to_first_token_seconds_bucket{engine="0",le="0.01",model_name="dsv41"} 0.0
+vllm:time_to_first_token_seconds_bucket{engine="0",le="0.02",model_name="dsv41"} 0.0
+vllm:time_to_first_token_seconds_bucket{engine="0",le="0.04",model_name="dsv41"} 0.0
+vllm:time_to_first_token_seconds_bucket{engine="0",le="0.06",model_name="dsv41"} 0.0
+vllm:time_to_first_token_seconds_bucket{engine="0",le="0.08",model_name="dsv41"} 0.0
+vllm:time_to_first_token_seconds_bucket{engine="0",le="0.1",model_name="dsv41"} 0.0
+vllm:time_to_first_token_seconds_bucket{engine="0",le="0.25",model_name="dsv41"} 0.0
+vllm:time_to_first_token_seconds_bucket{engine="0",le="0.5",model_name="dsv41"} 1.0
+vllm:time_to_first_token_seconds_bucket{engine="0",le="0.75",model_name="dsv41"} 1.0
+vllm:time_to_first_token_seconds_bucket{engine="0",le="1.0",model_name="dsv41"} 1.0
+vllm:time_to_first_token_seconds_bucket{engine="0",le="2.5",model_name="dsv41"} 1.0
+vllm:time_to_first_token_seconds_bucket{engine="0",le="5.0",model_name="dsv41"} 1.0
+vllm:time_to_first_token_seconds_bucket{engine="0",le="7.5",model_name="dsv41"} 1.0
+vllm:time_to_first_token_seconds_bucket{engine="0",le="10.0",model_name="dsv41"} 1.0
+vllm:time_to_first_token_seconds_bucket{engine="0",le="20.0",model_name="dsv41"} 1.0
+vllm:time_to_first_token_seconds_bucket{engine="0",le="40.0",model_name="dsv41"} 1.0
+vllm:time_to_first_token_seconds_bucket{engine="0",le="80.0",model_name="dsv41"} 2.0
+vllm:time_to_first_token_seconds_bucket{engine="0",le="160.0",model_name="dsv41"} 2.0
+vllm:time_to_first_token_seconds_bucket{engine="0",le="640.0",model_name="dsv41"} 2.0
+vllm:time_to_first_token_seconds_bucket{engine="0",le="2560.0",model_name="dsv41"} 2.0
+vllm:time_to_first_token_seconds_bucket{engine="0",le="+Inf",model_name="dsv41"} 2.0
+vllm:time_to_first_token_seconds_count{engine="0",model_name="dsv41"} 2.0
+vllm:time_to_first_token_seconds_sum{engine="0",model_name="dsv41"} 50.12845516204834
+# HELP vllm:time_to_first_token_seconds_created Histogram of time to first token in seconds.
+# TYPE vllm:time_to_first_token_seconds_created gauge
+vllm:time_to_first_token_seconds_created{engine="0",model_name="dsv41"} 1.79855798330636e+09
+# HELP vllm:e2e_request_latency_seconds Histogram of e2e request latency in seconds.
+# TYPE vllm:e2e_request_latency_seconds histogram
+vllm:e2e_request_latency_seconds_bucket{engine="0",le="0.3",model_name="dsv41"} 0.0
+vllm:e2e_request_latency_seconds_bucket{engine="0",le="0.5",model_name="dsv41"} 1.0
+vllm:e2e_request_latency_seconds_bucket{engine="0",le="0.8",model_name="dsv41"} 1.0
+vllm:e2e_request_latency_seconds_bucket{engine="0",le="1.0",model_name="dsv41"} 1.0
+vllm:e2e_request_latency_seconds_bucket{engine="0",le="1.5",model_name="dsv41"} 1.0
+vllm:e2e_request_latency_seconds_bucket{engine="0",le="2.0",model_name="dsv41"} 1.0
+vllm:e2e_request_latency_seconds_bucket{engine="0",le="2.5",model_name="dsv41"} 1.0
+vllm:e2e_request_latency_seconds_bucket{engine="0",le="5.0",model_name="dsv41"} 1.0
+vllm:e2e_request_latency_seconds_bucket{engine="0",le="10.0",model_name="dsv41"} 1.0
+vllm:e2e_request_latency_seconds_bucket{engine="0",le="15.0",model_name="dsv41"} 1.0
+vllm:e2e_request_latency_seconds_bucket{engine="0",le="20.0",model_name="dsv41"} 1.0
+vllm:e2e_request_latency_seconds_bucket{engine="0",le="30.0",model_name="dsv41"} 1.0
+vllm:e2e_request_latency_seconds_bucket{engine="0",le="40.0",model_name="dsv41"} 1.0
+vllm:e2e_request_latency_seconds_bucket{engine="0",le="50.0",model_name="dsv41"} 2.0
+vllm:e2e_request_latency_seconds_bucket{engine="0",le="60.0",model_name="dsv41"} 2.0
+vllm:e2e_request_latency_seconds_bucket{engine="0",le="120.0",model_name="dsv41"} 2.0
+vllm:e2e_request_latency_seconds_bucket{engine="0",le="240.0",model_name="dsv41"} 2.0
+vllm:e2e_request_latency_seconds_bucket{engine="0",le="480.0",model_name="dsv41"} 2.0
+vllm:e2e_request_latency_seconds_bucket{engine="0",le="960.0",model_name="dsv41"} 2.0
+vllm:e2e_request_latency_seconds_bucket{engine="0",le="1920.0",model_name="dsv41"} 2.0
+vllm:e2e_request_latency_seconds_bucket{engine="0",le="7680.0",model_name="dsv41"} 2.0
+vllm:e2e_request_latency_seconds_bucket{engine="0",le="+Inf",model_name="dsv41"} 2.0
+vllm:e2e_request_latency_seconds_count{engine="0",model_name="dsv41"} 2.0
+vllm:e2e_request_latency_seconds_sum{engine="0",model_name="dsv41"} 50.12845516204834
+# HELP vllm:e2e_request_latency_seconds_created Histogram of e2e request latency in seconds.
+# TYPE vllm:e2e_request_latency_seconds_created gauge
+vllm:e2e_request_latency_seconds_created{engine="0",model_name="dsv41"} 1.7985579833068104e+09
+vllm:cache_config_info{_block_size_resolved="True",_extensible_kv_cache_resolved="True",block_size="128",cache_dtype="auto",cache_hit_alignment_tokens="None",effective_attention_block_size="128",enable_extensible_kv_cache="False",enable_mamba_shared_prefix_checkpoint="False",enable_prefix_caching="True",engine="0",gpu_memory_utilization="0.97",hash_block_size="None",is_attention_free="False",kv_cache_dtype_skip_layers="[]",kv_cache_layout="None",kv_cache_max_concurrency="1.0155847068056958",kv_cache_memory_bytes="4900000000",kv_cache_size_tokens="1064917",kv_offloading_backend="native",kv_offloading_size="None",kv_sharing_fast_prefill="False",mamba_block_size="None",mamba_cache_dtype="auto",mamba_cache_mode="none",mamba_page_size_padded="None",mamba_ssm_cache_dtype="auto",num_cpu_blocks="None",num_gpu_blocks="9058",num_gpu_blocks_override="None",prefix_cache_retention_interval="0",prefix_caching_hash_algo="sha256",prefix_match_unit="None",replayssm_buffer_len="16",simple_cpu_offload_num_blocks="None",skip_page_size_padded="None",sliding_window="128",swa_bounded_replay="True",use_kda_recoverssm="False",use_replayssm="False",user_specified_block_size="True"} 1.0
+--- Prefill 192.168.190.15:10002/metrics (prefix/kv/req) ---
+# HELP vllm:mooncake_xfer_time_seconds Histogram of Mooncake KV cache D2D transfer duration.
+# TYPE vllm:mooncake_xfer_time_seconds histogram
+vllm:mooncake_xfer_time_seconds_bucket{engine="1",le="0.005",model_name="dsv41"} 0.0
+vllm:mooncake_xfer_time_seconds_bucket{engine="1",le="0.01",model_name="dsv41"} 0.0
+vllm:mooncake_xfer_time_seconds_bucket{engine="1",le="0.025",model_name="dsv41"} 0.0
+vllm:mooncake_xfer_time_seconds_bucket{engine="1",le="0.05",model_name="dsv41"} 0.0
+vllm:mooncake_xfer_time_seconds_bucket{engine="1",le="0.075",model_name="dsv41"} 0.0
+vllm:mooncake_xfer_time_seconds_bucket{engine="1",le="0.1",model_name="dsv41"} 0.0
+vllm:mooncake_xfer_time_seconds_bucket{engine="1",le="0.2",model_name="dsv41"} 0.0
+vllm:mooncake_xfer_time_seconds_bucket{engine="1",le="0.3",model_name="dsv41"} 0.0
+vllm:mooncake_xfer_time_seconds_bucket{engine="1",le="0.5",model_name="dsv41"} 0.0
+vllm:mooncake_xfer_time_seconds_bucket{engine="1",le="0.75",model_name="dsv41"} 0.0
+vllm:mooncake_xfer_time_seconds_bucket{engine="1",le="1.0",model_name="dsv41"} 0.0
+vllm:mooncake_xfer_time_seconds_bucket{engine="1",le="5.0",model_name="dsv41"} 0.0
+vllm:mooncake_xfer_time_seconds_bucket{engine="1",le="+Inf",model_name="dsv41"} 0.0
+vllm:mooncake_xfer_time_seconds_count{engine="1",model_name="dsv41"} 0.0
+vllm:mooncake_xfer_time_seconds_sum{engine="1",model_name="dsv41"} 0.0
+# HELP vllm:mooncake_xfer_time_seconds_created Histogram of Mooncake KV cache D2D transfer duration.
+# TYPE vllm:mooncake_xfer_time_seconds_created gauge
+vllm:mooncake_xfer_time_seconds_created{engine="1",model_name="dsv41"} 1.7985579833030102e+09
+# HELP vllm:mooncake_bytes_transferred Histogram of bytes transferred per Mooncake KV cache D2D transfer.
+# TYPE vllm:mooncake_bytes_transferred histogram
+vllm:mooncake_bytes_transferred_bucket{engine="1",le="2048.0",model_name="dsv41"} 0.0
+vllm:mooncake_bytes_transferred_bucket{engine="1",le="8192.0",model_name="dsv41"} 0.0
+vllm:mooncake_bytes_transferred_bucket{engine="1",le="32768.0",model_name="dsv41"} 0.0
+vllm:mooncake_bytes_transferred_bucket{engine="1",le="131072.0",model_name="dsv41"} 0.0
+vllm:mooncake_bytes_transferred_bucket{engine="1",le="524288.0",model_name="dsv41"} 0.0
+vllm:mooncake_bytes_transferred_bucket{engine="1",le="2.097152e+06",model_name="dsv41"} 0.0
+vllm:mooncake_bytes_transferred_bucket{engine="1",le="8.388608e+06",model_name="dsv41"} 0.0
+vllm:mooncake_bytes_transferred_bucket{engine="1",le="3.3554432e+07",model_name="dsv41"} 0.0
+vllm:mooncake_bytes_transferred_bucket{engine="1",le="1.34217728e+08",model_name="dsv41"} 0.0
+vllm:mooncake_bytes_transferred_bucket{engine="1",le="5.36870912e+08",model_name="dsv41"} 0.0
+vllm:mooncake_bytes_transferred_bucket{engine="1",le="2.147483648e+09",model_name="dsv41"} 0.0
+vllm:mooncake_bytes_transferred_bucket{engine="1",le="8.589934592e+09",model_name="dsv41"} 0.0
+vllm:mooncake_bytes_transferred_bucket{engine="1",le="+Inf",model_name="dsv41"} 0.0
+vllm:mooncake_bytes_transferred_count{engine="1",model_name="dsv41"} 0.0
+vllm:mooncake_bytes_transferred_sum{engine="1",model_name="dsv41"} 0.0
+# HELP vllm:mooncake_bytes_transferred_created Histogram of bytes transferred per Mooncake KV cache D2D transfer.
+# TYPE vllm:mooncake_bytes_transferred_created gauge
+vllm:mooncake_bytes_transferred_created{engine="1",model_name="dsv41"} 1.7985579833031201e+09
+# HELP vllm:mooncake_num_failed_transfers_total Number of failed Mooncake KV cache D2D transfers.
+# TYPE vllm:mooncake_num_failed_transfers_total counter
+vllm:mooncake_num_failed_transfers_total{engine="1",model_name="dsv41"} 0.0
+# HELP vllm:mooncake_num_failed_transfers_created Number of failed Mooncake KV cache D2D transfers.
+# TYPE vllm:mooncake_num_failed_transfers_created gauge
+vllm:mooncake_num_failed_transfers_created{engine="1",model_name="dsv41"} 1.7985579833032136e+09
+# HELP vllm:ascend_store_delayed_release_requests Number of finished requests whose KV cache block release is delayed by an asynchronous AscendStore save.
+# TYPE vllm:ascend_store_delayed_release_requests gauge
+vllm:ascend_store_delayed_release_requests{engine="1",model_name="dsv41"} 0.0
+# HELP vllm:ascend_store_delayed_release_blocks Number of KV cache block references retained for finished requests while asynchronous AscendStore saves complete.
+# TYPE vllm:ascend_store_delayed_release_blocks gauge
+vllm:ascend_store_delayed_release_blocks{engine="1",model_name="dsv41"} 0.0
+# HELP vllm:ascend_store_load_get_duration_seconds Histogram of per-worker non-layerwise AscendStore Backend.get duration.
+# TYPE vllm:ascend_store_load_get_duration_seconds histogram
+vllm:ascend_store_load_get_duration_seconds_bucket{engine="1",le="0.001",model_name="dsv41"} 0.0
+vllm:ascend_store_load_get_duration_seconds_bucket{engine="1",le="0.005",model_name="dsv41"} 0.0
+vllm:ascend_store_load_get_duration_seconds_bucket{engine="1",le="0.01",model_name="dsv41"} 0.0
+vllm:ascend_store_load_get_duration_seconds_bucket{engine="1",le="0.05",model_name="dsv41"} 0.0
+vllm:ascend_store_load_get_duration_seconds_bucket{engine="1",le="0.1",model_name="dsv41"} 0.0
+vllm:ascend_store_load_get_duration_seconds_bucket{engine="1",le="0.2",model_name="dsv41"} 0.0
+vllm:ascend_store_load_get_duration_seconds_bucket{engine="1",le="0.3",model_name="dsv41"} 0.0
+vllm:ascend_store_load_get_duration_seconds_bucket{engine="1",le="0.4",model_name="dsv41"} 0.0
+vllm:ascend_store_load_get_duration_seconds_bucket{engine="1",le="0.5",model_name="dsv41"} 0.0
+vllm:ascend_store_load_get_duration_seconds_bucket{engine="1",le="0.75",model_name="dsv41"} 0.0
+vllm:ascend_store_load_get_duration_seconds_bucket{engine="1",le="1.0",model_name="dsv41"} 0.0
+vllm:ascend_store_load_get_duration_seconds_bucket{engine="1",le="1.5",model_name="dsv41"} 0.0
+vllm:ascend_store_load_get_duration_seconds_bucket{engine="1",le="2.0",model_name="dsv41"} 0.0
+vllm:ascend_store_load_get_duration_seconds_bucket{engine="1",le="3.0",model_name="dsv41"} 0.0
+vllm:ascend_store_load_get_duration_seconds_bucket{engine="1",le="4.0",model_name="dsv41"} 0.0
+vllm:ascend_store_load_get_duration_seconds_bucket{engine="1",le="+Inf",model_name="dsv41"} 0.0
+vllm:ascend_store_load_get_duration_seconds_count{engine="1",model_name="dsv41"} 0.0
+vllm:ascend_store_load_get_duration_seconds_sum{engine="1",model_name="dsv41"} 0.0
+# HELP vllm:ascend_store_load_get_duration_seconds_created Histogram of per-worker non-layerwise AscendStore Backend.get duration.
+# TYPE vllm:ascend_store_load_get_duration_seconds_created gauge
+vllm:ascend_store_load_get_duration_seconds_created{engine="1",model_name="dsv41"} 1.7985579833033502e+09
+# HELP vllm:ascend_store_load_get_keys_total Number of keys passed to completed AscendStore Backend.get calls.
+# TYPE vllm:ascend_store_load_get_keys_total counter
+vllm:ascend_store_load_get_keys_total{engine="1",model_name="dsv41"} 0.0
+# HELP vllm:ascend_store_load_get_keys_created Number of keys passed to completed AscendStore Backend.get calls.
+# TYPE vllm:ascend_store_load_get_keys_created gauge
+vllm:ascend_store_load_get_keys_created{engine="1",model_name="dsv41"} 1.7985579833034246e+09
+# HELP vllm:num_requests_running Number of requests in model execution batches.
+# TYPE vllm:num_requests_running gauge
+vllm:num_requests_running{engine="1",model_name="dsv41"} 0.0
+# HELP vllm:num_requests_waiting Number of requests waiting to be processed.
+# TYPE vllm:num_requests_waiting gauge
+vllm:num_requests_waiting{engine="1",model_name="dsv41"} 0.0
+# HELP vllm:num_requests_waiting_by_reason Number of waiting requests by reason. Reason labels: 'capacity' = waiting for scheduling capacity; 'deferred' = deferred by transient constraints (LoRA budget, KV transfer, blocked status). Sum of all reasons equals vllm:num_requests_waiting.
+# TYPE vllm:num_requests_waiting_by_reason gauge
+vllm:num_requests_waiting_by_reason{engine="1",model_name="dsv41",reason="capacity"} 0.0
+vllm:num_requests_waiting_by_reason{engine="1",model_name="dsv41",reason="deferred"} 0.0
+# HELP vllm:kv_cache_usage_perc KV-cache usage. 1 means 100 percent usage.
+# TYPE vllm:kv_cache_usage_perc gauge
+vllm:kv_cache_usage_perc{engine="1",model_name="dsv41"} 0.0
+# HELP vllm:prefix_cache_queries_total Prefix cache queries, in terms of number of queried tokens.
+# TYPE vllm:prefix_cache_queries_total counter
+vllm:prefix_cache_queries_total{engine="1",model_name="dsv41"} 0.0
+# HELP vllm:prefix_cache_queries_created Prefix cache queries, in terms of number of queried tokens.
+# TYPE vllm:prefix_cache_queries_created gauge
+vllm:prefix_cache_queries_created{engine="1",model_name="dsv41"} 1.7985579833040712e+09
+# HELP vllm:prefix_cache_hits_total Prefix cache hits, in terms of number of cached tokens.
+# TYPE vllm:prefix_cache_hits_total counter
+vllm:prefix_cache_hits_total{engine="1",model_name="dsv41"} 0.0
+# HELP vllm:prefix_cache_hits_created Prefix cache hits, in terms of number of cached tokens.
+# TYPE vllm:prefix_cache_hits_created gauge
+vllm:prefix_cache_hits_created{engine="1",model_name="dsv41"} 1.798557983304103e+09
+# HELP vllm:external_prefix_cache_queries_total External prefix cache queries from KV connector cross-instance cache sharing, in terms of number of queried tokens.
+# TYPE vllm:external_prefix_cache_queries_total counter
+vllm:external_prefix_cache_queries_total{engine="1",model_name="dsv41"} 0.0
+# HELP vllm:external_prefix_cache_queries_created External prefix cache queries from KV connector cross-instance cache sharing, in terms of number of queried tokens.
+# TYPE vllm:external_prefix_cache_queries_created gauge
+vllm:external_prefix_cache_queries_created{engine="1",model_name="dsv41"} 1.798557983304132e+09
+# HELP vllm:external_prefix_cache_hits_total External prefix cache hits from KV connector cross-instance cache sharing, in terms of number of cached tokens.
+# TYPE vllm:external_prefix_cache_hits_total counter
+vllm:external_prefix_cache_hits_total{engine="1",model_name="dsv41"} 0.0
+# HELP vllm:external_prefix_cache_hits_created External prefix cache hits from KV connector cross-instance cache sharing, in terms of number of cached tokens.
+# TYPE vllm:external_prefix_cache_hits_created gauge
+vllm:external_prefix_cache_hits_created{engine="1",model_name="dsv41"} 1.79855798330416e+09
+# HELP vllm:prompt_tokens_cached_by_source_total Prefix-cache hit tokens by the cache tier that supplied them: device (local HBM), host (offloaded to DRAM), disk, p2p (transferred from another vLLM instance) or external_unspecified. Counted at admission; sums to vllm:prefix_cache_hits + vllm:external_prefix_cache_hits.
+# HELP vllm:prompt_tokens_cached_by_source_created Prefix-cache hit tokens by the cache tier that supplied them: device (local HBM), host (offloaded to DRAM), disk, p2p (transferred from another vLLM instance) or external_unspecified. Counted at admission; sums to vllm:prefix_cache_hits + vllm:external_prefix_cache_hits.
+# HELP vllm:time_to_first_token_seconds Histogram of time to first token in seconds.
+# TYPE vllm:time_to_first_token_seconds histogram
+vllm:time_to_first_token_seconds_bucket{engine="1",le="0.001",model_name="dsv41"} 0.0
+vllm:time_to_first_token_seconds_bucket{engine="1",le="0.005",model_name="dsv41"} 0.0
+vllm:time_to_first_token_seconds_bucket{engine="1",le="0.01",model_name="dsv41"} 0.0
+vllm:time_to_first_token_seconds_bucket{engine="1",le="0.02",model_name="dsv41"} 0.0
+vllm:time_to_first_token_seconds_bucket{engine="1",le="0.04",model_name="dsv41"} 0.0
+vllm:time_to_first_token_seconds_bucket{engine="1",le="0.06",model_name="dsv41"} 0.0
+vllm:time_to_first_token_seconds_bucket{engine="1",le="0.08",model_name="dsv41"} 0.0
+vllm:time_to_first_token_seconds_bucket{engine="1",le="0.1",model_name="dsv41"} 0.0
+vllm:time_to_first_token_seconds_bucket{engine="1",le="0.25",model_name="dsv41"} 0.0
+vllm:time_to_first_token_seconds_bucket{engine="1",le="0.5",model_name="dsv41"} 0.0
+vllm:time_to_first_token_seconds_bucket{engine="1",le="0.75",model_name="dsv41"} 0.0
+vllm:time_to_first_token_seconds_bucket{engine="1",le="1.0",model_name="dsv41"} 0.0
+vllm:time_to_first_token_seconds_bucket{engine="1",le="2.5",model_name="dsv41"} 0.0
+vllm:time_to_first_token_seconds_bucket{engine="1",le="5.0",model_name="dsv41"} 0.0
+vllm:time_to_first_token_seconds_bucket{engine="1",le="7.5",model_name="dsv41"} 0.0
+vllm:time_to_first_token_seconds_bucket{engine="1",le="10.0",model_name="dsv41"} 0.0
+vllm:time_to_first_token_seconds_bucket{engine="1",le="20.0",model_name="dsv41"} 0.0
+vllm:time_to_first_token_seconds_bucket{engine="1",le="40.0",model_name="dsv41"} 0.0
+vllm:time_to_first_token_seconds_bucket{engine="1",le="80.0",model_name="dsv41"} 0.0
+vllm:time_to_first_token_seconds_bucket{engine="1",le="160.0",model_name="dsv41"} 0.0
+vllm:time_to_first_token_seconds_bucket{engine="1",le="640.0",model_name="dsv41"} 0.0
+vllm:time_to_first_token_seconds_bucket{engine="1",le="2560.0",model_name="dsv41"} 0.0
+vllm:time_to_first_token_seconds_bucket{engine="1",le="+Inf",model_name="dsv41"} 0.0
+vllm:time_to_first_token_seconds_count{engine="1",model_name="dsv41"} 0.0
+vllm:time_to_first_token_seconds_sum{engine="1",model_name="dsv41"} 0.0
+# HELP vllm:time_to_first_token_seconds_created Histogram of time to first token in seconds.
+# TYPE vllm:time_to_first_token_seconds_created gauge
+vllm:time_to_first_token_seconds_created{engine="1",model_name="dsv41"} 1.7985579833053384e+09
+# HELP vllm:e2e_request_latency_seconds Histogram of e2e request latency in seconds.
+# TYPE vllm:e2e_request_latency_seconds histogram
+vllm:e2e_request_latency_seconds_bucket{engine="1",le="0.3",model_name="dsv41"} 0.0
+vllm:e2e_request_latency_seconds_bucket{engine="1",le="0.5",model_name="dsv41"} 0.0
+vllm:e2e_request_latency_seconds_bucket{engine="1",le="0.8",model_name="dsv41"} 0.0
+vllm:e2e_request_latency_seconds_bucket{engine="1",le="1.0",model_name="dsv41"} 0.0
+vllm:e2e_request_latency_seconds_bucket{engine="1",le="1.5",model_name="dsv41"} 0.0
+vllm:e2e_request_latency_seconds_bucket{engine="1",le="2.0",model_name="dsv41"} 0.0
+vllm:e2e_request_latency_seconds_bucket{engine="1",le="2.5",model_name="dsv41"} 0.0
+vllm:e2e_request_latency_seconds_bucket{engine="1",le="5.0",model_name="dsv41"} 0.0
+vllm:e2e_request_latency_seconds_bucket{engine="1",le="10.0",model_name="dsv41"} 0.0
+vllm:e2e_request_latency_seconds_bucket{engine="1",le="15.0",model_name="dsv41"} 0.0
+vllm:e2e_request_latency_seconds_bucket{engine="1",le="20.0",model_name="dsv41"} 0.0
+vllm:e2e_request_latency_seconds_bucket{engine="1",le="30.0",model_name="dsv41"} 0.0
+vllm:e2e_request_latency_seconds_bucket{engine="1",le="40.0",model_name="dsv41"} 0.0
+vllm:e2e_request_latency_seconds_bucket{engine="1",le="50.0",model_name="dsv41"} 0.0
+vllm:e2e_request_latency_seconds_bucket{engine="1",le="60.0",model_name="dsv41"} 0.0
+vllm:e2e_request_latency_seconds_bucket{engine="1",le="120.0",model_name="dsv41"} 0.0
+vllm:e2e_request_latency_seconds_bucket{engine="1",le="240.0",model_name="dsv41"} 0.0
+vllm:e2e_request_latency_seconds_bucket{engine="1",le="480.0",model_name="dsv41"} 0.0
+vllm:e2e_request_latency_seconds_bucket{engine="1",le="960.0",model_name="dsv41"} 0.0
+vllm:e2e_request_latency_seconds_bucket{engine="1",le="1920.0",model_name="dsv41"} 0.0
+vllm:e2e_request_latency_seconds_bucket{engine="1",le="7680.0",model_name="dsv41"} 0.0
+vllm:e2e_request_latency_seconds_bucket{engine="1",le="+Inf",model_name="dsv41"} 0.0
+vllm:e2e_request_latency_seconds_count{engine="1",model_name="dsv41"} 0.0
+vllm:e2e_request_latency_seconds_sum{engine="1",model_name="dsv41"} 0.0
+# HELP vllm:e2e_request_latency_seconds_created Histogram of e2e request latency in seconds.
+# TYPE vllm:e2e_request_latency_seconds_created gauge
+vllm:e2e_request_latency_seconds_created{engine="1",model_name="dsv41"} 1.798557983305653e+09
+vllm:cache_config_info{_block_size_resolved="True",_extensible_kv_cache_resolved="True",block_size="128",cache_dtype="auto",cache_hit_alignment_tokens="None",effective_attention_block_size="128",enable_extensible_kv_cache="False",enable_mamba_shared_prefix_checkpoint="False",enable_prefix_caching="True",engine="1",gpu_memory_utilization="0.97",hash_block_size="None",is_attention_free="False",kv_cache_dtype_skip_layers="[]",kv_cache_layout="None",kv_cache_max_concurrency="1.0155847068056958",kv_cache_memory_bytes="4900000000",kv_cache_size_tokens="1064917",kv_offloading_backend="native",kv_offloading_size="None",kv_sharing_fast_prefill="False",mamba_block_size="None",mamba_cache_dtype="auto",mamba_cache_mode="none",mamba_page_size_padded="None",mamba_ssm_cache_dtype="auto",num_cpu_blocks="None",num_gpu_blocks="9058",num_gpu_blocks_override="None",prefix_cache_retention_interval="0",prefix_caching_hash_algo="sha256",prefix_match_unit="None",replayssm_buffer_len="16",simple_cpu_offload_num_blocks="None",skip_page_size_padded="None",sliding_window="128",swa_bounded_replay="True",use_kda_recoverssm="False",use_replayssm="False",user_specified_block_size="True"} 1.0
+--- Coordinator Obs http://179.170.2.2:31317/metrics (render/kv/req) ---
+# HELP vllm:mooncake_xfer_time_seconds Histogram of Mooncake KV cache D2D transfer duration.
+# HELP vllm:mooncake_bytes_transferred Histogram of bytes transferred per Mooncake KV cache D2D transfer.
+# HELP vllm:mooncake_num_failed_transfers_total Number of failed Mooncake KV cache D2D transfers.
+# HELP vllm:ascend_store_delayed_release_requests Number of finished requests whose KV cache block release is delayed by an asynchronous AscendStore save.
+# TYPE vllm:ascend_store_delayed_release_requests gauge
+vllm:ascend_store_delayed_release_requests{model_name="dsv41"} 0.0
+# HELP vllm:ascend_store_delayed_release_blocks Number of KV cache block references retained for finished requests while asynchronous AscendStore saves complete.
+# HELP vllm:num_requests_running Number of requests in model execution batches.
+# TYPE vllm:num_requests_running gauge
+vllm:num_requests_running{model_name="dsv41"} 0.0
+# HELP vllm:num_requests_waiting Number of requests waiting to be processed.
+# TYPE vllm:num_requests_waiting gauge
+vllm:num_requests_waiting{model_name="dsv41"} 0.0
+# HELP vllm:num_requests_waiting_by_reason Number of waiting requests by reason. Reason labels: 'capacity' = waiting for scheduling capacity; 'deferred' = deferred by transient constraints (LoRA budget, KV transfer, blocked status). Sum of all reasons equals vllm:num_requests_waiting.
+# TYPE vllm:num_requests_waiting_by_reason gauge
+vllm:num_requests_waiting_by_reason{model_name="dsv41",reason="capacity"} 0.0
+vllm:num_requests_waiting_by_reason{model_name="dsv41",reason="deferred"} 0.0
+# HELP vllm:kv_cache_usage_perc KV-cache usage. 1 means 100 percent usage.
+# TYPE vllm:kv_cache_usage_perc gauge
+vllm:kv_cache_usage_perc{model_name="dsv41"} 0.0
+# HELP vllm:prefix_cache_queries_total Prefix cache queries, in terms of number of queried tokens.
+# TYPE vllm:prefix_cache_queries_total counter
+vllm:prefix_cache_queries_total{model_name="dsv41"} 37.0
+# HELP vllm:prefix_cache_hits_total Prefix cache hits, in terms of number of cached tokens.
+# TYPE vllm:prefix_cache_hits_total counter
+vllm:prefix_cache_hits_total{model_name="dsv41"} 0.0
+# HELP vllm:external_prefix_cache_queries_total External prefix cache queries from KV connector cross-instance cache sharing, in terms of number of queried tokens.
+# TYPE vllm:external_prefix_cache_queries_total counter
+vllm:external_prefix_cache_queries_total{model_name="dsv41"} 75.0
+# HELP vllm:external_prefix_cache_hits_total External prefix cache hits from KV connector cross-instance cache sharing, in terms of number of cached tokens.
+# TYPE vllm:external_prefix_cache_hits_total counter
+vllm:external_prefix_cache_hits_total{model_name="dsv41"} 37.0
+vllm:prompt_tokens_by_source_total{model_name="dsv41",source="external_kv_transfer"} 0.0
+# HELP vllm:prompt_tokens_cached_by_source_total Prefix-cache hit tokens by the cache tier that supplied them: device (local HBM), host (offloaded to DRAM), disk, p2p (transferred from another vLLM instance) or external_unspecified. Counted at admission; sums to vllm:prefix_cache_hits + vllm:external_prefix_cache_hits.
+# HELP vllm:request_success_total Count of successfully processed requests.
+# TYPE vllm:request_success_total counter
+vllm:request_success_total{finished_reason="stop",model_name="dsv41"} 0.0
+vllm:request_success_total{finished_reason="length",model_name="dsv41"} 1.0
+vllm:request_success_total{finished_reason="abort",model_name="dsv41"} 0.0
+vllm:request_success_total{finished_reason="error",model_name="dsv41"} 0.0
+vllm:request_success_total{finished_reason="repetition",model_name="dsv41"} 0.0
+# HELP vllm:request_prompt_tokens Number of prefill tokens processed.
+# TYPE vllm:request_prompt_tokens histogram
+vllm:request_prompt_tokens_bucket{le="1.0",model_name="dsv41"} 0.0
+vllm:request_prompt_tokens_bucket{le="2.0",model_name="dsv41"} 0.0
+vllm:request_prompt_tokens_bucket{le="5.0",model_name="dsv41"} 0.0
+vllm:request_prompt_tokens_bucket{le="10.0",model_name="dsv41"} 0.0
+vllm:request_prompt_tokens_bucket{le="20.0",model_name="dsv41"} 0.0
+vllm:request_prompt_tokens_bucket{le="50.0",model_name="dsv41"} 1.0
+vllm:request_prompt_tokens_bucket{le="100.0",model_name="dsv41"} 1.0
+vllm:request_prompt_tokens_bucket{le="200.0",model_name="dsv41"} 1.0
+vllm:request_prompt_tokens_bucket{le="500.0",model_name="dsv41"} 1.0
+vllm:request_prompt_tokens_bucket{le="1000.0",model_name="dsv41"} 1.0
+vllm:request_prompt_tokens_bucket{le="2000.0",model_name="dsv41"} 1.0
+vllm:request_prompt_tokens_bucket{le="5000.0",model_name="dsv41"} 1.0
+vllm:request_prompt_tokens_bucket{le="10000.0",model_name="dsv41"} 1.0
+vllm:request_prompt_tokens_bucket{le="20000.0",model_name="dsv41"} 1.0
+vllm:request_prompt_tokens_bucket{le="50000.0",model_name="dsv41"} 1.0
+vllm:request_prompt_tokens_bucket{le="100000.0",model_name="dsv41"} 1.0
+vllm:request_prompt_tokens_bucket{le="200000.0",model_name="dsv41"} 1.0
+vllm:request_prompt_tokens_bucket{le="500000.0",model_name="dsv41"} 1.0
+vllm:request_prompt_tokens_bucket{le="1e+06",model_name="dsv41"} 1.0
+vllm:request_prompt_tokens_bucket{le="+Inf",model_name="dsv41"} 1.0
+vllm:request_prompt_tokens_count{model_name="dsv41"} 1.0
+vllm:request_prompt_tokens_sum{model_name="dsv41"} 38.0
+# HELP vllm:request_generation_tokens Number of generation tokens processed.
+# TYPE vllm:request_generation_tokens histogram
+vllm:request_generation_tokens_bucket{le="1.0",model_name="dsv41"} 1.0
+vllm:request_generation_tokens_bucket{le="2.0",model_name="dsv41"} 1.0
+vllm:request_generation_tokens_bucket{le="5.0",model_name="dsv41"} 1.0
+vllm:request_generation_tokens_bucket{le="10.0",model_name="dsv41"} 1.0
+vllm:request_generation_tokens_bucket{le="20.0",model_name="dsv41"} 1.0
+vllm:request_generation_tokens_bucket{le="50.0",model_name="dsv41"} 1.0
+vllm:request_generation_tokens_bucket{le="100.0",model_name="dsv41"} 1.0
+vllm:request_generation_tokens_bucket{le="200.0",model_name="dsv41"} 1.0
+vllm:request_generation_tokens_bucket{le="500.0",model_name="dsv41"} 1.0
+vllm:request_generation_tokens_bucket{le="1000.0",model_name="dsv41"} 1.0
+vllm:request_generation_tokens_bucket{le="2000.0",model_name="dsv41"} 1.0
+vllm:request_generation_tokens_bucket{le="5000.0",model_name="dsv41"} 1.0
+vllm:request_generation_tokens_bucket{le="10000.0",model_name="dsv41"} 1.0
+vllm:request_generation_tokens_bucket{le="20000.0",model_name="dsv41"} 1.0
+vllm:request_generation_tokens_bucket{le="50000.0",model_name="dsv41"} 1.0
+vllm:request_generation_tokens_bucket{le="100000.0",model_name="dsv41"} 1.0
+vllm:request_generation_tokens_bucket{le="200000.0",model_name="dsv41"} 1.0
+vllm:request_generation_tokens_bucket{le="500000.0",model_name="dsv41"} 1.0
+vllm:request_generation_tokens_bucket{le="1e+06",model_name="dsv41"} 1.0
+vllm:request_generation_tokens_bucket{le="+Inf",model_name="dsv41"} 1.0
+vllm:request_generation_tokens_count{model_name="dsv41"} 1.0
+vllm:request_generation_tokens_sum{model_name="dsv41"} 1.0
+# HELP vllm:request_max_num_generation_tokens Histogram of maximum number of requested generation tokens.
+# TYPE vllm:request_max_num_generation_tokens histogram
+vllm:request_max_num_generation_tokens_bucket{le="1.0",model_name="dsv41"} 1.0
+vllm:request_max_num_generation_tokens_bucket{le="2.0",model_name="dsv41"} 1.0
+vllm:request_max_num_generation_tokens_bucket{le="5.0",model_name="dsv41"} 1.0
+vllm:request_max_num_generation_tokens_bucket{le="10.0",model_name="dsv41"} 1.0
+vllm:request_max_num_generation_tokens_bucket{le="20.0",model_name="dsv41"} 1.0
+vllm:request_max_num_generation_tokens_bucket{le="50.0",model_name="dsv41"} 1.0
+vllm:request_max_num_generation_tokens_bucket{le="100.0",model_name="dsv41"} 1.0
+vllm:request_max_num_generation_tokens_bucket{le="200.0",model_name="dsv41"} 1.0
+vllm:request_max_num_generation_tokens_bucket{le="500.0",model_name="dsv41"} 1.0
+vllm:request_max_num_generation_tokens_bucket{le="1000.0",model_name="dsv41"} 1.0
+vllm:request_max_num_generation_tokens_bucket{le="2000.0",model_name="dsv41"} 1.0
+vllm:request_max_num_generation_tokens_bucket{le="5000.0",model_name="dsv41"} 1.0
+vllm:request_max_num_generation_tokens_bucket{le="10000.0",model_name="dsv41"} 1.0
+vllm:request_max_num_generation_tokens_bucket{le="20000.0",model_name="dsv41"} 1.0
+vllm:request_max_num_generation_tokens_bucket{le="50000.0",model_name="dsv41"} 1.0
+vllm:request_max_num_generation_tokens_bucket{le="100000.0",model_name="dsv41"} 1.0
+vllm:request_max_num_generation_tokens_bucket{le="200000.0",model_name="dsv41"} 1.0
+vllm:request_max_num_generation_tokens_bucket{le="500000.0",model_name="dsv41"} 1.0
+vllm:request_max_num_generation_tokens_bucket{le="1e+06",model_name="dsv41"} 1.0
+vllm:request_max_num_generation_tokens_bucket{le="+Inf",model_name="dsv41"} 1.0
+vllm:request_max_num_generation_tokens_count{model_name="dsv41"} 1.0
+vllm:request_max_num_generation_tokens_sum{model_name="dsv41"} 1.0
+# HELP vllm:request_params_n Histogram of the n request parameter.
+# TYPE vllm:request_params_n histogram
+vllm:request_params_n_bucket{le="1.0",model_name="dsv41"} 1.0
+vllm:request_params_n_bucket{le="2.0",model_name="dsv41"} 1.0
+vllm:request_params_n_bucket{le="5.0",model_name="dsv41"} 1.0
+vllm:request_params_n_bucket{le="10.0",model_name="dsv41"} 1.0
+vllm:request_params_n_bucket{le="20.0",model_name="dsv41"} 1.0

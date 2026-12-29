@@ -1,0 +1,20 @@
+NAME                                            READY   STATUS    RESTARTS   AGE   IP               NODE      NOMINATED NODE   READINESS GATES
+pod/mindie-motor-controller-569cd6c4c4-97kmq    1/1     Running   0          82m   192.168.184.61   node-02   <none>           <none>
+pod/mindie-motor-coordinator-64bcd94f6f-djv8q   2/2     Running   0          82m   192.168.184.4    node-02   <none>           <none>
+pod/mindie-motor-kv-store-ff8dc65cd-4wnsb       1/1     Running   0          82m   192.168.184.56   node-02   <none>           <none>
+pod/vllm-d0-dc9c44bcd-frddl                     1/1     Running   0          82m   192.168.184.5    node-02   <none>           <none>
+pod/vllm-p0-76ccf969d5-rgnwj                    1/1     Running   0          82m   192.168.190.15   node-01   <none>           <none>
+
+NAME                                                    TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)                                  AGE   SELECTOR
+service/mindie-motor-controller-observability-service   NodePort    10.100.166.25    <none>        1027:31327/TCP                           82m   app=mindie-motor-controller
+service/mindie-motor-controller-service                 ClusterIP   10.108.215.219   <none>        1026/TCP                                 82m   app=mindie-motor-controller
+service/mindie-motor-coordinator-infer                  NodePort    10.107.84.102    <none>        1025:31315/TCP                           82m   app=mindie-motor-coordinator
+service/mindie-motor-coordinator-mgmt                   ClusterIP   10.107.198.146   <none>        1026/TCP                                 82m   app=mindie-motor-coordinator
+service/mindie-motor-coordinator-obs                    NodePort    10.111.161.181   <none>        1027:31317/TCP                           82m   app=mindie-motor-coordinator
+service/mindie-motor-kvs-master                         ClusterIP   10.109.183.241   <none>        50088/TCP,50089/TCP,50090/TCP,5557/TCP   82m   app=mindie-motor-kv-store
+
+NAME                                       DATA   AGE
+configmap/job-summary-vllm-d0-dc9c44bcd    10     82m
+configmap/job-summary-vllm-p0-76ccf969d5   10     82m
+configmap/kube-root-ca.crt                 1      82m
+configmap/motor-config                     26     82m

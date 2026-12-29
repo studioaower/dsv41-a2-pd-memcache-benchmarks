@@ -1,0 +1,214 @@
+Current node role: ROLE=controller
+(MainProcess pid=19) INFO 12-29 16:38:58 [common.logger][logger.py:0] Internal logs of pod will be saved to /root/ascend/log/dsv41/dsv41-034rc-1229_20261230003836/motor-control/controller, will mounted to host /root/ascend/log
+(MainProcess pid=19) INFO 12-29 16:38:59 [config][config_utils.py:578] Loading configuration file: /usr/local/Ascend/Motor/conf/user_config.json
+(MainProcess pid=19) INFO 12-29 16:38:59 [config][config_utils.py:580] Successfully loaded configuration file: /usr/local/Ascend/Motor/conf/user_config.json
+(MainProcess pid=19) INFO 12-29 16:38:59 [config][config_utils.py:592] Configuration loading completed
+(MainProcess pid=19) INFO 12-29 16:38:59 [config][config_utils.py:578] Loading configuration file: /usr/local/Ascend/Motor/conf/user_config.json
+(MainProcess pid=19) INFO 12-29 16:38:59 [config][config_utils.py:580] Successfully loaded configuration file: /usr/local/Ascend/Motor/conf/user_config.json
+(MainProcess pid=19) INFO 12-29 16:38:59 [config][config_utils.py:592] Configuration loading completed
+(MainProcess pid=19) INFO 12-29 16:38:59 [config][coordinator.py:847] Using encryption algorithm: PBKDF2_SHA256
+(MainProcess pid=19) WARNING 12-29 16:38:59 [config][coordinator.py:1489] Automatically disabled scheduler_config.enable_pd_separation_fallback_to_hybrid: incompatible engine features (decode recompute_scheduler_enable=true). PD separation without a usable P/D pair will return 503.
+(MainProcess pid=19) INFO 12-29 16:38:59 [config][config_utils.py:578] Loading configuration file: /usr/local/Ascend/Motor/conf/user_config.json
+(MainProcess pid=19) INFO 12-29 16:38:59 [config][config_utils.py:580] Successfully loaded configuration file: /usr/local/Ascend/Motor/conf/user_config.json
+(MainProcess pid=19) INFO 12-29 16:38:59 [config][config_utils.py:592] Configuration loading completed
+[controller.sh] Patched NodeManagerApiClient.send_start_command timeout=60s
+(MainProcess pid=28) INFO 12-29 16:39:00 [common.logger][logger.py:0] Internal logs of pod will be saved to /root/ascend/log/dsv41/dsv41-034rc-1229_20261230003836/motor-control/controller, will mounted to host /root/ascend/log
+(MainProcess pid=28) INFO 12-29 16:39:00 [config][config_utils.py:578] Loading configuration file: /usr/local/Ascend/Motor/conf/user_config.json
+(MainProcess pid=28) INFO 12-29 16:39:00 [config][config_utils.py:580] Successfully loaded configuration file: /usr/local/Ascend/Motor/conf/user_config.json
+(MainProcess pid=28) INFO 12-29 16:39:00 [config][config_utils.py:592] Configuration loading completed
+(MainProcess pid=28) INFO 12-29 16:39:00 [config][config_utils.py:578] Loading configuration file: /usr/local/Ascend/Motor/conf/user_config.json
+(MainProcess pid=28) INFO 12-29 16:39:00 [config][config_utils.py:580] Successfully loaded configuration file: /usr/local/Ascend/Motor/conf/user_config.json
+(MainProcess pid=28) INFO 12-29 16:39:00 [config][config_utils.py:592] Configuration loading completed
+(MainProcess pid=28) INFO 12-29 16:39:00 [config][coordinator.py:847] Using encryption algorithm: PBKDF2_SHA256
+(MainProcess pid=28) WARNING 12-29 16:39:00 [config][coordinator.py:1489] Automatically disabled scheduler_config.enable_pd_separation_fallback_to_hybrid: incompatible engine features (decode recompute_scheduler_enable=true). PD separation without a usable P/D pair will return 503.
+(MainProcess pid=28) INFO 12-29 16:39:00 [config][config_utils.py:578] Loading configuration file: /usr/local/Ascend/Motor/conf/user_config.json
+(MainProcess pid=28) INFO 12-29 16:39:00 [config][config_utils.py:580] Successfully loaded configuration file: /usr/local/Ascend/Motor/conf/user_config.json
+(MainProcess pid=28) INFO 12-29 16:39:00 [config][config_utils.py:592] Configuration loading completed
+(MainProcess pid=28) INFO 12-29 16:39:01 [config][config_utils.py:578] Loading configuration file: /usr/local/Ascend/Motor/conf/user_config.json
+(MainProcess pid=28) INFO 12-29 16:39:01 [config][config_utils.py:580] Successfully loaded configuration file: /usr/local/Ascend/Motor/conf/user_config.json
+(MainProcess pid=28) INFO 12-29 16:39:01 [config][config_utils.py:592] Configuration loading completed
+(MainProcess pid=28) INFO 12-29 16:39:01 [common.logger][logger.py:0] Internal logs of pod will be saved to /root/ascend/log/dsv41/dsv41-034rc-1229_20261230003836/motor-control/controller, will mounted to host /root/ascend/log
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][port_allocator.py:52] [Port Matrix] ================================================================
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][port_allocator.py:53] [Port Matrix] Component     Bind Host       Port    Proto   Strategy    Purpose
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][port_allocator.py:57] [Port Matrix] ----------------------------------------------------------------
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][port_allocator.py:59] [Port Matrix] Controller    0.0.0.0         1026    TCP     strict      mgmt API (external)
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][port_allocator.py:59] [Port Matrix] Controller    0.0.0.0         1027    TCP     auto        observability API
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][port_allocator.py:69] [Port Matrix] ================================================================
+(MainProcess pid=28) INFO 12-29 16:39:01 [app][startup_banner.py:58] 
+(MainProcess pid=28) INFO 12-29 16:39:01 [app][startup_banner.py:58]    ███╗   ███╗  ██████╗  ████████╗  ██████╗  ██████╗
+(MainProcess pid=28) INFO 12-29 16:39:01 [app][startup_banner.py:58]    ████╗ ████║ ██╔═══██╗ ╚══██╔══╝ ██╔═══██╗ ██╔══██╗
+(MainProcess pid=28) INFO 12-29 16:39:01 [app][startup_banner.py:58]    ██╔████╔██║ ██║   ██║    ██║    ██║   ██║ ██████╔╝
+(MainProcess pid=28) INFO 12-29 16:39:01 [app][startup_banner.py:58]    ██║╚██╔╝██║ ██║   ██║    ██║    ██║   ██║ ██╔══██╗
+(MainProcess pid=28) INFO 12-29 16:39:01 [app][startup_banner.py:58]    ██║ ╚═╝ ██║ ╚██████╔╝    ██║    ╚██████╔╝ ██║  ██║
+(MainProcess pid=28) INFO 12-29 16:39:01 [app][startup_banner.py:58]    ╚═╝     ╚═╝  ╚═════╝     ╚═╝     ╚═════╝  ╚═╝  ╚═╝
+(MainProcess pid=28) INFO 12-29 16:39:01 [app][startup_banner.py:58]    MindIE-Motor - v3.3.0 - Controller
+(MainProcess pid=28) INFO 12-29 16:39:01 [app][startup_banner.py:58] 
+(MainProcess pid=28) INFO 12-29 16:39:01 [core][instance_assembler.py:140] InstanceAssembler initialized.
+(MainProcess pid=28) INFO 12-29 16:39:01 [core][event_pusher.py:101] EventPusher initialized.
+(MainProcess pid=28) INFO 12-29 16:39:01 [fault_tolerance][k8s_client.py:32] Loaded in-cluster Kubernetes config
+(MainProcess pid=28) INFO 12-29 16:39:01 [fault_tolerance][fault_manager.py:169] FaultManager initialized.
+(MainProcess pid=28) INFO 12-29 16:39:01 [core][instance_manager.py:156] InstanceManager initialized.
+(MainProcess pid=28) INFO 12-29 16:39:01 [api_server][controller_api.py:146] ControllerAPI initialized.
+(MainProcess pid=28) INFO 12-29 16:39:01 [controller][controller.py:82] Attaching EventPusher to instance manager
+(MainProcess pid=28) INFO 12-29 16:39:01 [controller][controller.py:82] Attaching FaultManager to instance manager
+(MainProcess pid=28) INFO 12-29 16:39:01 [controller][controller.py:84] All observers attached to instance manager
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_watcher.py:158] Started watching configuration file: /usr/local/Ascend/Motor/conf/user_config.json
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:42] Configuration file watcher started
+(MainProcess pid=28) INFO 12-29 16:39:01 [app][application.py:121] Configuration file watcher started
+(MainProcess pid=28) INFO 12-29 16:39:01 [controller][controller.py:97] Master/standby feature is disabled, running in standalone mode
+(MainProcess pid=28) INFO 12-29 16:39:01 [core][instance_assembler.py:165] InstanceAssembler started.
+(MainProcess pid=28) INFO 12-29 16:39:01 [core][event_pusher.py:119] EventPusher started.
+(MainProcess pid=28) INFO 12-29 16:39:01 [fault_tolerance][fault_manager.py:935] Fault tolerance strategy center started
+(MainProcess pid=28) INFO 12-29 16:39:01 [fault_tolerance][fault_manager.py:196] FaultManager started.
+(MainProcess pid=28) INFO 12-29 16:39:01 [core][instance_manager.py:183] InstanceManager started.
+(MainProcess pid=28) INFO 12-29 16:39:01 [api_server][controller_api.py:160] Observability API started successfully. Host: 192.168.184.12, Port: 1027
+(MainProcess pid=28) INFO 12-29 16:39:01 [api_server][controller_api.py:548] Starting Controller API server on http://192.168.184.12:1026
+(MainProcess pid=28) INFO 12-29 16:39:01 [api_server][controller_api.py:166] ControllerAPI started.
+(MainProcess pid=28) INFO 12-29 16:39:01 [api_server][controller_api.py:941] Starting observability API server on http://192.168.184.12:1027
+(MainProcess pid=28) INFO 12-29 16:39:01 [controller][controller.py:104] All modules started
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28] ================================================================================
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]                       Controller Configuration Summary
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28] ================================================================================
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]   Logging Configuration:
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]     ├─ Log Level:            INFO
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]     ├─ Log File:             /root/ascend/log
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]     └─ Log Max Line Length:  8192
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]   Network Configuration:
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]     ├─ Pod IP:              192.168.184.12
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]     ├─ Controller API:      192.168.184.12:1026
+(MainProcess pid=28) ERROR 12-29 16:39:01 [api_client][rate_limited_logger.py:96] Controller->Coordinator query_status failed. address=mindie-motor-coordinator-mgmt.dsv41-034rc-1229.svc.cluster.local:1026, error=send request http://mindie-motor-coordinator-mgmt.dsv41-034rc-1229.svc.cluster.local:1026/readiness error: HTTPConnectionPool(host='mindie-motor-coordinator-mgmt.dsv41-034rc-1229.svc.cluster.local', port=1026): Max retries exceeded with url: /readiness?status=normal (Caused by NewConnectionError("HTTPConnection(host='mindie-motor-coordinator-mgmt.dsv41-034rc-1229.svc.cluster.local', port=1026): Failed to establish a new connection: [Errno 111] Connection refused"))
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]     ├─ Controller API DNS:  mindie-motor-controller-service.dsv41-034rc-1229.svc.cluster.local:1026
+(MainProcess pid=28) INFO 12-29 16:39:01 [core][rate_limited_logger.py:96] Coordinator not yet available, waiting for first successful heartbeat.
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]     ├─ Etcd TLS:            Disabled
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]     ├─ GRPC TLS:            Disabled
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]     ├─ Management TLS:      Disabled
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]     └─ Observability TLS:   Disabled
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]   Daemon:
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]     └─ Loop Interval:        5.0 seconds
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]   Instance Management:
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]     ├─ Assemble Timeout:     600 seconds
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]     ├─ Heartbeat Timeout:    10 seconds
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]     └─ Expired Timeout:      1200 seconds
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]   High Availability:
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]     ├─ Advanced RAS:         Enabled
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]     │   ├─ Scale P2D:        Enabled
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]     │   ├─ Fast Recovery:    Disabled
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]     │   │   ├─ HBM UCE:    True
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]     │   │   ├─ Token Reinference:      True
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]     │   │   └─ No Fault Code:          True
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]     │   └─ Hardware Type:    800I_A2
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]     ├─ ETCD:
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]     │   ├─ Persistence:      Disabled
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]     │   ├─ Hosts:            etcd.default.svc.cluster.local
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]     │   ├─ Port:             2379
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]     │   └─ Timeout:          5 seconds
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]     └─ Master/Standby:       Disabled
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]         ├─ Check Interval:   5 seconds
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]         ├─ Lock TTL:         15 seconds
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]         └─ Lock Key:         /controller/master_lock
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]   Observability:
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]     ├─ Enabled:               No
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]     └─ Metrics TTL:           5 seconds
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]   Configuration:
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28]     └─ Config Path:         /usr/local/Ascend/Motor/conf/user_config.json
+(MainProcess pid=28) INFO 12-29 16:39:01 [utils][config_runtime.py:28] ================================================================================
+(MainProcess pid=28) INFO 12-29 16:39:01 [app][application.py:178] Entering daemon loop (interval=5.0s)
+INFO:     Started server process [28]
+INFO:     Started server process [28]
+INFO:     Waiting for application startup.
+(MainProcess pid=28) INFO 12-29 16:39:01 [api_server][controller_api.py:225] API server startup started
+INFO:     Waiting for application startup.
+(MainProcess pid=28) INFO 12-29 16:39:01 [api_server][controller_api.py:232] Observability API server startup started
+INFO:     Application startup complete.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://192.168.184.12:1026 (Press CTRL+C to quit)
+INFO:     Uvicorn running on http://192.168.184.12:1027 (Press CTRL+C to quit)
+(MainProcess pid=28) INFO 12-29 16:39:11 [core][event_pusher.py:381] Coordinator heartbeat established successfully.
+(MainProcess pid=28) INFO 12-29 16:39:23 [core][instance_assembler.py:355] New instance dsv41-034rc-1229-p0-17985623170459ff33bc7(id:1) created and added.
+(MainProcess pid=28) INFO 12-29 16:39:23 [resources][instance.py:376] Add node manager 192.168.190.22:1026 to instance:dsv41-034rc-1229-p0-17985623170459ff33bc7
+(MainProcess pid=28) INFO 12-29 16:39:23 [core][instance_assembler.py:1194] Building multi endpoints: 2 ports, 4 devices per endpoint, total needed: 8, available: 8
+(MainProcess pid=28) INFO 12-29 16:39:23 [resources][instance.py:450] Add endpoints for pod_ip:192.168.190.22, added endpoints number is 2, total endpoint number is 2/2
+(MainProcess pid=28) INFO 12-29 16:39:23 [core][instance_assembler.py:440] Endpoints added for instance dsv41-034rc-1229-p0-17985623170459ff33bc7 from pod 192.168.190.22.
+INFO:     192.168.190.22:56588 - "POST /controller/register HTTP/1.1" 200 OK
+(MainProcess pid=28) INFO 12-29 16:39:23 [core][instance_assembler.py:2004] Endpoint filtering completed for instance dsv41-034rc-1229-p0-17985623170459ff33bc7(id:1)
+(MainProcess pid=28) INFO 12-29 16:39:23 [resources][instance.py:512] Instance 1 has enough endpoints now, endpoint number is 2
+(MainProcess pid=28) INFO 12-29 16:39:23 [core][instance_manager.py:444] Instance dsv41-034rc-1229-p0-17985623170459ff33bc7(id:1) role:prefill added, total 1 instances
+(MainProcess pid=28) INFO 12-29 16:39:23 [fault_tolerance][fault_manager.py:293] FaultManager update instance dsv41-034rc-1229-p0-17985623170459ff33bc7 with event: ObserverEvent.INSTANCE_INITIAL.
+(MainProcess pid=28) INFO 12-29 16:39:23 [fault_tolerance][resource_manager.py:105] Added new node node-01 for instance 1 (dsv41-034rc-1229-p0-17985623170459ff33bc7)
+(MainProcess pid=28) INFO 12-29 16:39:23 [fault_tolerance][resource_manager.py:234] Added instance 1 (dsv41-034rc-1229-p0-17985623170459ff33bc7) with 1 nodes
+(MainProcess pid=28) INFO 12-29 16:39:23 [fault_tolerance][resource_manager.py:354] Creating Resource monitor for node node-01
+(MainProcess pid=28) INFO 12-29 16:39:23 [fault_tolerance][resource_monitor.py:92] Loaded in-cluster Kubernetes config for Resource monitoring
+(MainProcess pid=28) INFO 12-29 16:39:23 [fault_tolerance][resource_monitor.py:125] Starting Resource monitor for node node-01
+(MainProcess pid=28) INFO 12-29 16:39:23 [fault_tolerance][resource_monitor.py:131] Started Node monitoring for node-01
+(MainProcess pid=28) INFO 12-29 16:39:23 [fault_tolerance][resource_monitor.py:143] Started ConfigMap monitoring for kube-system/mindx-dl-deviceinfo-node-01
+(MainProcess pid=28) INFO 12-29 16:39:23 [fault_tolerance][resource_monitor.py:157] Started DPU ConfigMap monitoring for kube-system/dpuinfo-node-01
+(MainProcess pid=28) INFO 12-29 16:39:23 [fault_tolerance][resource_monitor.py:159] Resource monitor started for node node-01
+(MainProcess pid=28) INFO 12-29 16:39:23 [core][instance_assembler.py:1784] Checking D2D for role=prefill section=motor_engine_prefill_config config=/usr/local/Ascend/Motor/conf/user_config.json
+(MainProcess pid=28) INFO 12-29 16:39:23 [config][resolver.py:236] get_d2d_config: model_loader_extra_config not found in engine_config
+(MainProcess pid=28) INFO 12-29 16:39:23 [core][instance_assembler.py:1789] D2D not enabled for role prefill: model_loader_extra_config not found or invalid
+(MainProcess pid=28) INFO 12-29 16:39:23 [fault_tolerance][resource_monitor.py:536] Fault information changed, processing ConfigMap update
+(MainProcess pid=28) INFO 12-29 16:39:23 [fault_tolerance][resource_monitor.py:387] Node node-01 status changed to: NodeStatus.READY
+(MainProcess pid=28) INFO 12-29 16:39:23 [fault_tolerance][resource_manager.py:585] Updated node node-01 with 0 hardware fault infos (preserved node_reboot: False)
+(MainProcess pid=28) INFO 12-29 16:39:23 [fault_tolerance][resource_manager.py:632] Processing Node status update: node-01 -> NodeStatus.READY
+(MainProcess pid=28) INFO 12-29 16:39:23 [fault_tolerance][resource_manager.py:642] Updated node node-01 node status to NodeStatus.READY
+(MainProcess pid=28) INFO 12-29 16:39:24 [core][instance_assembler.py:355] New instance dsv41-034rc-1229-d0-1798562317081fa28a7df(id:2) created and added.
+(MainProcess pid=28) INFO 12-29 16:39:24 [resources][instance.py:376] Add node manager 192.168.184.63:1026 to instance:dsv41-034rc-1229-d0-1798562317081fa28a7df
+(MainProcess pid=28) INFO 12-29 16:39:24 [core][instance_assembler.py:1194] Building multi endpoints: 8 ports, 1 devices per endpoint, total needed: 8, available: 8
+(MainProcess pid=28) INFO 12-29 16:39:24 [resources][instance.py:450] Add endpoints for pod_ip:192.168.184.63, added endpoints number is 8, total endpoint number is 8/8
+(MainProcess pid=28) INFO 12-29 16:39:24 [core][instance_assembler.py:440] Endpoints added for instance dsv41-034rc-1229-d0-1798562317081fa28a7df from pod 192.168.184.63.
+INFO:     192.168.184.63:33728 - "POST /controller/register HTTP/1.1" 200 OK
+(MainProcess pid=28) INFO 12-29 16:39:24 [core][instance_assembler.py:1860] Instance dsv41-034rc-1229-p0-17985623170459ff33bc7 is already assembled!
+(MainProcess pid=28) INFO 12-29 16:39:24 [core][instance_assembler.py:2004] Endpoint filtering completed for instance dsv41-034rc-1229-d0-1798562317081fa28a7df(id:2)
+(MainProcess pid=28) INFO 12-29 16:39:24 [resources][instance.py:512] Instance 2 has enough endpoints now, endpoint number is 8
+(MainProcess pid=28) INFO 12-29 16:39:24 [core][instance_manager.py:444] Instance dsv41-034rc-1229-d0-1798562317081fa28a7df(id:2) role:decode added, total 2 instances
+(MainProcess pid=28) INFO 12-29 16:39:24 [fault_tolerance][fault_manager.py:293] FaultManager update instance dsv41-034rc-1229-d0-1798562317081fa28a7df with event: ObserverEvent.INSTANCE_INITIAL.
+(MainProcess pid=28) INFO 12-29 16:39:24 [fault_tolerance][resource_manager.py:105] Added new node node-02 for instance 2 (dsv41-034rc-1229-d0-1798562317081fa28a7df)
+(MainProcess pid=28) INFO 12-29 16:39:24 [fault_tolerance][resource_manager.py:234] Added instance 2 (dsv41-034rc-1229-d0-1798562317081fa28a7df) with 1 nodes
+(MainProcess pid=28) INFO 12-29 16:39:24 [fault_tolerance][resource_manager.py:354] Creating Resource monitor for node node-02
+(MainProcess pid=28) INFO 12-29 16:39:24 [fault_tolerance][resource_monitor.py:92] Loaded in-cluster Kubernetes config for Resource monitoring
+(MainProcess pid=28) INFO 12-29 16:39:24 [fault_tolerance][resource_monitor.py:125] Starting Resource monitor for node node-02
+(MainProcess pid=28) INFO 12-29 16:39:24 [fault_tolerance][resource_monitor.py:131] Started Node monitoring for node-02
+(MainProcess pid=28) INFO 12-29 16:39:24 [fault_tolerance][resource_monitor.py:143] Started ConfigMap monitoring for kube-system/mindx-dl-deviceinfo-node-02
+(MainProcess pid=28) INFO 12-29 16:39:24 [fault_tolerance][resource_monitor.py:157] Started DPU ConfigMap monitoring for kube-system/dpuinfo-node-02
+(MainProcess pid=28) INFO 12-29 16:39:24 [fault_tolerance][resource_monitor.py:159] Resource monitor started for node node-02
+(MainProcess pid=28) INFO 12-29 16:39:24 [fault_tolerance][resource_monitor.py:387] Node node-02 status changed to: NodeStatus.READY
+(MainProcess pid=28) INFO 12-29 16:39:24 [fault_tolerance][resource_manager.py:632] Processing Node status update: node-02 -> NodeStatus.READY
+(MainProcess pid=28) INFO 12-29 16:39:24 [fault_tolerance][resource_monitor.py:536] Fault information changed, processing ConfigMap update
+(MainProcess pid=28) INFO 12-29 16:39:24 [fault_tolerance][resource_manager.py:642] Updated node node-02 node status to NodeStatus.READY
+(MainProcess pid=28) INFO 12-29 16:39:24 [fault_tolerance][resource_manager.py:585] Updated node node-02 with 0 hardware fault infos (preserved node_reboot: False)
+(MainProcess pid=28) INFO 12-29 16:39:39 [api_client][node_manager_api_client.py:67] Start command sent to node manager 192.168.190.22:1026 for instance dsv41-034rc-1229-p0-17985623170459ff33bc7 successfully.
+(MainProcess pid=28) INFO 12-29 16:39:39 [core][instance_assembler.py:1599] Start command sent for instance dsv41-034rc-1229-p0-17985623170459ff33bc7 successfully.
+(MainProcess pid=28) INFO 12-29 16:39:54 [core][instance_assembler.py:1860] Instance dsv41-034rc-1229-d0-1798562317081fa28a7df is already assembled!
+(MainProcess pid=28) INFO 12-29 16:40:09 [core][instance_assembler.py:1784] Checking D2D for role=decode section=motor_engine_decode_config config=/usr/local/Ascend/Motor/conf/user_config.json
+(MainProcess pid=28) INFO 12-29 16:40:09 [config][resolver.py:236] get_d2d_config: model_loader_extra_config not found in engine_config
+(MainProcess pid=28) INFO 12-29 16:40:09 [core][instance_assembler.py:1789] D2D not enabled for role decode: model_loader_extra_config not found or invalid
+(MainProcess pid=28) INFO 12-29 16:40:24 [core][instance_assembler.py:1860] Instance dsv41-034rc-1229-d0-1798562317081fa28a7df is already assembled!
+(MainProcess pid=28) INFO 12-29 16:40:26 [api_client][node_manager_api_client.py:67] Start command sent to node manager 192.168.184.63:1026 for instance dsv41-034rc-1229-d0-1798562317081fa28a7df successfully.
+(MainProcess pid=28) INFO 12-29 16:40:26 [core][instance_assembler.py:1599] Start command sent for instance dsv41-034rc-1229-d0-1798562317081fa28a7df successfully.
+(MainProcess pid=28) INFO 12-29 16:41:01 [core][event_pusher.py:389] Coordinator is alive but is not ready.
+(MainProcess pid=28) INFO 12-29 16:43:01 [core][event_pusher.py:389] Coordinator is alive but is not ready.
+(MainProcess pid=28) INFO 12-29 16:44:01 [core][event_pusher.py:457] Periodic SET sync triggered (interval=300s)
+(MainProcess pid=28) INFO 12-29 16:45:01 [core][event_pusher.py:389] Coordinator is alive but is not ready.
+(MainProcess pid=28) INFO 12-29 16:47:01 [core][event_pusher.py:389] Coordinator is alive but is not ready.
+(MainProcess pid=28) INFO 12-29 16:48:58 [resources][instance.py:885] Instance dsv41-034rc-1229-p0-17985623170459ff33bc7(id:1) status updated to InsStatus.ACTIVE
+(MainProcess pid=28) INFO 12-29 16:48:58 [core][event_pusher.py:188] Instance ready: dsv41-034rc-1229-p0-17985623170459ff33bc7
+(MainProcess pid=28) INFO 12-29 16:48:58 [fault_tolerance][fault_manager.py:293] FaultManager update instance dsv41-034rc-1229-p0-17985623170459ff33bc7 with event: ObserverEvent.INSTANCE_READY.
+(MainProcess pid=28) INFO 12-29 16:48:58 [fault_tolerance][fault_manager.py:655] Instance 1 recovery armed at READY with 0 pre-existing hardware fault(s) ignored
+(MainProcess pid=28) INFO 12-29 16:48:58 [fault_tolerance][k8s_client.py:32] Loaded in-cluster Kubernetes config
+(MainProcess pid=28) INFO 12-29 16:48:58 [api_client][coordinator_api_client.py:269] Event pushed type: EventType.ADD, job names: [dsv41-034rc-1229-p0-17985623170459ff33bc7], response: None address=192.168.184.7:1026
+(MainProcess pid=28) INFO 12-29 16:49:01 [core][event_pusher.py:389] Coordinator is alive but is not ready.
+(MainProcess pid=28) INFO 12-29 16:49:01 [core][event_pusher.py:457] Periodic SET sync triggered (interval=300s)
+(MainProcess pid=28) INFO 12-29 16:49:02 [api_client][coordinator_api_client.py:269] Event pushed type: EventType.SET, job names: [dsv41-034rc-1229-p0-17985623170459ff33bc7], response: None address=192.168.184.7:1026
+(MainProcess pid=28) INFO 12-29 16:50:23 [resources][instance.py:885] Instance dsv41-034rc-1229-d0-1798562317081fa28a7df(id:2) status updated to InsStatus.ACTIVE
+(MainProcess pid=28) INFO 12-29 16:50:23 [core][event_pusher.py:188] Instance ready: dsv41-034rc-1229-d0-1798562317081fa28a7df
+(MainProcess pid=28) INFO 12-29 16:50:23 [fault_tolerance][fault_manager.py:293] FaultManager update instance dsv41-034rc-1229-d0-1798562317081fa28a7df with event: ObserverEvent.INSTANCE_READY.
+(MainProcess pid=28) INFO 12-29 16:50:23 [fault_tolerance][fault_manager.py:655] Instance 2 recovery armed at READY with 0 pre-existing hardware fault(s) ignored
+(MainProcess pid=28) INFO 12-29 16:50:23 [api_client][coordinator_api_client.py:269] Event pushed type: EventType.ADD, job names: [dsv41-034rc-1229-d0-1798562317081fa28a7df], response: None address=192.168.184.7:1026
+(MainProcess pid=28) INFO 12-29 16:54:02 [core][event_pusher.py:457] Periodic SET sync triggered (interval=300s)
+(MainProcess pid=28) INFO 12-29 16:54:02 [api_client][coordinator_api_client.py:269] Event pushed type: EventType.SET, job names: [dsv41-034rc-1229-p0-17985623170459ff33bc7, dsv41-034rc-1229-d0-1798562317081fa28a7df], response: None address=192.168.184.7:1026
+(MainProcess pid=28) INFO 12-29 16:59:02 [api_client][coordinator_api_client.py:269] Event pushed type: EventType.SET, job names: [dsv41-034rc-1229-p0-17985623170459ff33bc7, dsv41-034rc-1229-d0-1798562317081fa28a7df], response: None address=192.168.184.7:1026
+(MainProcess pid=28) INFO 12-29 17:04:02 [api_client][coordinator_api_client.py:269] Event pushed type: EventType.SET, job names: [dsv41-034rc-1229-p0-17985623170459ff33bc7, dsv41-034rc-1229-d0-1798562317081fa28a7df], response: None address=192.168.184.7:1026
+(MainProcess pid=28) INFO 12-29 17:09:02 [api_client][coordinator_api_client.py:269] Event pushed type: EventType.SET, job names: [dsv41-034rc-1229-p0-17985623170459ff33bc7, dsv41-034rc-1229-d0-1798562317081fa28a7df], response: None address=192.168.184.7:1026
+(MainProcess pid=28) INFO 12-29 17:14:03 [api_client][coordinator_api_client.py:269] Event pushed type: EventType.SET, job names: [dsv41-034rc-1229-p0-17985623170459ff33bc7, dsv41-034rc-1229-d0-1798562317081fa28a7df], response: None address=192.168.184.7:1026
+(MainProcess pid=28) INFO 12-29 17:19:03 [api_client][coordinator_api_client.py:269] Event pushed type: EventType.SET, job names: [dsv41-034rc-1229-p0-17985623170459ff33bc7, dsv41-034rc-1229-d0-1798562317081fa28a7df], response: None address=192.168.184.7:1026
+(MainProcess pid=28) INFO 12-29 17:24:03 [api_client][coordinator_api_client.py:269] Event pushed type: EventType.SET, job names: [dsv41-034rc-1229-p0-17985623170459ff33bc7, dsv41-034rc-1229-d0-1798562317081fa28a7df], response: None address=192.168.184.7:1026

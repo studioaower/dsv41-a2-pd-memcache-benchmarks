@@ -1,0 +1,180 @@
+[2026-12-29T15:46:46Z] Waiting for dsv41-034rc-1229 cluster ready (P=3/3, D=9/9, /v1/models P=1,D=1)...
+[2026-12-29T15:46:47Z] [wait iter=1] P=3/3 D=9/9 DRAM=429496729600 PATCH=1 ABORT=0 MODELS={"object":"list","data":[{"id":"dsv41","object":"model","owned_by":"motor","slo_ttft":1000,"slo_tpot":50,"p_max_seqlen":1048576,"d_max_seqlen":1048576,"p_instances_num":1,"d_instances_num":1,"created":1798557324}]}
+[2026-12-29T15:46:47Z] CLUSTER READY! Sleeping 10s...
+[2026-12-29T15:46:57Z] Sending 1-shot tiny E2E smoke test (timeout=300s for cold Triton compile)...
+{"id":"chatcmpl-1798559236405697000066b07bf7#a1","object":"chat.completion","created":1798559236,"model":"dsv41","choices":[{"index":0,"message":{"role":"assistant","content":"READY","refusal":null,"audio":null,"function_call":null,"reasoning":null},"logprobs":null,"finish_reason":"stop","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"service_tier":null,"system_fingerprint":"vllm-0.34.0-dp8-ep-1e04c0b9","usage":{"prompt_tokens":38,"total_tokens":42,"completion_tokens":4,"completion_tokens_details":{"reasoning_tokens":0}},"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"ec_transfer_params":null,"metrics":null}
+[2026-12-29T15:46:59Z] === [r3_c32_cold] Starting c=32 dur=900.0s (P0=192.168.190.15:10000,10002, D0=192.168.184.5, KVS=192.168.184.56) ===
+[2026-12-29T16:12:44Z] [r3_c32_cold] Collecting full K8s component logs...
+[2026-12-29T16:12:46Z] [r3_c32_cold] COMPLETE! Key metrics:
+E2E Output Token Throughput (tokens/sec/user),25.28,0.45,284.56,26346.06,4.02,11.38,14.73,19.20,24.79,30.15,35.87,40.50,48.94,12.03
+Full-Response Inter Token Latency (ms),30.00,10.65,100.81,31234.74,17.01,20.29,22.04,25.90,30.20,33.84,36.78,38.39,43.48,6.54
+Full-Response Output Token Throughput Per User (tokens/sec/user),34.84,9.92,93.85,36263.30,23.00,26.05,27.19,29.55,33.11,38.60,45.38,49.30,58.79,7.70
+Inter Token Latency (ms),29.95,3.29,100.78,31174.78,16.90,20.11,21.91,25.90,30.18,33.80,36.71,38.37,43.45,6.58
+Output Token Throughput Per User (tokens/sec/user),35.14,9.92,303.57,36583.39,23.01,26.06,27.24,29.59,33.14,38.61,45.65,49.73,59.18,11.41
+Time to First Token (ms),3221.40,807.71,26865.95,3356699.19,1004.01,1254.35,1381.41,1755.01,2393.72,3593.67,6452.81,8307.00,12754.27,2606.37
+Input Token Throughput (tokens/sec),91798.63
+Output Token Throughput (tokens/sec),701.03
+Request Count,1042.00
+Request Error Rate (%),0.00
+Total Token Throughput (tokens/sec),92499.66
+Prefill HBM Hit Rate (HBM/Total)             = 33.82% (hits=42,874,240 / queries=126,754,484)
+Prefill MemCache Conditional (EXT/EXT_Q)     = 87.49% (hits=73,386,496 / ext_queries=83,880,244)
+Prefill MemCache Share of Total (EXT/Total)  = 57.90% (hits=73,386,496 / total_queries=126,754,484)
+Combined HBM + MemCache Coverage             = 91.72%
+  http://192.168.190.15:10000: HBM=34.27% (20,543,744/59,944,248) | EXT_cond=86.20% (33,963,520/39,400,504) | EXT_share=56.66%
+  http://192.168.190.15:10002: HBM=33.42% (22,330,496/66,810,236) | EXT_cond=88.63% (39,422,976/44,479,740) | EXT_share=59.01%
+[2026-12-29T16:12:47Z] === [r4_c32_warm] Starting c=32 dur=900.0s (P0=192.168.190.15:10000,10002, D0=192.168.184.5, KVS=192.168.184.56) ===
+[2026-12-29T16:37:49Z] [r4_c32_warm] Collecting full K8s component logs...
+[2026-12-29T16:37:51Z] [r4_c32_warm] COMPLETE! Key metrics:
+E2E Output Token Throughput (tokens/sec/user),25.47,0.40,215.11,26716.44,6.42,11.15,14.93,19.39,24.62,30.59,36.85,41.07,51.38,10.83
+Full-Response Inter Token Latency (ms),30.14,14.29,80.53,31588.29,17.83,20.62,22.20,25.95,30.42,33.79,36.85,38.61,45.31,6.11
+Full-Response Output Token Throughput Per User (tokens/sec/user),34.56,12.42,69.99,36217.58,22.07,25.90,27.14,29.59,32.87,38.54,45.05,48.49,56.08,7.27
+Inter Token Latency (ms),30.08,3.78,78.19,31521.54,17.31,20.56,22.18,25.92,30.40,33.77,36.82,38.44,44.89,6.14
+Output Token Throughput Per User (tokens/sec/user),34.87,12.79,264.27,36544.24,22.28,26.01,27.16,29.62,32.90,38.58,45.09,48.65,57.79,10.50
+Time to First Token (ms),3124.55,868.07,26783.51,3277655.20,984.42,1228.62,1383.11,1738.90,2275.94,3380.39,5710.68,8017.86,13174.08,2591.70
+Input Token Throughput (tokens/sec),92135.29
+Output Token Throughput (tokens/sec),706.41
+Request Count,1049.00
+Request Error Rate (%),0.00
+Total Token Throughput (tokens/sec),92841.71
+Prefill HBM Hit Rate (HBM/Total)             = 32.12% (hits=40,798,464 / queries=127,021,580)
+Prefill MemCache Conditional (EXT/EXT_Q)     = 87.63% (hits=75,560,192 / ext_queries=86,223,116)
+Prefill MemCache Share of Total (EXT/Total)  = 59.49% (hits=75,560,192 / total_queries=127,021,580)
+Combined HBM + MemCache Coverage             = 91.61%
+  http://192.168.190.15:10000: HBM=31.87% (19,662,592/61,690,819) | EXT_cond=87.12% (36,615,424/42,028,227) | EXT_share=59.35%
+  http://192.168.190.15:10002: HBM=32.35% (21,135,872/65,330,761) | EXT_cond=88.12% (38,944,768/44,194,889) | EXT_share=59.61%
+[2026-12-29T16:37:51Z] === COLD RESET: Deleting and redeploying namespace dsv41-034rc-1229 ===
+namespace "dsv41-034rc-1229" deleted
+node/node-01 not labeled
+node/node-02 not labeled
+2026-12-29 16:38:36,063 - INFO - [32mUser config path: ./user_config.json[0m
+2026-12-29 16:38:36,063 - INFO - [32mEnv config path: ./env.json[0m
+2026-12-29 16:38:36,421 - INFO - Namespace dsv41-034rc-1229 does not exist; creating it
+2026-12-29 16:38:36,504 - INFO - A5 host-nic overlay (AGRC protocol_desc uboe/ub_ctp/ub_rtp:device): False, UBG hostNetwork (ub_rtp:device): False
+2026-12-29 16:38:36,505 - INFO - Set ENGINE_TYPE environment variable to: vllm
+2026-12-29 16:38:36,505 - INFO - Set MODEL_NAME environment variable to: dsv41
+2026-12-29 16:38:36,505 - INFO - Set NORTH_PLATFORM environment variable to: None
+2026-12-29 16:38:36,506 - INFO - Set SERVICE_ID environment variable to: dsv41-034rc-1229_20261230003836
+2026-12-29 16:38:36,655 - INFO - Resolved accelerator-type=module-910b-8 from cluster for hardware_type=800I_A2
+2026-12-29 16:38:36,742 - INFO - Node selector validated for prefill(P): {'accelerator': 'huawei-Ascend910', 'accelerator-type': 'module-910b-8', 'dsv41-034rc-1229': 'prefill'} -> 1 node(s) found
+2026-12-29 16:38:36,833 - INFO - Node selector validated for decode(D): {'accelerator': 'huawei-Ascend910', 'accelerator-type': 'module-910b-8', 'dsv41-034rc-1229': 'decode'} -> 1 node(s) found
+2026-12-29 16:38:36,939 - INFO - Generating YAML from ./yaml_template/controller_template.yaml to ./output_yamls/mindie_motor_controller.yaml
+2026-12-29 16:38:36,961 - INFO - Writing YAML to ./output_yamls/mindie_motor_controller.yaml
+2026-12-29 16:38:36,981 - INFO - Generating YAML from ./yaml_template/coordinator_template.yaml to ./output_yamls/mindie_motor_coordinator.yaml
+2026-12-29 16:38:37,001 - INFO - Writing YAML to ./output_yamls/mindie_motor_coordinator.yaml
+2026-12-29 16:38:37,023 - INFO - Generating YAML from ./yaml_template/engine_template.yaml to ./output_yamls/vllm
+2026-12-29 16:38:37,045 - INFO - Set /dev/shm sizeLimit=512Gi
+2026-12-29 16:38:37,045 - INFO - Writing YAML to ./output_yamls/vllm_p0.yaml
+2026-12-29 16:38:37,081 - INFO - Set /dev/shm sizeLimit=512Gi
+2026-12-29 16:38:37,081 - INFO - Writing YAML to ./output_yamls/vllm_d0.yaml
+2026-12-29 16:38:37,096 - INFO - Generating YAML from ./yaml_template/kv_cache_store_template.yaml to ./output_yamls/mindie_motor_kv_store.yaml
+2026-12-29 16:38:37,112 - INFO - Writing YAML to ./output_yamls/mindie_motor_kv_store.yaml
+2026-12-29 16:38:37,148 - INFO - Writing YAML to ./output_yamls/mindie_motor_controller.yaml
+2026-12-29 16:38:37,194 - INFO - Writing YAML to ./output_yamls/mindie_motor_coordinator.yaml
+2026-12-29 16:38:37,235 - INFO - Writing YAML to ./output_yamls/vllm_p0.yaml
+2026-12-29 16:38:37,272 - INFO - Writing YAML to ./output_yamls/vllm_d0.yaml
+2026-12-29 16:38:37,303 - INFO - Writing YAML to ./output_yamls/mindie_motor_kv_store.yaml
+2026-12-29 16:38:37,526 - INFO - [NodePort] no conflict.
+2026-12-29 16:38:37,526 - INFO - [NodePort] summary: infer=31315 coordinator_obs=31317 controller_obs=31327
+2026-12-29 16:38:38,188 - INFO - Executing command: kubectl apply -f ./output_yamls/mindie_motor_controller.yaml -n dsv41-034rc-1229
+2026-12-29 16:38:38,826 - INFO - Executing command: kubectl apply -f ./output_yamls/mindie_motor_coordinator.yaml -n dsv41-034rc-1229
+2026-12-29 16:38:39,364 - INFO - Executing command: kubectl apply -f ./output_yamls/vllm_p0.yaml -n dsv41-034rc-1229
+2026-12-29 16:38:39,671 - INFO - Executing command: kubectl apply -f ./output_yamls/vllm_d0.yaml -n dsv41-034rc-1229
+2026-12-29 16:38:39,959 - INFO - Executing command: kubectl apply -f ./output_yamls/mindie_motor_kv_store.yaml -n dsv41-034rc-1229
+2026-12-29 16:38:40,371 - INFO - all deploy end.
+2026-12-29 16:38:40,371 - INFO - Deploy complete.
+NAME                                            READY   STATUS    RESTARTS   AGE   IP               NODE      NOMINATED NODE   READINESS GATES
+pod/mindie-motor-controller-6fbbcbdf65-c6gtp    0/1     Running   0          12s   192.168.184.12   node-02   <none>           <none>
+pod/mindie-motor-coordinator-75c6bc5d59-k47xr   1/2     Running   0          12s   192.168.184.7    node-02   <none>           <none>
+pod/mindie-motor-kv-store-ff8dc65cd-qhz75       0/1     Running   0          11s   192.168.184.6    node-02   <none>           <none>
+pod/vllm-d0-559c8c7584-mgl52                    1/1     Running   0          11s   192.168.184.63   node-02   <none>           <none>
+pod/vllm-p0-7d469cdcf6-4s6rn                    1/1     Running   0          11s   192.168.190.22   node-01   <none>           <none>
+
+NAME                                                    TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)                                  AGE   SELECTOR
+service/mindie-motor-controller-observability-service   NodePort    10.101.219.33    <none>        1027:31327/TCP                           12s   app=mindie-motor-controller
+service/mindie-motor-controller-service                 ClusterIP   10.107.242.15    <none>        1026/TCP                                 12s   app=mindie-motor-controller
+service/mindie-motor-coordinator-infer                  NodePort    10.99.236.193    <none>        1025:31315/TCP                           12s   app=mindie-motor-coordinator
+service/mindie-motor-coordinator-mgmt                   ClusterIP   10.97.177.174    <none>        1026/TCP                                 12s   app=mindie-motor-coordinator
+service/mindie-motor-coordinator-obs                    NodePort    10.98.34.198     <none>        1027:31317/TCP                           12s   app=mindie-motor-coordinator
+service/mindie-motor-kvs-master                         ClusterIP   10.105.231.221   <none>        50088/TCP,50089/TCP,50090/TCP,5557/TCP   11s   app=mindie-motor-kv-store
+[2026-12-29T16:38:50Z] Waiting for dsv41-034rc-1229 cluster ready (P=3/3, D=9/9, /v1/models P=1,D=1)...
+[2026-12-29T16:38:51Z] [wait iter=1] P=0/3 D=0/9 DRAM=0 PATCH=1 ABORT=0 MODELS=
+[2026-12-29T16:39:11Z] [wait iter=2] P=1/3 D=1/9 DRAM=0 PATCH=1 ABORT=0 MODELS={"object":"list","data":[{"id":"dsv41","object":"model","owned_by":"motor","slo_ttft":1000,"slo_tpot":50,"p_max_seqlen":1048576,"d_max_seqlen":1048576,"p_instances_num":0,"d_instances_num":0,"created":1798562341}]}
+[2026-12-29T16:39:32Z] [wait iter=3] P=1/3 D=1/9 DRAM=0 PATCH=1 ABORT=0 MODELS={"object":"list","data":[{"id":"dsv41","object":"model","owned_by":"motor","slo_ttft":1000,"slo_tpot":50,"p_max_seqlen":1048576,"d_max_seqlen":1048576,"p_instances_num":0,"d_instances_num":0,"created":1798562341}]}
+[2026-12-29T16:39:52Z] [wait iter=4] P=1/3 D=1/9 DRAM=0 PATCH=1 ABORT=0 MODELS={"object":"list","data":[{"id":"dsv41","object":"model","owned_by":"motor","slo_ttft":1000,"slo_tpot":50,"p_max_seqlen":1048576,"d_max_seqlen":1048576,"p_instances_num":0,"d_instances_num":0,"created":1798562341}]}
+[2026-12-29T16:40:13Z] [wait iter=5] P=1/3 D=1/9 DRAM=0 PATCH=1 ABORT=0 MODELS={"object":"list","data":[{"id":"dsv41","object":"model","owned_by":"motor","slo_ttft":1000,"slo_tpot":50,"p_max_seqlen":1048576,"d_max_seqlen":1048576,"p_instances_num":0,"d_instances_num":0,"created":1798562341}]}
+[2026-12-29T16:40:33Z] [wait iter=6] P=1/3 D=1/9 DRAM=0 PATCH=1 ABORT=0 MODELS={"object":"list","data":[{"id":"dsv41","object":"model","owned_by":"motor","slo_ttft":1000,"slo_tpot":50,"p_max_seqlen":1048576,"d_max_seqlen":1048576,"p_instances_num":0,"d_instances_num":0,"created":1798562341}]}
+[2026-12-29T16:40:54Z] [wait iter=7] P=1/3 D=1/9 DRAM=0 PATCH=1 ABORT=0 MODELS={"object":"list","data":[{"id":"dsv41","object":"model","owned_by":"motor","slo_ttft":1000,"slo_tpot":50,"p_max_seqlen":1048576,"d_max_seqlen":1048576,"p_instances_num":0,"d_instances_num":0,"created":1798562341}]}
+[2026-12-29T16:41:14Z] [wait iter=8] P=1/3 D=1/9 DRAM=0 PATCH=1 ABORT=0 MODELS={"object":"list","data":[{"id":"dsv41","object":"model","owned_by":"motor","slo_ttft":1000,"slo_tpot":50,"p_max_seqlen":1048576,"d_max_seqlen":1048576,"p_instances_num":0,"d_instances_num":0,"created":1798562341}]}
+[2026-12-29T16:41:35Z] [wait iter=9] P=1/3 D=1/9 DRAM=0 PATCH=1 ABORT=0 MODELS={"object":"list","data":[{"id":"dsv41","object":"model","owned_by":"motor","slo_ttft":1000,"slo_tpot":50,"p_max_seqlen":1048576,"d_max_seqlen":1048576,"p_instances_num":0,"d_instances_num":0,"created":1798562341}]}
+[2026-12-29T16:41:55Z] [wait iter=10] P=1/3 D=1/9 DRAM=0 PATCH=1 ABORT=0 MODELS={"object":"list","data":[{"id":"dsv41","object":"model","owned_by":"motor","slo_ttft":1000,"slo_tpot":50,"p_max_seqlen":1048576,"d_max_seqlen":1048576,"p_instances_num":0,"d_instances_num":0,"created":1798562341}]}
+[2026-12-29T16:42:16Z] [wait iter=11] P=1/3 D=1/9 DRAM=0 PATCH=1 ABORT=0 MODELS={"object":"list","data":[{"id":"dsv41","object":"model","owned_by":"motor","slo_ttft":1000,"slo_tpot":50,"p_max_seqlen":1048576,"d_max_seqlen":1048576,"p_instances_num":0,"d_instances_num":0,"created":1798562341}]}
+[2026-12-29T16:42:36Z] [wait iter=12] P=1/3 D=1/9 DRAM=0 PATCH=1 ABORT=0 MODELS={"object":"list","data":[{"id":"dsv41","object":"model","owned_by":"motor","slo_ttft":1000,"slo_tpot":50,"p_max_seqlen":1048576,"d_max_seqlen":1048576,"p_instances_num":0,"d_instances_num":0,"created":1798562341}]}
+[2026-12-29T16:42:57Z] [wait iter=13] P=1/3 D=1/9 DRAM=0 PATCH=1 ABORT=0 MODELS={"object":"list","data":[{"id":"dsv41","object":"model","owned_by":"motor","slo_ttft":1000,"slo_tpot":50,"p_max_seqlen":1048576,"d_max_seqlen":1048576,"p_instances_num":0,"d_instances_num":0,"created":1798562341}]}
+[2026-12-29T16:43:17Z] [wait iter=14] P=1/3 D=1/9 DRAM=0 PATCH=1 ABORT=0 MODELS={"object":"list","data":[{"id":"dsv41","object":"model","owned_by":"motor","slo_ttft":1000,"slo_tpot":50,"p_max_seqlen":1048576,"d_max_seqlen":1048576,"p_instances_num":0,"d_instances_num":0,"created":1798562341}]}
+[2026-12-29T16:43:38Z] [wait iter=15] P=1/3 D=1/9 DRAM=0 PATCH=1 ABORT=0 MODELS={"object":"list","data":[{"id":"dsv41","object":"model","owned_by":"motor","slo_ttft":1000,"slo_tpot":50,"p_max_seqlen":1048576,"d_max_seqlen":1048576,"p_instances_num":0,"d_instances_num":0,"created":1798562341}]}
+[2026-12-29T16:43:59Z] [wait iter=16] P=1/3 D=1/9 DRAM=0 PATCH=1 ABORT=0 MODELS={"object":"list","data":[{"id":"dsv41","object":"model","owned_by":"motor","slo_ttft":1000,"slo_tpot":50,"p_max_seqlen":1048576,"d_max_seqlen":1048576,"p_instances_num":0,"d_instances_num":0,"created":1798562341}]}
+[2026-12-29T16:44:19Z] [wait iter=17] P=1/3 D=1/9 DRAM=0 PATCH=1 ABORT=0 MODELS={"object":"list","data":[{"id":"dsv41","object":"model","owned_by":"motor","slo_ttft":1000,"slo_tpot":50,"p_max_seqlen":1048576,"d_max_seqlen":1048576,"p_instances_num":0,"d_instances_num":0,"created":1798562341}]}
+[2026-12-29T16:44:40Z] [wait iter=18] P=1/3 D=1/9 DRAM=0 PATCH=1 ABORT=0 MODELS={"object":"list","data":[{"id":"dsv41","object":"model","owned_by":"motor","slo_ttft":1000,"slo_tpot":50,"p_max_seqlen":1048576,"d_max_seqlen":1048576,"p_instances_num":0,"d_instances_num":0,"created":1798562341}]}
+[2026-12-29T16:45:00Z] [wait iter=19] P=1/3 D=1/9 DRAM=0 PATCH=1 ABORT=0 MODELS={"object":"list","data":[{"id":"dsv41","object":"model","owned_by":"motor","slo_ttft":1000,"slo_tpot":50,"p_max_seqlen":1048576,"d_max_seqlen":1048576,"p_instances_num":0,"d_instances_num":0,"created":1798562341}]}
+[2026-12-29T16:45:21Z] [wait iter=20] P=1/3 D=1/9 DRAM=0 PATCH=1 ABORT=0 MODELS={"object":"list","data":[{"id":"dsv41","object":"model","owned_by":"motor","slo_ttft":1000,"slo_tpot":50,"p_max_seqlen":1048576,"d_max_seqlen":1048576,"p_instances_num":0,"d_instances_num":0,"created":1798562341}]}
+[2026-12-29T16:45:41Z] [wait iter=21] P=1/3 D=1/9 DRAM=0 PATCH=1 ABORT=0 MODELS={"object":"list","data":[{"id":"dsv41","object":"model","owned_by":"motor","slo_ttft":1000,"slo_tpot":50,"p_max_seqlen":1048576,"d_max_seqlen":1048576,"p_instances_num":0,"d_instances_num":0,"created":1798562341}]}
+[2026-12-29T16:46:02Z] [wait iter=22] P=1/3 D=1/9 DRAM=0 PATCH=1 ABORT=0 MODELS={"object":"list","data":[{"id":"dsv41","object":"model","owned_by":"motor","slo_ttft":1000,"slo_tpot":50,"p_max_seqlen":1048576,"d_max_seqlen":1048576,"p_instances_num":0,"d_instances_num":0,"created":1798562341}]}
+[2026-12-29T16:46:22Z] [wait iter=23] P=1/3 D=1/9 DRAM=0 PATCH=1 ABORT=0 MODELS={"object":"list","data":[{"id":"dsv41","object":"model","owned_by":"motor","slo_ttft":1000,"slo_tpot":50,"p_max_seqlen":1048576,"d_max_seqlen":1048576,"p_instances_num":0,"d_instances_num":0,"created":1798562341}]}
+[2026-12-29T16:46:43Z] [wait iter=24] P=1/3 D=1/9 DRAM=0 PATCH=1 ABORT=0 MODELS={"object":"list","data":[{"id":"dsv41","object":"model","owned_by":"motor","slo_ttft":1000,"slo_tpot":50,"p_max_seqlen":1048576,"d_max_seqlen":1048576,"p_instances_num":0,"d_instances_num":0,"created":1798562341}]}
+[2026-12-29T16:47:03Z] [wait iter=25] P=1/3 D=1/9 DRAM=0 PATCH=1 ABORT=0 MODELS={"object":"list","data":[{"id":"dsv41","object":"model","owned_by":"motor","slo_ttft":1000,"slo_tpot":50,"p_max_seqlen":1048576,"d_max_seqlen":1048576,"p_instances_num":0,"d_instances_num":0,"created":1798562341}]}
+[2026-12-29T16:47:24Z] [wait iter=26] P=1/3 D=1/9 DRAM=0 PATCH=1 ABORT=0 MODELS={"object":"list","data":[{"id":"dsv41","object":"model","owned_by":"motor","slo_ttft":1000,"slo_tpot":50,"p_max_seqlen":1048576,"d_max_seqlen":1048576,"p_instances_num":0,"d_instances_num":0,"created":1798562341}]}
+[2026-12-29T16:47:45Z] [wait iter=27] P=1/3 D=1/9 DRAM=0 PATCH=1 ABORT=0 MODELS={"object":"list","data":[{"id":"dsv41","object":"model","owned_by":"motor","slo_ttft":1000,"slo_tpot":50,"p_max_seqlen":1048576,"d_max_seqlen":1048576,"p_instances_num":0,"d_instances_num":0,"created":1798562341}]}
+[2026-12-29T16:48:05Z] [wait iter=28] P=1/3 D=1/9 DRAM=0 PATCH=1 ABORT=0 MODELS={"object":"list","data":[{"id":"dsv41","object":"model","owned_by":"motor","slo_ttft":1000,"slo_tpot":50,"p_max_seqlen":1048576,"d_max_seqlen":1048576,"p_instances_num":0,"d_instances_num":0,"created":1798562341}]}
+[2026-12-29T16:48:26Z] [wait iter=29] P=1/3 D=1/9 DRAM=26843545600 PATCH=1 ABORT=0 MODELS={"object":"list","data":[{"id":"dsv41","object":"model","owned_by":"motor","slo_ttft":1000,"slo_tpot":50,"p_max_seqlen":1048576,"d_max_seqlen":1048576,"p_instances_num":0,"d_instances_num":0,"created":1798562341}]}
+[2026-12-29T16:48:46Z] [wait iter=30] P=3/3 D=1/9 DRAM=214748364800 PATCH=1 ABORT=0 MODELS={"object":"list","data":[{"id":"dsv41","object":"model","owned_by":"motor","slo_ttft":1000,"slo_tpot":50,"p_max_seqlen":1048576,"d_max_seqlen":1048576,"p_instances_num":1,"d_instances_num":0,"created":1798562341}]}
+[2026-12-29T16:49:07Z] [wait iter=31] P=3/3 D=1/9 DRAM=429496729600 PATCH=1 ABORT=0 MODELS={"object":"list","data":[{"id":"dsv41","object":"model","owned_by":"motor","slo_ttft":1000,"slo_tpot":50,"p_max_seqlen":1048576,"d_max_seqlen":1048576,"p_instances_num":1,"d_instances_num":0,"created":1798562341}]}
+[2026-12-29T16:49:28Z] [wait iter=32] P=3/3 D=1/9 DRAM=429496729600 PATCH=1 ABORT=0 MODELS={"object":"list","data":[{"id":"dsv41","object":"model","owned_by":"motor","slo_ttft":1000,"slo_tpot":50,"p_max_seqlen":1048576,"d_max_seqlen":1048576,"p_instances_num":1,"d_instances_num":0,"created":1798562341}]}
+[2026-12-29T16:49:48Z] [wait iter=33] P=3/3 D=1/9 DRAM=429496729600 PATCH=1 ABORT=0 MODELS={"object":"list","data":[{"id":"dsv41","object":"model","owned_by":"motor","slo_ttft":1000,"slo_tpot":50,"p_max_seqlen":1048576,"d_max_seqlen":1048576,"p_instances_num":1,"d_instances_num":0,"created":1798562341}]}
+[2026-12-29T16:50:09Z] [wait iter=34] P=3/3 D=9/9 DRAM=429496729600 PATCH=1 ABORT=0 MODELS={"object":"list","data":[{"id":"dsv41","object":"model","owned_by":"motor","slo_ttft":1000,"slo_tpot":50,"p_max_seqlen":1048576,"d_max_seqlen":1048576,"p_instances_num":1,"d_instances_num":1,"created":1798562341}]}
+[2026-12-29T16:50:09Z] CLUSTER READY! Sleeping 10s...
+[2026-12-29T16:50:19Z] Sending 1-shot tiny E2E smoke test (timeout=300s for cold Triton compile)...
+{"id":"chatcmpl-1798563038413824000073e76a1e#a1","object":"chat.completion","created":1798563086,"model":"dsv41","choices":[{"index":0,"message":{"role":"assistant","content":"READY","refusal":null,"audio":null,"function_call":null,"reasoning":"We need answer exactly one word READY. Need comply."},"logprobs":null,"finish_reason":"stop","stop_reason":null,"token_ids":null,"routed_experts":null,"weight_versions":null}],"service_tier":null,"system_fingerprint":"vllm-0.34.0-dp8-ep-79a1b8e2","usage":{"prompt_tokens":38,"total_tokens":54,"completion_tokens":16,"completion_tokens_details":{"reasoning_tokens":12}},"prompt_logprobs":null,"prompt_token_ids":null,"prompt_text":null,"ec_transfer_params":null,"metrics":null}
+[2026-12-29T16:52:20Z] === [r5_c64_cold] Starting c=64 dur=900.0s (P0=192.168.190.22:10000,10002, D0=192.168.184.63, KVS=192.168.184.6) ===
+[2026-12-29T17:25:28Z] [r5_c64_cold] Collecting full K8s component logs...
+[2026-12-29T17:25:30Z] [r5_c64_cold] COMPLETE! Key metrics:
+E2E Output Token Throughput (tokens/sec/user),19.96,0.13,56.42,30462.25,2.50,7.48,10.37,14.61,19.26,24.52,30.37,35.02,42.47,8.20
+Full-Response Inter Token Latency (ms),37.98,14.98,81.70,57954.40,19.35,23.49,25.95,33.05,38.58,42.91,47.42,51.00,61.34,8.54
+Full-Response Output Token Throughput Per User (tokens/sec/user),27.85,12.24,66.73,42497.19,16.30,19.61,21.09,23.31,25.92,30.26,38.54,42.57,51.68,7.23
+Inter Token Latency (ms),37.93,12.61,81.68,57877.76,19.34,23.47,25.90,33.00,38.57,42.88,47.40,50.90,60.97,8.55
+Output Token Throughput Per User (tokens/sec/user),27.90,12.24,79.31,42579.37,16.40,19.65,21.10,23.32,25.93,30.31,38.62,42.60,51.72,7.33
+Time to First Token (ms),5180.14,873.66,32254.78,7904899.93,1170.90,1471.92,1743.63,2394.66,3306.13,5897.67,10556.95,17642.83,23568.82,4921.82
+Input Token Throughput (tokens/sec),137328.50
+Output Token Throughput (tokens/sec),1115.28
+Request Count,1526.00
+Request Error Rate (%),0.00
+Total Token Throughput (tokens/sec),138443.78
+Prefill HBM Hit Rate (HBM/Total)             = 12.89% (hits=27,723,904 / queries=215,104,167)
+Prefill MemCache Conditional (EXT/EXT_Q)     = 89.71% (hits=168,105,728 / ext_queries=187,380,263)
+Prefill MemCache Share of Total (EXT/Total)  = 78.15% (hits=168,105,728 / total_queries=215,104,167)
+Combined HBM + MemCache Coverage             = 91.04%
+  http://192.168.190.22:10000: HBM=12.92% (14,242,432/110,195,988) | EXT_cond=90.09% (86,446,976/95,953,556) | EXT_share=78.45%
+  http://192.168.190.22:10002: HBM=12.85% (13,481,472/104,908,179) | EXT_cond=89.32% (81,658,752/91,426,707) | EXT_share=77.84%
+[2026-12-29T17:25:31Z] === [r6_c64_warm] Starting c=64 dur=900.0s (P0=192.168.190.22:10000,10002, D0=192.168.184.63, KVS=192.168.184.6) ===
+[2026-12-29T17:57:52Z] [r6_c64_warm] Collecting full K8s component logs...
+[2026-12-29T17:57:55Z] [r6_c64_warm] COMPLETE! Key metrics:
+E2E Output Token Throughput (tokens/sec/user),20.21,0.11,149.24,31330.83,2.36,6.05,9.18,14.23,19.93,25.32,31.56,35.26,42.49,9.21
+Full-Response Inter Token Latency (ms),35.83,6.36,77.37,55540.49,19.20,23.19,25.73,31.96,36.61,40.37,43.74,46.41,51.80,7.03
+Full-Response Output Token Throughput Per User (tokens/sec/user),29.23,12.92,157.17,45308.99,19.30,21.55,22.86,24.77,27.32,31.29,38.86,43.13,52.07,7.50
+Inter Token Latency (ms),35.76,2.20,74.23,55421.76,19.14,22.98,25.69,31.93,36.57,40.36,43.67,46.38,51.59,7.08
+Output Token Throughput Per User (tokens/sec/user),29.65,13.47,454.56,45951.74,19.38,21.56,22.90,24.78,27.34,31.31,38.93,43.51,52.25,13.99
+Time to First Token (ms),5771.90,915.31,29449.45,8946438.79,1240.35,1504.74,1760.10,2471.26,3511.85,7306.39,12825.13,17916.97,26410.27,5299.68
+Input Token Throughput (tokens/sec),140667.86
+Output Token Throughput (tokens/sec),1125.16
+Request Count,1550.00
+Request Error Rate (%),0.00
+Total Token Throughput (tokens/sec),141793.02
+Prefill HBM Hit Rate (HBM/Total)             = 13.00% (hits=28,302,848 / queries=217,790,930)
+Prefill MemCache Conditional (EXT/EXT_Q)     = 89.72% (hits=170,007,936 / ext_queries=189,488,082)
+Prefill MemCache Share of Total (EXT/Total)  = 78.06% (hits=170,007,936 / total_queries=217,790,930)
+Combined HBM + MemCache Coverage             = 91.06%
+  http://192.168.190.22:10000: HBM=13.00% (15,508,608/119,302,862) | EXT_cond=90.68% (94,117,504/103,794,254) | EXT_share=78.89%
+  http://192.168.190.22:10002: HBM=12.99% (12,794,240/98,488,068) | EXT_cond=88.56% (75,890,432/85,693,828) | EXT_share=77.06%
+[2026-12-29T17:57:55Z] ========================================================================
+[2026-12-29T17:57:55Z] ALL 4 REMAINING EXPERIMENTS (R3/R4 c=32 + R5/R6 c=64) COMPLETED!
+[2026-12-29T17:57:55Z] ========================================================================
