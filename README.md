@@ -1,6 +1,6 @@
 # DeepSeek-V4.1-Flash Ascend 800I A2 PD 分离 + MemCache + MindIE-Motor 3.2.0 压测归档
 
-4 机 32 卡（`2P + 2D`，Prefill `DP2×TP8`、Decode `DP8×TP2 EP16`）在 `DeepSeek-V4.1-Flash-1017-w8a8` 模型与 `AgentX 256K`（`cc-traces-weka-062126-256k-json`，900s）数据集上的完整实验配置、原始日志、性能证据包与 12 张高清对比图表。
+4 机 32 卡（`2P + 2D`，Prefill `DP2×TP8`、Decode `DP8×TP2 EP16`）在 `DeepSeek-V4.1-Flash-1017-w8a8` 模型与 `AgentX 256K`（`cc-traces-weka-062126-256k-json`，900s）数据集上的完整实验配置、原始日志、性能证据包、**16 张高清对比图表**与 **离线集成 Rust Render 操作手册 PDF**。
 
 > **自动同步说明**：本仓库由本地 `/Users/aower/Desktop/aiInfra/dianxinUnion` 原样自动同步（零脱敏，保留全部原始日志与配置），仅忽略 `>= 50 MB` 超大文件、Docker 镜像分片目录（`motor_v320_image_parts/`）以及与已解压目录重复的 `.tar / .tar.gz / .zip` 归档包。
 
@@ -10,12 +10,13 @@
 
 ```text
 .
-├── README.md                                        # 本说明文档（目录树 + 12 张配对对比图 + 核心结论）
+├── README.md                                        # 本说明文档（目录树 + 16 张配对对比图 + 核心结论）
 ├── .gitignore                                       # 忽略规则（跳过 8.46GB 镜像分片、重复压缩包及 >=50MB 文件）
+├── MindIE-Motor_3.2.0_离线集成Rust_Render操作手册与实测报告.pdf  # 【交付手册】面向离线环境的 Rust Render 集成指南（含 hostPath 与 4 行 Dockerfile 封镜像两种方案）
 ├── EXP1_EXP2_EXP3_C12_900S_COMPARISON.md            # 本地 3 组核心实验（Exp 1 直拉 vs Exp 2 LB vs Exp 3 KVA）详细对比报告
 ├── EXP_6WAY_C12_900S_COMPARISON.md                  # 本地全量 6 组实验（含控制面放 P 与 KVA 最小配置）综合对比报告
 │
-├── charts/                                          # 【可视化对比图】6 组 × 2 张 = 12 张高清 PNG（A=核心三指标 / B=全量29项详表）
+├── charts/                                          # 【可视化对比图】8 组 × 2 张 = 16 张高清 PNG（A=核心三指标 / B=全量详表）
 │   ├── 01a_lab_3way_core_3metrics.png               # 组1-A：本地核心 3 组（Exp 1/2/3）核心三指标（TTFT / TPOT / 吞吐 + 柱状图）
 │   ├── 01b_lab_3way_full_metrics.png                # 组1-B：本地核心 3 组（Exp 1/2/3）全量常用 29 项指标详表
 │   ├── 02a_lab_6way_core_3metrics.png               # 组2-A：本地全量 6 组（Exp 1/2/2P/3/3P/3Min）核心三指标 + 柱状图
@@ -27,7 +28,11 @@
 │   ├── 05a_t300s_freeze_core_3metrics.png           # 组5-A：t=300s Triton JIT 冻结对核心三指标影响（9 组对照 + 柱状图）
 │   ├── 05b_t300s_freeze_full_metrics.png            # 组5-B：t=300s 双节点接力冻结 9 组全量细粒度诊断参数表
 │   ├── 06a_site_c32_core_3metrics.png               # 组6-A：客户现场高并发 c=32/900s（LB vs KVA）核心三指标 + 柱状图
-│   └── 06b_site_c32_full_metrics.png                # 组6-B：客户现场高并发 c=32/900s（LB vs KVA）全量常用 29 项指标详表
+│   ├── 06b_site_c32_full_metrics.png                # 组6-B：客户现场高并发 c=32/900s（LB vs KVA）全量常用 29 项指标详表
+│   ├── 07a_triton_cache_r1_vs_r2_core_3metrics.png  # 组7-A：持久化 /root/.triton/cache 停删重建 Pod（R1 vs R2）与 Rust 连续预热核心三指标
+│   ├── 07b_triton_cache_r1_vs_r2_full_metrics.png   # 组7-B：Triton 缓存持久化与连续预热全量指标明细
+│   ├── 08a_warm_py_vs_rust_c12_c32_c64_core_3metrics.png # 组8-A：预热态 Python Render vs Rust Render（c=12/32/64）核心三指标 + 柱状图
+│   └── 08b_warm_py_vs_rust_c12_c32_c64_full_metrics.png  # 组8-B：预热态 Python Render vs Rust Render（c=12/32/64）全量指标详表
 │
 ├── repro_proof_1226/                                # 【本地 Exp 1】原生直拉 Proxy 基准（vllm-ascend 0.30.0 + 50G×4 MemCache）
 │   ├── exp1_direct_proxy_c12_900s_1226.log          # Exp 1 终端式全流程实录（c=12 / 900s）
@@ -84,6 +89,26 @@
 ├── motor_v320_exp3w1_1226/                          # 【待跑配置】Exp 3-W1（renderer_num_workers=1 修复配置）
 │   └── adapted_exp3w1/                              # 含标准版 user_config.json 及无 node_selector 版 user_config_no_selector.json
 │
+├── motor_v320_exp3_rust_1229/                       # 【本地 Rust Render 4 轮实测】原 3.2.0 镜像 + 14MB vllm-rs 离线补丁（0 回退）
+│   ├── baseline_exp3_py/ & adapted_exp3_rust/       # Python 基线 vs Rust Render 适配配置（user_config.json / render.py / env.json）
+│   ├── diff_images_vs_exp3/                         # 相对 Exp 3 的 4 张彩色 Diff 图（含 1 行 request.rs 补丁）
+│   ├── generated_k8s_yamls/                         # 部署器生成的全套 K8s YAML
+│   ├── proof_logs/                                  # 全套 Pod 日志与 t=300s 窗口前后 Triton 编译目录增减实锤快照
+│   ├── aisbench_c12_900s_r1_cold/                   # Rust Render c=12 / 900s R1 冷缓存证据包
+│   ├── aisbench_c12_900s_r2_warm/                   # Rust Render c=12 / 900s R2 连续预热证据包（TTFT Avg 2,250ms）
+│   ├── aisbench_c32_900s_warm/                      # Rust Render c=32 / 900s 预热证据包（TTFT Avg 3,279ms, P99 9,471ms）
+│   └── aisbench_c64_900s_warm/                      # Rust Render c=64 / 900s 预热证据包（总吞吐 128,206 tok/s）
+│
+├── motor_v320_exp3_py_persist_1229/                 # 【本地 Python Render 持久化 Triton 缓存 4 轮实测】停删重建 Pod 验证 + 三并发基线
+│   ├── baseline_exp3/ & adapted_exp3_triton_persist/# 6 行 engine_template.yaml 挂载 /opt/motor-triton-cache -> /root/.triton/cache
+│   ├── diff_images/                                 # engine_template.yaml 6 行持久化挂载 Diff 图
+│   ├── generated_k8s_yamls/                         # 部署器生成的全套 K8s YAML
+│   ├── proof_logs_r1_cold/ & proof_logs_r2_c32_c64/ # R1 冷启、R2 重建 Pod 暖启、c=32 Coordinator 与 Render 日志快照
+│   ├── aisbench_c12_900s_r1_cold/                   # Python Render c=12 / 900s R1 空缓存冷启证据包
+│   ├── aisbench_c12_900s_r2_restart_warm/           # Python Render 彻底停删重建全新 Pod 后复用 12MB 缓存证据包（P99 -77.6%）
+│   ├── aisbench_c32_900s_warm/                      # Python Render c=32 / 900s 预热对照证据包
+│   └── aisbench_c64_900s_warm/                      # Python Render c=64 / 900s 预热对照证据包
+│
 ├── dx_file_d0_1226/                                 # 【客户原始脚本 v1】12-26 客户首次提供的 4 节点终端日志及还原脚本
 │   ├── dx_file_{p0,p1,d0,d1}_1226.log               # 客户 4 节点原始终端回显日志
 │   └── restored/{p0,p1,d0,d1}/                      # 从终端日志还原的 server.sh / proxy.sh / mmc / meta.conf 等脚本
@@ -135,7 +160,7 @@ exp_evidence_<实验名>_<时间戳>/
 
 ---
 
-## 二、12 张配对对比图表（每组含 A 核心三指标 + B 全量 29 项详表）
+## 二、16 张配对对比图表（每组含 A 核心三指标 + B 全量详表）
 
 ### 组 1：本地 4 机 32 卡核心三组（`Exp 1` vs `Exp 2` vs `Exp 3`，`c=12 / 900s`）
 **1-A：核心三指标（TTFT / TPOT / 吞吐）**
@@ -191,8 +216,29 @@ exp_evidence_<实验名>_<时间戳>/
 
 ---
 
+### 组 7：持久化 `/root/.triton/cache` 停删重建 Pod 验证与 Rust 连续预热（`c=12 / 900s`）
+**7-A：核心三指标（TTFT / TPOT / 吞吐 + 柱状图）**
+![07a Triton Cache R1 vs R2 Core 3 Metrics](charts/07a_triton_cache_r1_vs_r2_core_3metrics.png)
+
+**7-B：全量指标明细**
+![07b Triton Cache R1 vs R2 Full Metrics](charts/07b_triton_cache_r1_vs_r2_full_metrics.png)
+
+---
+
+### 组 8：预热态全并发横向对比 — Python Render vs Rust Render 14 MB 离线补丁（`c=12 / c=32 / c=64`）
+**8-A：核心三指标（TTFT / TPOT / 吞吐 + 柱状图）**
+![08a Warm Python vs Rust Core 3 Metrics](charts/08a_warm_py_vs_rust_c12_c32_c64_core_3metrics.png)
+
+**8-B：全量指标明细**
+![08b Warm Python vs Rust Full Metrics](charts/08b_warm_py_vs_rust_c12_c32_c64_full_metrics.png)
+
+---
+
 ## 三、核心结论速览
 
 1. **同起跑线本地基准（`c=12 / 900s`）**：Motor LB（`38,534 tok/s`，`+4.81%`）与 Motor KVA（`38,873 tok/s`，`+5.73%`）全面胜出原生直拉（`36,766 tok/s`），TPOT 降 **13.4%~14.6%**，E2E 延迟降 **4.5%~6.8%**；控制面挪至 Prefill 的 **Exp 3-P** 取得全量最优：**`39,253 tok/s`（`+6.76%`）**、TTFT Avg **`2,824 ms` / P50 `2,231 ms`**、TPOT Avg **`39.07 ms` / P99 `63.14 ms`**。
-2. **第 5 分钟 24~26 秒冻结根因已 100% 实锤**：8/8 新建容器/Pod（含本地 2MB 大页直拉）在 `t=300.00s` 首次触发 Decode 单引擎 `Running >= 2` 时，两台 Decode 节点依次触发 Triton JIT 编译（`triton/language/semantic.py:1736`，每次 `11~13s`，`DP8×TP2 EP16` 全局锁步导致两棒叠加 `24~26s`）。**零代码规避方案**：压测前发 20~32 条短并发暖机，或持久化挂载 `TRITON_CACHE_DIR`。
-3. **剔除该 24s 编译窗口后，现场与本地结论一致**：客户现场 Motor KVA 稳态 TTFT Avg `2,816 ms`（反超 Direct `2,834 ms`）、TTFT P50 `2,515 ms`（胜 Direct `2,661 ms`，`-5.5%`）、TPOT Avg `45.56 ms`（胜 Direct `48.87 ms`，`-6.8%`），且实测 Prefill P1 HBM 命中率提升 `+8.4 pp`（`54.5% → 62.9%`）。
+2. **第 5 分钟 24~27 秒冻结根因与 6 行持久化挂载实锤**：官方 `engine_template.yaml` 漏挂 `/root/.triton/cache`，导致重建 Pod 后在 `t=300s` 触发双 Decode 节点 Triton JIT 编译冻结。仅新增 6 行 `hostPath: /opt/motor-triton-cache -> /root/.triton/cache`（单机仅占 `12 MB`），**彻底停删重建全新 Pod 后**：启动时间从 `10m 40s → 7m 47s`（**-27.0%**），TTFT P99 从 `27,165 ms → 6,084 ms`（**-77.6%**），TTFT Avg `-13.7%`，ITL Max `-91.4%`，且联合 KV 命中稳定在 `91.5%`（无跨轮 KV 污染）。
+3. **Rust Render 14 MB 离线补丁三档并发全胜（零重传 9 GB 镜像、Coordinator 零改动）**：
+   - `c=12`（预热态）：TTFT Avg `2,531 → 2,250 ms`（**-11.1%**），P50 `2,283 → 1,931 ms`（**-15.4%**），Render 回退 `17.4% → 0%`。
+   - `c=32`（预热态）：TTFT Avg `3,992 → 3,279 ms`（**-17.9% / -713 ms**），P50 `-17.0%`，P99 `14,333 → 9,471 ms`（**-33.9% / -4.86 s**），总吞吐 `80,091 → 82,029 tok/s`（**+2.42%**），Render 回退 **`26.0% → 0%`**。
+   - `c=64`（预热态）：总吞吐突破 **`128,206 tok/s`**（**+1.73%**），Output 达 **`994.0 tok/s`**（**+1.61%**），TTFT P50 `4,935 → 4,350 ms`（**-11.9%**），ITL Max `163.6 → 83.8 ms`（**-48.8%**），全 4 轮 **0 报错 / 0 Render 回退**。
