@@ -1,0 +1,168 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mindie-server
+  labels:
+    app: mindie-server
+    ring-controller.atlas: ascend-910b
+    job-name: xxxx
+  namespace: mindie
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: mindie-server
+  template:
+    metadata:
+      labels:
+        fault-scheduling: grace
+        fault-retry-times: "10000"
+        app: mindie-server
+        ring-controller.atlas: ascend-910b
+    spec:
+      schedulerName: volcano
+      nodeSelector:
+        accelerator: huawei-Ascend910
+      terminationGracePeriodSeconds: 30
+      automountServiceAccountToken: false
+      securityContext:
+        fsGroup: 1001
+      containers:
+        - image: mindie:1.0.0-aarch64-800I-A2
+          imagePullPolicy: IfNotPresent
+          name: mindie-server
+          securityContext:
+            allowPrivilegeEscalation: false
+            seccompProfile:
+              type: Unconfined
+          env:
+            - name: POD_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
+            - name: HOST_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.hostIP
+            - name: CONFIGMAP_PATH
+              value: /mnt/configmap
+            - name: CONFIG_PATH
+              value: /usr/local/Ascend/pyMotor/conf
+          lifecycle:
+                preStop:
+                  exec:
+                    command: ["bash", "-c", "$CONFIGMAP_PATH/prestop.sh"]
+          command: ["/bin/bash", "-c", "source /mnt/configmap/boot.sh;"]
+          resources:
+            requests:
+              memory: "64Gi"
+              cpu: "16"
+              huawei.com/Ascend910: 1
+            limits:
+              huawei.com/Ascend910: 1
+          volumeMounts:
+          - name: data
+            mountPath: /data
+          - name: motor-config
+            mountPath: /mnt/configmap
+          - name: queue-schedule
+            mountPath: /var/queue_schedule
+          - name: dshm
+            mountPath: /dev/shm
+          - name: coredump
+            mountPath: /var/coredump
+          - name: mnt
+            mountPath: /mnt
+          - name: hccn-conf
+            mountPath: /etc/hccn.conf
+          - name: ascend-driver
+            mountPath: /usr/local/Ascend/driver
+            readOnly: true
+          - name: weight-mount
+            mountPath: /mnt/weight
+          - name: plog-path
+            mountPath: /root/ascend/log
+          - name: cache-path
+            mountPath: /root/.cache
+          - name: triton-cache
+            mountPath: /root/.triton/cache
+          - name: rdma
+            mountPath: /dev/infiniband
+          - name: hisi-hdc
+            mountPath: /dev/hisi_hdc
+          - name: dcmi
+            mountPath: /usr/local/dcmi
+            readOnly: true
+          - name: npu-smi
+            mountPath: /usr/local/bin/npu-smi
+            readOnly: true
+          - name: ascend-install-info
+            mountPath: /etc/ascend_install.info
+            readOnly: true
+          - name: hccn-tool
+            mountPath: /usr/bin/hccn_tool
+            readOnly: true
+      volumes:
+      - name: data
+        hostPath:
+          path: /data
+      - name: motor-config
+        configMap:
+          name: motor-config
+          defaultMode: 0550
+      - name: queue-schedule
+        hostPath:
+          path: /var/queue_schedule
+      - name: dshm
+        emptyDir:
+          medium: Memory
+          sizeLimit: 256Gi
+      - name: coredump
+        hostPath:
+          path: /var/coredump
+          type: DirectoryOrCreate
+      - name: mnt
+        hostPath:
+          path: /mnt
+      - name: hccn-conf
+        hostPath:
+          path: /etc/hccn.conf
+      - name: ascend-driver
+        hostPath:
+          path: /usr/local/Ascend/driver
+      - name: weight-mount
+        hostPath:
+          path: /mnt/weight
+      - name: plog-path
+        hostPath:
+          path: /root/ascend/log
+          type: DirectoryOrCreate
+      - name: cache-path
+        hostPath:
+          path: /root/.cache
+          type: DirectoryOrCreate
+      - name: triton-cache
+        hostPath:
+          path: /opt/motor-triton-cache
+          type: DirectoryOrCreate
+      - name: rdma
+        hostPath:
+          path: /dev/infiniband
+      - name: hisi-hdc
+        hostPath:
+          path: /dev/hisi_hdc
+      - name: dcmi
+        hostPath:
+          path: /usr/local/dcmi
+      - name: npu-smi
+        hostPath:
+          path: /usr/local/bin/npu-smi
+          type: File
+      - name: ascend-install-info
+        hostPath:
+          path: /etc/ascend_install.info
+          type: File
+      - name: hccn-tool
+        hostPath:
+          path: /usr/bin/hccn_tool
+          type: File
