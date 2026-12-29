@@ -1,0 +1,10 @@
+--- /out/request.rs.orig	2026-12-29 02:19:30.960000000 +0000
++++ /vllm-workspace/vllm/rust/src/text/src/request.rs	2026-12-29 02:19:31.004000000 +0000
+@@ -63,6 +63,7 @@
+ ///
+ /// Original Python definition:
+ /// <https://github.com/vllm-project/vllm/blob/f22d6e026798a74e6542a52ef776c054f2de572a/vllm/sampling_params.py#L155-L291>
++#[serde_with::skip_serializing_none]
+ #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+ #[serde(default)]
+ pub struct SamplingParams {
