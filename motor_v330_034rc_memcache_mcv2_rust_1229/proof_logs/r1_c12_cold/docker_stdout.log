@@ -1,0 +1,9 @@
+[Dataset] 正在将镜像内置 256K 轨迹集无损解压拆分为 393 个 .json（约 3 秒）...
+[Dataset] 就绪：已无损拆出 393 条轨迹至 /tmp/cc-traces-weka-062126-256k-json
+========================================================================
+ 启动 DeepSeek-V4.1-Flash 256K AgentX 标准化压测：exp_034rc_mcv2_mmc_rust_r1_c12_cold (HAS_K8S=0)
+ TARGET_URL=http://179.170.2.2:31315 | MODEL_NAME=dsv41 | c=12 | 900.0s
+ MODEL_DIR=/model | DATA_JSON_DIR=/tmp/cc-traces-weka-062126-256k-json
+ 输出目录：/work/exp_evidence_exp_034rc_mcv2_mmc_rust_r1_c12_cold_20261229_112833Z
+========================================================================
+[1/4] 发送 2 条预热烟测请求至 http://179.170.2.2:31315/v1/chat/completions ...
