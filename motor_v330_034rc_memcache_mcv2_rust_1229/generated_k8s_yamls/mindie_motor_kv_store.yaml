@@ -21,7 +21,7 @@ spec:
       securityContext:
         fsGroup: 1001
       containers:
-      - image: docker.io/library/mindie-motor:dev-nightly-202612090001-vllm_ascendnightly-releases-0.34.0-a2-ubuntu22.04-py3.12-aarch64
+      - image: docker.io/library/mindie-motor:3.3.0-v330head-vllm_ascend0.34.0rc1-a2-ubuntu22.04-py3.12
         imagePullPolicy: IfNotPresent
         name: mindie-motor-kv-store
         securityContext:

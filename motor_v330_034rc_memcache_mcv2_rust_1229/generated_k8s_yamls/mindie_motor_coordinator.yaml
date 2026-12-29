@@ -4,7 +4,7 @@ metadata:
   name: mindie-motor-coordinator
   labels:
     app: mindie-motor-coordinator
-    job-name: dsv41-034rc-1229-coordinator-1798541296437d983fc7e
+    job-name: dsv41-034rc-1229-coordinator-1798542507273aa3f6392
   namespace: dsv41-034rc-1229
 spec:
   replicas: 1
@@ -40,7 +40,7 @@ spec:
         effect: NoExecute
         tolerationSeconds: 30
       containers:
-      - image: docker.io/library/mindie-motor:dev-nightly-202612090001-vllm_ascendnightly-releases-0.34.0-a2-ubuntu22.04-py3.12-aarch64
+      - image: docker.io/library/mindie-motor:3.3.0-v330head-vllm_ascend0.34.0rc1-a2-ubuntu22.04-py3.12
         imagePullPolicy: IfNotPresent
         name: mindie-motor-coordinator
         securityContext:
@@ -96,7 +96,7 @@ spec:
         - name: ROLE
           value: coordinator
         - name: JOB_NAME
-          value: dsv41-034rc-1229-coordinator-1798541296437d983fc7e
+          value: dsv41-034rc-1229-coordinator-1798542507273aa3f6392
         - name: CONTROLLER_SERVICE
           value: mindie-motor-controller-service.dsv41-034rc-1229.svc.cluster.local
         - name: COORDINATOR_SERVICE
@@ -134,7 +134,7 @@ spec:
         - name: weight-mount
           mountPath: /mnt/weight/DeepSeek-V4.1-Flash-1017-w4a8
       - name: vllm-render
-        image: docker.io/library/mindie-motor:dev-nightly-202612090001-vllm_ascendnightly-releases-0.34.0-a2-ubuntu22.04-py3.12-aarch64
+        image: docker.io/library/mindie-motor:3.3.0-v330head-vllm_ascend0.34.0rc1-a2-ubuntu22.04-py3.12
         imagePullPolicy: IfNotPresent
         command:
         - python3

@@ -5,7 +5,7 @@ metadata:
   labels:
     app: vllm-d0
     ring-controller.atlas: ascend-910b
-    job-name: dsv41-034rc-1229-d0-179854129667799464c2f
+    job-name: dsv41-034rc-1229-d0-1798542507526797cfbed
   namespace: dsv41-034rc-1229
 spec:
   replicas: 1
@@ -30,7 +30,7 @@ spec:
       securityContext:
         fsGroup: 1001
       containers:
-      - image: docker.io/library/mindie-motor:dev-nightly-202612090001-vllm_ascendnightly-releases-0.34.0-a2-ubuntu22.04-py3.12-aarch64
+      - image: docker.io/library/mindie-motor:3.3.0-v330head-vllm_ascend0.34.0rc1-a2-ubuntu22.04-py3.12
         imagePullPolicy: IfNotPresent
         name: vllm
         securityContext:
@@ -57,7 +57,7 @@ spec:
         - name: ROLE
           value: decode
         - name: JOB_NAME
-          value: dsv41-034rc-1229-d0-179854129667799464c2f
+          value: dsv41-034rc-1229-d0-1798542507526797cfbed
         - name: CONTROLLER_SERVICE
           value: mindie-motor-controller-service.dsv41-034rc-1229.svc.cluster.local
         - name: COORDINATOR_SERVICE
