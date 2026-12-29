@@ -117,3 +117,8 @@ SNAP_T0: {"vllm:prefix_cache_hits_total": 46403840.0, "vllm:prefix_cache_queries
 11:53:54.480 WARNING  Token usage is reported but no prompt-cache read tokens were seen (usage.prompt_tokens_details.cached_tokens absent). If your server uses prefix/KV caching, enable cache reporting so AIPerf can populate the prompt-cache metrics: vLLM --enable-prompt-tokens-details, SGLang --enable-cache-report (TRT-LLM reports it by default). (records_manager.py:935)
 11:53:54.481 WARNING  Token usage is reported but no prompt-cache read tokens were seen (usage.prompt_tokens_details.cached_tokens absent). If your server uses prefix/KV caching, enable cache reporting so AIPerf can populate the prompt-cache metrics: vLLM --enable-prompt-tokens-details, SGLang --enable-cache-report (TRT-LLM reports it by default). (accumulator.py:258)
 11:54:23.201 INFO     Phase warmup progress | returned=5/131 | sent=11 | in_flight=6 | errors=0 | elapsed=30.0s (runner.py:1300)
+11:54:53.208 INFO     Phase warmup progress | returned=9/131 | sent=11 | in_flight=2 | errors=0 | elapsed=60.0s (runner.py:1300)
+11:55:17.166 INFO     Replay interval barriers active: 68266 requests, 34015 gated turns, join-widths={1: 26371, 2: 5215, 3: 1416, 4: 473, 5: 151, 6: 80, 7: 62, 8: 91, 9: 72, 10: 51, 11: 20, 12: 9, 13: 2, 14: 2} (replay_dependencies.py:231)
+11:55:17.166 INFO     WARMUP cache pressure: replaying live trajectories until each lane reaches 10 additional requests with zero idle delay and max_tokens=1 (agentic_replay.py:804)
+11:55:23.215 INFO     Phase warmup progress | returned=17/131 | sent=36 | in_flight=19 | errors=0 | elapsed=90.0s (runner.py:1300)
+11:55:53.219 INFO     Phase warmup progress | returned=65/131 | sent=80 | in_flight=15 | errors=0 | elapsed=120.0s (runner.py:1300)
