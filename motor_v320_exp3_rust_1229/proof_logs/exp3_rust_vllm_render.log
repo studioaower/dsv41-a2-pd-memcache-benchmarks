@@ -1,0 +1,6 @@
+[0;36m(Rust pid=1)[0m [32mINFO[0m [90m12-29 03:12:54[0m [90m[hf.rs:227][0m loading tokenizer with fastokens [3mpath[0m[2m=[0m/mnt/share/exp_dsv41_1017/DeepSeek-V4.1-Flash-1017-w8a8/tokenizer.json
+[0;36m(Rust pid=1)[0m [32mINFO[0m [90m12-29 03:12:54[0m [90m[hf/mod.rs:70][0m loaded text backend with Hugging Face model files [3mmodel_id[0m[2m=[0m"/mnt/share/exp_dsv41_1017/DeepSeek-V4.1-Flash-1017-w8a8"
+[0;36m(Rust pid=1)[0m [32mINFO[0m [90m12-29 03:12:54[0m [90m[hf.rs:81][0m loaded chat backend with Hugging Face model files [3mmodel_id[0m[2m=[0m"/mnt/share/exp_dsv41_1017/DeepSeek-V4.1-Flash-1017-w8a8" [3mmodel_type[0m[2m=[0m"deepseek_v41" [3mrenderer[0m[2m=[0mdeepseek_v41
+[0;36m(Rust pid=1)[0m [32mINFO[0m [90m12-29 03:12:54[0m [90m[render.rs:132][0m starting engine-free Rust render server [3maddress[0m[2m=[0m0.0.0.0:8100 [3mscheme[0m[2m=[0m"http" [3mmodel[0m[2m=[0m/mnt/share/exp_dsv41_1017/DeepSeek-V4.1-Flash-1017-w8a8
+[0;36m(Rust pid=1)[0m [32mINFO[0m [90m12-29 03:25:40[0m [90m[default/mod.rs:163][0m using reasoning parser [3mparser_name[0m[2m=[0m"deepseek_v41"
+[0;36m(Rust pid=1)[0m [32mINFO[0m [90m12-29 03:26:45[0m [90m[default/mod.rs:119][0m using tool parser [3mparser_name[0m[2m=[0m"deepseek_v41"

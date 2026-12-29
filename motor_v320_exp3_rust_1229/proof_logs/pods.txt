@@ -1,0 +1,9 @@
+NAME                                         READY   STATUS    RESTARTS   AGE    IP                NODE      NOMINATED NODE   READINESS GATES
+mindie-motor-controller-5d9c94c8b7-s4thl     1/1     Running   0          110m   192.168.254.117   node-03   <none>           <none>
+mindie-motor-coordinator-65756bf7fd-kc57j    2/2     Running   0          110m   192.168.227.50    node-04   <none>           <none>
+mindie-motor-kv-conductor-698d8769f9-7bs7h   1/1     Running   0          110m   192.168.254.127   node-03   <none>           <none>
+mindie-motor-kv-store-7846b745f5-m2bhd       1/1     Running   0          110m   192.168.254.120   node-03   <none>           <none>
+vllm-d0-779686856f-gnt9n                     1/1     Running   0          110m   192.168.227.53    node-04   <none>           <none>
+vllm-d0-779686856f-kz8cj                     1/1     Running   0          110m   192.168.254.123   node-03   <none>           <none>
+vllm-p0-544db945b4-6cxjp                     1/1     Running   0          110m   192.168.190.11    node-01   <none>           <none>
+vllm-p0-544db945b4-6vrzj                     1/1     Running   0          110m   192.168.184.46    node-02   <none>           <none>
