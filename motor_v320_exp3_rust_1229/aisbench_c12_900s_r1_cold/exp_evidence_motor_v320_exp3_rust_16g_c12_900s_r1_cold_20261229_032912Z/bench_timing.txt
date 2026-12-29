@@ -1,0 +1,9 @@
+START_UTC=2026-12-29T03:29:22Z
+END_UTC=2026-12-29T03:50:15Z
+EXIT_CODE=0
+Prefill HBM Hit Rate (HBM/Total)             = 64.75% (hits=32,672,256 / queries=50,458,539)
+Prefill MemCache Conditional (EXT/EXT_Q)     = 76.35% (hits=13,580,672 / ext_queries=17,786,283)
+Prefill MemCache Share of Total (EXT/Total)  = 26.91% (hits=13,580,672 / total_queries=50,458,539)
+Combined HBM + MemCache Coverage             = 91.67%
+  http://192.168.190.11:10000: HBM=62.16% (15,479,296/24,903,072) | EXT_cond=76.28% (7,188,352/9,423,776) | EXT_share=28.87%
+  http://192.168.184.46:10000: HBM=67.28% (17,192,960/25,555,467) | EXT_cond=76.44% (6,392,320/8,362,507) | EXT_share=25.01%
