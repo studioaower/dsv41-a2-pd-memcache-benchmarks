@@ -66,3 +66,4 @@ SNAP_T0: {"vllm:prefix_cache_hits_total": 0.0, "vllm:prefix_cache_queries_total"
 11:29:18.534 INFO     WekaTraceLoader: parsed 390/393 trace files (12.9s elapsed) (weka_trace.py:923)
 11:29:18.569 INFO     WekaTraceLoader: parsed 393 trace file(s) in 12.9s (weka_trace.py:927)
 11:29:18.653 INFO     weka trace selection [weka_trace]: scanned 393, rejected_by_maxctx 0 (--max-context-length=None), eligible 393, loaded 393 (--num-dataset-entries=393), largest_observed_peak_context 255,999, smallest_observed_peak_context 44,048 (selection.py:77)
+11:29:50.203 INFO     WekaTraceLoader: spawning 16 worker process(es) for parallel reconstruction of 393 trace(s) (weka_trace.py:2433)
