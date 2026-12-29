@@ -1,0 +1,191 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vllm-d0
+  labels:
+    app: vllm-d0
+    ring-controller.atlas: ascend-910b
+    job-name: dsv41-motor-1226-d0-17985206905930aa1487f
+  namespace: dsv41-motor-1226
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: vllm-d0
+  template:
+    metadata:
+      labels:
+        fault-scheduling: grace
+        fault-retry-times: '10000'
+        app: vllm-d0
+        ring-controller.atlas: ascend-910b
+    spec:
+      schedulerName: volcano
+      nodeSelector:
+        accelerator: huawei-Ascend910
+        accelerator-type: module-910b-8
+        dsv41-motor-1226: decode
+      terminationGracePeriodSeconds: 30
+      automountServiceAccountToken: false
+      securityContext:
+        fsGroup: 1001
+      containers:
+      - image: swr.cn-south-1.myhuaweicloud.com/ascendhub/mindie-motor:3.2.0-vllm_ascend0.30.0-a2-ubuntu22.04-py3.12
+        imagePullPolicy: IfNotPresent
+        name: vllm
+        securityContext:
+          allowPrivilegeEscalation: false
+          seccompProfile:
+            type: Unconfined
+        env:
+        - name: POD_IP
+          valueFrom:
+            fieldRef:
+              fieldPath: status.podIP
+        - name: HOST_IP
+          valueFrom:
+            fieldRef:
+              fieldPath: status.hostIP
+        - name: CONFIGMAP_PATH
+          value: /mnt/configmap
+        - name: CONFIG_PATH
+          value: /usr/local/Ascend/pyMotor/conf
+        - name: ROLE
+          value: decode
+        - name: JOB_NAME
+          value: dsv41-motor-1226-d0-17985206905930aa1487f
+        - name: CONTROLLER_SERVICE
+          value: mindie-motor-controller-service.dsv41-motor-1226.svc.cluster.local
+        - name: COORDINATOR_SERVICE
+          value: mindie-motor-coordinator-mgmt.dsv41-motor-1226.svc.cluster.local
+        - name: COORDINATOR_INFER_SERVICE
+          value: mindie-motor-coordinator-infer.dsv41-motor-1226.svc.cluster.local
+        - name: COORDINATOR_OBS_SERVICE
+          value: mindie-motor-coordinator-obs.dsv41-motor-1226.svc.cluster.local
+        - name: KVS_MASTER_SERVICE
+          value: mindie-motor-kvs-master.dsv41-motor-1226.svc.cluster.local
+        - name: KV_STORE_BACKEND
+          value: memcache
+        - name: MMC_LOCAL_CONFIG_PATH
+          value: /usr/local/Ascend/pyMotor/conf/mmc-local-inprocess.conf
+        - name: MMC_LOCAL_SERVICE_MODE
+          value: inprocess
+        lifecycle:
+          preStop:
+            exec:
+              command:
+              - bash
+              - -c
+              - $CONFIGMAP_PATH/prestop.sh
+        command:
+        - /bin/bash
+        - -c
+        - source /mnt/configmap/boot.sh;
+        resources:
+          requests:
+            memory: 64Gi
+            cpu: '16'
+            huawei.com/Ascend910: 8
+          limits:
+            huawei.com/Ascend910: 8
+        volumeMounts:
+        - name: data
+          mountPath: /data
+        - name: motor-config
+          mountPath: /mnt/configmap
+        - name: queue-schedule
+          mountPath: /var/queue_schedule
+        - name: coredump
+          mountPath: /var/coredump
+        - name: mnt
+          mountPath: /mnt
+        - name: hccn-conf
+          mountPath: /etc/hccn.conf
+        - name: ascend-driver
+          mountPath: /usr/local/Ascend/driver
+          readOnly: true
+        - name: weight-mount
+          mountPath: /mnt/share/exp_dsv41_1017/DeepSeek-V4.1-Flash-1017-w8a8
+        - name: plog-path
+          mountPath: /root/ascend/log
+        - name: cache-path
+          mountPath: /root/.cache
+        - name: triton-cache
+          mountPath: /root/.triton/cache
+        - name: rdma
+          mountPath: /dev/infiniband
+        - name: hisi-hdc
+          mountPath: /dev/hisi_hdc
+        - name: dcmi
+          mountPath: /usr/local/dcmi
+          readOnly: true
+        - name: npu-smi
+          mountPath: /usr/local/bin/npu-smi
+          readOnly: true
+        - name: ascend-install-info
+          mountPath: /etc/ascend_install.info
+          readOnly: true
+        - name: hccn-tool
+          mountPath: /usr/bin/hccn_tool
+          readOnly: true
+      volumes:
+      - name: data
+        hostPath:
+          path: /data
+      - name: motor-config
+        configMap:
+          name: motor-config
+          defaultMode: 360
+      - name: queue-schedule
+        hostPath:
+          path: /var/queue_schedule
+      - name: coredump
+        hostPath:
+          path: /var/coredump
+          type: DirectoryOrCreate
+      - name: mnt
+        hostPath:
+          path: /mnt
+      - name: hccn-conf
+        hostPath:
+          path: /etc/hccn.conf
+      - name: ascend-driver
+        hostPath:
+          path: /usr/local/Ascend/driver
+      - name: weight-mount
+        hostPath:
+          path: /mnt/share/exp_dsv41_1017/DeepSeek-V4.1-Flash-1017-w8a8
+      - name: plog-path
+        hostPath:
+          path: /root/ascend/log
+          type: DirectoryOrCreate
+      - name: cache-path
+        hostPath:
+          path: /root/.cache
+          type: DirectoryOrCreate
+      - name: triton-cache
+        hostPath:
+          path: /opt/motor-triton-cache
+          type: DirectoryOrCreate
+      - name: rdma
+        hostPath:
+          path: /dev/infiniband
+      - name: hisi-hdc
+        hostPath:
+          path: /dev/hisi_hdc
+      - name: dcmi
+        hostPath:
+          path: /usr/local/dcmi
+      - name: npu-smi
+        hostPath:
+          path: /usr/local/bin/npu-smi
+          type: File
+      - name: ascend-install-info
+        hostPath:
+          path: /etc/ascend_install.info
+          type: File
+      - name: hccn-tool
+        hostPath:
+          path: /usr/bin/hccn_tool
+          type: File
+      hostIPC: true

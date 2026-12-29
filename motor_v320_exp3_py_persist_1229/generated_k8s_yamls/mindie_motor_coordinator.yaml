@@ -1,0 +1,335 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mindie-motor-coordinator
+  labels:
+    app: mindie-motor-coordinator
+    job-name: dsv41-motor-1226-coordinator-1798520690511389b11e2
+  namespace: dsv41-motor-1226
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mindie-motor-coordinator
+  template:
+    metadata:
+      labels:
+        app: mindie-motor-coordinator
+    spec:
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+              - key: app
+                operator: In
+                values:
+                - mindie-motor-coordinator
+            topologyKey: kubernetes.io/hostname
+      terminationGracePeriodSeconds: 0
+      automountServiceAccountToken: false
+      securityContext:
+        fsGroup: 1001
+      tolerations:
+      - key: node.kubernetes.io/not-ready
+        operator: Exists
+        effect: NoExecute
+        tolerationSeconds: 30
+      - key: node.kubernetes.io/unreachable
+        operator: Exists
+        effect: NoExecute
+        tolerationSeconds: 30
+      containers:
+      - image: swr.cn-south-1.myhuaweicloud.com/ascendhub/mindie-motor:3.2.0-vllm_ascend0.30.0-a2-ubuntu22.04-py3.12
+        imagePullPolicy: IfNotPresent
+        name: mindie-motor-coordinator
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          seccompProfile:
+            type: Unconfined
+        startupProbe:
+          exec:
+            command:
+            - bash
+            - -c
+            - $CONFIGMAP_PATH/probe.sh startup
+          periodSeconds: 10
+          failureThreshold: 100
+        readinessProbe:
+          exec:
+            command:
+            - bash
+            - -c
+            - $CONFIGMAP_PATH/probe.sh readiness
+          periodSeconds: 10
+          timeoutSeconds: 30
+          failureThreshold: 5
+        livenessProbe:
+          exec:
+            command:
+            - bash
+            - -c
+            - $CONFIGMAP_PATH/probe.sh liveness
+          periodSeconds: 10
+          timeoutSeconds: 30
+          failureThreshold: 5
+        env:
+        - name: POD_IP
+          valueFrom:
+            fieldRef:
+              fieldPath: status.podIP
+        - name: HOST_IP
+          valueFrom:
+            fieldRef:
+              fieldPath: status.hostIP
+        - name: CONFIGMAP_PATH
+          value: /mnt/configmap
+        - name: CONFIG_PATH
+          value: /usr/local/Ascend/pyMotor/conf
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: ROLE
+          value: coordinator
+        - name: JOB_NAME
+          value: dsv41-motor-1226-coordinator-1798520690511389b11e2
+        - name: CONTROLLER_SERVICE
+          value: mindie-motor-controller-service.dsv41-motor-1226.svc.cluster.local
+        - name: COORDINATOR_SERVICE
+          value: mindie-motor-coordinator-mgmt.dsv41-motor-1226.svc.cluster.local
+        - name: COORDINATOR_INFER_SERVICE
+          value: mindie-motor-coordinator-infer.dsv41-motor-1226.svc.cluster.local
+        - name: COORDINATOR_OBS_SERVICE
+          value: mindie-motor-coordinator-obs.dsv41-motor-1226.svc.cluster.local
+        - name: KV_CONDUCTOR_SERVICE
+          value: kv-conductor.dsv41-motor-1226.svc.cluster.local
+        - name: KVS_MASTER_SERVICE
+          value: mindie-motor-kvs-master.dsv41-motor-1226.svc.cluster.local
+        - name: KV_STORE_BACKEND
+          value: memcache
+        - name: MMC_LOCAL_CONFIG_PATH
+          value: /usr/local/Ascend/pyMotor/conf/mmc-local-inprocess.conf
+        command:
+        - /bin/bash
+        - -c
+        - source /mnt/configmap/boot.sh;
+        resources:
+          requests:
+            memory: 4Gi
+            cpu: '16'
+          limits:
+            memory: 128Gi
+            cpu: '64'
+        volumeMounts:
+        - name: motor-config
+          mountPath: /mnt/configmap
+        - name: coredump
+          mountPath: /var/coredump
+        - name: mnt
+          mountPath: /mnt
+        - name: plog-path
+          mountPath: /root/ascend/log
+        - name: weight-mount
+          mountPath: /mnt/share/exp_dsv41_1017/DeepSeek-V4.1-Flash-1017-w8a8
+      - name: vllm-render
+        image: swr.cn-south-1.myhuaweicloud.com/ascendhub/mindie-motor:3.2.0-vllm_ascend0.30.0-a2-ubuntu22.04-py3.12
+        imagePullPolicy: IfNotPresent
+        command:
+        - /bin/bash
+        - -c
+        args:
+        - 'source /usr/local/Ascend/ascend-toolkit/set_env.sh 2>/dev/null || true
+
+          source /usr/local/Ascend/nnal/atb/set_env.sh 2>/dev/null || true
+
+          export LD_LIBRARY_PATH="/usr/local/Ascend/driver/lib64/driver:/usr/local/Ascend/driver/lib64/common:${LD_LIBRARY_PATH:-}"
+
+          bootstrap_root="${VLLM_CACHE_ROOT}/bootstrap"
+
+          mkdir -p "${bootstrap_root}"
+
+          printf ''%s'' "$2" > "${bootstrap_root}/sitecustomize.py"
+
+          export PYTHONPATH="${bootstrap_root}:${PYTHONPATH:-}"
+
+          exec python3 -c "$1" "${@:3}"
+
+          '
+        - render-entrypoint
+        - from vllm.entrypoints.cli.main import main; main()
+        - "import importlib.util\n\n_find_spec = importlib.util.find_spec\nimportlib.util.find_spec = lambda name, *args, **kwargs: (\n    None if name in {\"triton\", \"pytorch-triton-xpu\"} else _find_spec(name, *args, **kwargs)\n)\nimport vllm.triton_utils\nimportlib.util.find_spec = _find_spec\n\nfrom vllm import platforms\nfrom vllm.platforms.cpu import CpuPlatform\n\nplatforms.current_platform = CpuPlatform()\n"
+        - launch
+        - render
+        - /mnt/share/exp_dsv41_1017/DeepSeek-V4.1-Flash-1017-w8a8
+        - --served-model-name
+        - dsv41
+        - --host
+        - 0.0.0.0
+        - --port
+        - '8100'
+        - --disable-access-log-for-endpoints
+        - /health,/v1/chat/completions/derender,/v1/completions/derender
+        - --renderer-num-workers
+        - '4'
+        - --tokenizer-mode
+        - deepseek_v41
+        - --trust-remote-code
+        - --enable-auto-tool-choice
+        - --tool-call-parser
+        - deepseek_v41
+        - --reasoning-parser
+        - deepseek_v41
+        - --hf-overrides
+        - '{"quantization_config":null}'
+        env:
+        - name: HF_HUB_OFFLINE
+          value: '1'
+        - name: TRANSFORMERS_OFFLINE
+          value: '1'
+        - name: VLLM_LOGGING_LEVEL
+          value: INFO
+        - name: VLLM_MLA_DISABLE
+          value: '1'
+        - name: OMP_NUM_THREADS
+          value: '4'
+        - name: VLLM_PLUGINS
+          value: ''
+        - name: TORCH_DEVICE_BACKEND_AUTOLOAD
+          value: '0'
+        - name: VLLM_CACHE_ROOT
+          value: /tmp/vllm-render-cache
+        - name: TRITON_CACHE_DIR
+          value: /tmp/vllm-render-cache/triton
+        ports:
+        - name: render
+          containerPort: 8100
+          protocol: TCP
+        startupProbe:
+          httpGet:
+            path: /health
+            port: render
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 120
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: render
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: render
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 5
+        resources:
+          requests:
+            cpu: '4'
+            memory: 8Gi
+          limits:
+            cpu: '16'
+            memory: 32Gi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          seccompProfile:
+            type: Unconfined
+        volumeMounts:
+        - name: weight-mount
+          mountPath: /mnt/share/exp_dsv41_1017/DeepSeek-V4.1-Flash-1017-w8a8
+        - name: ascend-driver-lib64
+          mountPath: /usr/local/Ascend/driver/lib64
+          readOnly: true
+      volumes:
+      - name: motor-config
+        configMap:
+          name: motor-config
+          defaultMode: 360
+      - name: coredump
+        hostPath:
+          path: /var/coredump
+          type: DirectoryOrCreate
+      - name: mnt
+        hostPath:
+          path: /mnt
+      - name: plog-path
+        hostPath:
+          path: /root/ascend/log
+          type: DirectoryOrCreate
+      - name: weight-mount
+        hostPath:
+          path: /mnt/share/exp_dsv41_1017/DeepSeek-V4.1-Flash-1017-w8a8
+      - name: ascend-driver-lib64
+        hostPath:
+          path: /usr/local/Ascend/driver/lib64
+          type: Directory
+      nodeSelector:
+        dsv41-motor-1226: decode
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: mindie-motor-coordinator
+  name: mindie-motor-coordinator-infer
+  namespace: dsv41-motor-1226
+spec:
+  ports:
+  - nodePort: 31215
+    port: 1025
+    protocol: TCP
+    targetPort: 1025
+  selector:
+    app: mindie-motor-coordinator
+  sessionAffinity: None
+  type: NodePort
+status:
+  loadBalancer: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: mindie-motor-coordinator
+  name: mindie-motor-coordinator-mgmt
+  namespace: dsv41-motor-1226
+spec:
+  ports:
+  - port: 1026
+    protocol: TCP
+    targetPort: 1026
+  selector:
+    app: mindie-motor-coordinator
+  sessionAffinity: None
+  type: ClusterIP
+status:
+  loadBalancer: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: mindie-motor-coordinator
+  name: mindie-motor-coordinator-obs
+  namespace: dsv41-motor-1226
+spec:
+  ports:
+  - nodePort: 31217
+    port: 1027
+    protocol: TCP
+    targetPort: 1027
+  selector:
+    app: mindie-motor-coordinator
+  sessionAffinity: None
+  type: NodePort
+status:
+  loadBalancer: {}
