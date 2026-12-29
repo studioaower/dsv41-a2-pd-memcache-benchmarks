@@ -1,0 +1,161 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mindie-motor-kv-store
+  labels:
+    app: mindie-motor-kv-store
+  namespace: dsv41-034rc-1229
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mindie-motor-kv-store
+  template:
+    metadata:
+      labels:
+        app: mindie-motor-kv-store
+        deploy-name: mindie-motor-kv-store
+    spec:
+      terminationGracePeriodSeconds: 0
+      automountServiceAccountToken: false
+      securityContext:
+        fsGroup: 1001
+      containers:
+      - image: docker.io/library/mindie-motor:dev-nightly-202612090001-vllm_ascendnightly-releases-0.34.0-a2-ubuntu22.04-py3.12-aarch64
+        imagePullPolicy: IfNotPresent
+        name: mindie-motor-kv-store
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          seccompProfile:
+            type: Unconfined
+        env:
+        - name: POD_IP
+          valueFrom:
+            fieldRef:
+              fieldPath: status.podIP
+        - name: CONFIGMAP_PATH
+          value: /mnt/configmap
+        - name: CONFIG_PATH
+          value: /usr/local/Ascend/Motor/conf
+        - name: ROLE
+          value: kv_store
+        - name: KVS_MASTER_SERVICE
+          value: mindie-motor-kvs-master.dsv41-034rc-1229.svc.cluster.local
+        - name: KV_STORE_BACKEND
+          value: memcache
+        - name: KV_CACHE_STORE_PORT
+          value: '50088'
+        - name: MMC_CONFIG_STORE_URL
+          value: tcp://0.0.0.0:50089
+        - name: MMC_METRICS_URL
+          value: http://0.0.0.0:50090
+        command:
+        - /bin/bash
+        - -c
+        - source /mnt/configmap/boot.sh;
+        startupProbe:
+          exec:
+            command:
+            - bash
+            - -c
+            - $CONFIGMAP_PATH/probe.sh startup
+          failureThreshold: 30
+          periodSeconds: 10
+          timeoutSeconds: 3
+        livenessProbe:
+          exec:
+            command:
+            - bash
+            - -c
+            - $CONFIGMAP_PATH/probe.sh liveness
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 3
+        readinessProbe:
+          exec:
+            command:
+            - bash
+            - -c
+            - $CONFIGMAP_PATH/probe.sh readiness
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 2
+        resources:
+          requests:
+            memory: 2Gi
+            cpu: '4'
+          limits:
+            memory: 4Gi
+            cpu: '8'
+        volumeMounts:
+        - name: motor-config
+          mountPath: /mnt/configmap
+        - name: mnt
+          mountPath: /mnt
+        - name: coredump
+          mountPath: /var/coredump
+        - name: ascend-driver
+          mountPath: /usr/local/Ascend/driver
+        - name: driver
+          mountPath: /driver
+        - name: varlog
+          mountPath: /var/log
+      volumes:
+      - name: motor-config
+        configMap:
+          name: motor-config
+          defaultMode: 360
+      - name: mnt
+        hostPath:
+          path: /mnt
+      - name: coredump
+        hostPath:
+          path: /var/coredump
+          type: DirectoryOrCreate
+      - name: ascend-driver
+        hostPath:
+          path: /usr/local/Ascend/driver
+      - name: driver
+        hostPath:
+          path: /driver
+      - name: varlog
+        hostPath:
+          path: /var/log
+          type: DirectoryOrCreate
+      nodeSelector:
+        dsv41-034rc-1229: decode
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: mindie-motor-kv-store
+  name: mindie-motor-kvs-master
+  namespace: dsv41-034rc-1229
+spec:
+  ports:
+  - name: business
+    port: 50088
+    protocol: TCP
+    targetPort: 50088
+  - name: config-store
+    port: 50089
+    protocol: TCP
+    targetPort: 50089
+  - name: metrics
+    port: 50090
+    protocol: TCP
+    targetPort: 50090
+  - name: kv-events
+    port: 5557
+    protocol: TCP
+    targetPort: 5557
+  selector:
+    app: mindie-motor-kv-store
+  sessionAffinity: None
+  type: ClusterIP
+status:
+  loadBalancer: {}
